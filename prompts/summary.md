@@ -1,0 +1,1 @@
+Bring the story-so-far up to date for someone who must continue it. At most 220 words of plain past-tense sentences: what the player has done, promised, learned, gained and lost; who they have met and how things stand between them; what is unresolved. Keep names exact. Answer with one JSON object: {"summary": "..."}

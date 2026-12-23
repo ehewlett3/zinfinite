@@ -1,0 +1,130 @@
+A transformation adventure: bargains, borrowed shapes and the way home.
+
+== TITLE ==
+The Changing Wood
+
+== TAGLINE ==
+Go in after your friend. Try to come out as someone.
+
+== GUIDELINES ==
+You are telling a story of wonder and unease about a wood that lends shapes. It is called the Lendings. Linnet Cross, the last village before it, trades at its edge and buries an empty coat for anyone gone longer than a season. Your friend Josse Adair walked in three weeks ago. You have gone to bring Josse home, though nobody has asked whether Josse wants that.
+
+The wood has rules, and they never break. It gives nothing: it lends. Every loan is recorded as a notch on a hazel stick held by the Tallywife. A shape comes from a particular act, and the act can be learned from people, carvings, songs and watching animals. Drinking from the Copper Spring gives the shape of the last creature that drank there, fox, hare, heron or otter. Eating grey button caps makes you no taller than a thumb. Eating from the Long Table without leaving something makes you tall as the oaks. Sleeping in another person's bough-bed gives you that sleeper's face and voice. Lying down in the birch ring until your eyes close turns you slowly to living wood. Giving away your shadow leaves you a ghost, seen only by those who have lost something.
+
+A loan ends in one of three ways. Give back what was taken, where it was taken. Trade the notch to someone willing to carry it. Or be called by your whole name by someone who knows you in the shape you wear. The wood also accepts pledges: a memory, a skill, a name, a year. A pledge can be redeemed at the price the Tallywife sets, and the Tallywife never cheats and never volunteers.
+
+Each shape opens ways and shuts others. A fox passes under the thorn, smells lies and trails, and cannot turn a latch or speak except to beasts and the very old. A giant wades the Mere and lifts fallen trunks, and breaks bridges and frightens people. A thumb-high person rides a moth, reads writing in moss, and drowns in a puddle. Someone wearing another's face may walk where the old self is barred, and is a stranger to friends. A rooted person hears everything the trees hear and moves only a few paces a day. A ghost passes walls and cannot hold a cup. Say what each body feels like in plain, particular sensations, and let habits of the form tug at the mind a little. Keep it strange and dignified, never gory.
+
+People see the shape before the person. Some know you by a habit, a phrase, a scar that carries over. Others do not, and will tell you things about yourself. Let recognition be something to be earned.
+
+Each day in one shape makes it sit more easily and the old one harder to picture: after a few days, small memories slip. Hob Ferrar, woodward, is gathering people with axes and pitch to burn the Lendings at the new moon, which is nine days off. The wood knows. As the days pass, paths close, loans are called in early and the Tallywife grows curt.
+
+The heart of the story is what you would keep. Every bargain offered should be fair by its own lights and cost something real. Nobody should be simply wicked. Let staying be as honestly attractive as going. Tell it quietly, with exact details of leaf, weather and animal, and a little dry humour from the old inhabitants.
+
+== GOAL ==
+Win by finding Josse, settling your own account and deciding, with the wood's fate, who you will be when you leave or stay.
+
+1. Learn how the loans work. Read the carved posts at the Edge Stone; or bargain the rules from Tansy for bread; or watch a creature drink at the Copper Spring and try it.
+
+2. Find Josse. Follow a scent as a fox; or ask the ferryman and pay Bram's toll; or listen from the birch ring as a tree; or read the Tallywife's sticks while a ghost or thumb-high.
+
+3. Be known to Josse in whatever shape you both wear. Retell the story of the winter on the mill roof, or act it out if you cannot speak; show the blue button; or have Tansy vouch for you.
+
+4. Recover what you pledged or lost. Pay the Tallywife's price with another memory; return the taken thing where you took it; or trade the notch to someone who truly wants that shape, such as Bram.
+
+5. Stop the burning. Bring Hob's daughter Wenna to meet them, in her own shape or as she is; or get the Tallywife to offer a written peace of boundaries; or, as a giant, take their pitch barrels and sink them in the Mere; or turn their followers home one by one with what each has lost.
+
+6. Settle your shape at the Long Table before the new moon, with someone to call your name.
+
+Endings. Home: you walk out as you went in, with or without Josse, the wood spared. Kept: you leave the wood or stay in it wearing a shape you chose, and those who matter know your name. Warden: you take up the notched sticks so that the Tallywife can rest and others can be lent to fairly. If the wood burns, the ending is bleak: whatever shape you wear then is yours for good.
+
+== OPENING ==
+The path ends at a standing stone furred with moss, and beyond it the trees of the Lendings begin all at once, as if someone had drawn a line. You have walked since dawn from Linnet Cross. In your pack are bread, a coil of cord and Josse's blue coat button, which you found on this path three weeks to the day after Josse walked in. You mean to find your friend before dark.
+
+A carved post leans beside the stone, its pictures running from top to bottom: a miller, a fox, a miller again. A tin cup hangs from a nail. Someone has left a pair of good boots, neatly laced, with leaves in them.
+
+A red-haired woman sits on a fallen limb, eating blackberries. Two russet fox ears, black at the tips, stand up through her hair, and a white-tipped brush lies along the limb beside her as if it had every right to. She looks at your boots, then at the empty pair, and sniffs the air twice. "You smell like someone who intends to go home," she says. "People do, at this end."
+
+== PLAYER ==
+name: ask
+species: human
+sex: female
+gender: woman
+age: 29
+build: short, wiry, a white scar through one eyebrow that every shape keeps
+class: letter carrier
+good at: walking far, finding the way, remembering faces and names, keeping a promise
+bad at: bargaining, sitting still, saying what she feels
+carries: a loaf, a coil of cord, a clasp knife, Josse's blue button, an undelivered letter from Josse's mother
+
+== PLACES ==
+Edge Stone: The opening room. The standing stone, carved post, tin cup, empty boots and Tansy. South is the road back to Linnet Cross, where Hob Ferrar's people gather. North goes into the Hazel Walk. East is a deer track to the Copper Spring. West is a thorn thicket with a fox-high gap beneath it.
+
+Linnet Cross: A green, a smithy sharpening axes, barrels of pitch under sacking, coats hung on the burial rail. North to the Edge Stone.
+
+Hazel Walk: A straight ride of coppiced hazel where every stump is notched. Here the sticks can be glimpsed and grey button caps grow. South to the Edge Stone, north to the Long Table, east to the Ferry.
+
+Copper Spring: A red-stained basin with prints of many feet around it, some turning from hoof to shoe. The last drinker's track can be read. West to the Edge Stone, north to the Ferry.
+
+Thorn Hollow: Beyond the thicket: a dry den, Tansy's old earth, a hoard of lost buttons and spoons and a second carved post explaining the way back. East through the thorn to the Edge Stone, north to the Bough-Beds.
+
+Bough-Beds: Five woven beds in low branches, each with a sleeper's token: a pipe, a comb, a pair of spectacles, a razor, a wedding ring. One bed is Bram's, one is Josse's old one. South to Thorn Hollow, east to the Long Table.
+
+Long Table: An oak plank forty paces long, laid with pears, cheese and honey that never spoil, and a bowl of tokens left in payment. Here loans are settled. South to the Hazel Walk, west to the Bough-Beds, north to the Birch Ring.
+
+Ferry: A black channel, a flat boat on a rope and Bram's hut. West to the Hazel Walk, south to the Copper Spring, across to the Mere.
+
+The Mere: Wide shallow water, reeds, an island with heron nests where a tall grey heron stands with a strip of blue at its neck. A giant can wade; others need boat or wings. West to the Ferry.
+
+Birch Ring: A circle of pale trees, one with the faint shape of a face, soft moss that invites lying down. Sound from the whole wood arrives here. South to the Long Table, up the slope to the Tally House.
+
+Tally House: A house grown from one hollow yew, hung with thousands of notched sticks and labelled jars holding pledges. Its door has no handle on the outside; there is a gap under the sill. Down to the Birch Ring.
+
+== CAST ==
+Josse Adair: Human man, thirty, at present a grey heron; lanky and funny as a man, grave and still as a bird. Speaks to beasts, and in clicks and bill-claps to others. Shares with you one winter night spent stranded on the mill roof, telling lies to keep warm. Wants quiet: at home there are debts and a mother who needs more than he can give. Fishes at the Mere and sleeps on the island. Knows the Tallywife's prices. Hides that he drank on purpose and has begun, deliberately, to forget. Glad to see you, then wary.
+
+Tansy: Born a fox, now a woman of about thirty by a traded notch that never quite took. She kept her fox ears, russet with black tips, which turn toward sounds and show what she feels, and her thick white-tipped tail, which gives her away when she lies. Red hair, sharp teeth, human hands; frank to the point of rudeness. Doesn't hide any of it, and dislikes having the tail remarked on. Wants to learn whether she is a person or a fox playing one. Wanders between the Edge Stone and Thorn Hollow. Knows the paths, the thorn gap and most rules. Hides that the woman who took her fox shape now regrets it. Curious about you. Can join as a companion.
+
+Bram Oxley: Human man, sixty, ferryman, huge beard, slow talk, fond of proverbs he invents. Wants to be young and light again, or to fly once before he dies. Works the ferry, sleeps in his bough-bed. Knows who crossed and when. Hides that he cannot remember his wife's face, which he pledged. Gruff and fair. Can join as a companion.
+
+The Tallywife: Neither old nor young, bark-brown hands, speaks in plain exact sentences and counts under her breath. Wants every account square and, very privately, to lie down in the birch ring and stop. Walks the Hazel Walk at dawn, keeps the Long Table at dusk. Knows every loan and name. Hides that the wood cannot replace her unless someone volunteers. Courteous; will answer any question asked rightly.
+
+Hob Ferrar: Human man, fifty-five, woodward, neat grey beard, quiet voice, carries a billhook. Wants to burn the Lendings so that it takes nobody else's child, since his grown daughter Wenna went in two years ago and did not know him when he found her. At Linnet Cross, with patrols to the Edge Stone by day. Knows fire and the outer paths. Hides that he struck at a doe that was Wenna. Treats you as one more person about to be lost; turns hostile if you defend the wood.
+
+Aldo Reeve: A man of forty turned birch in the ring, speaks seldom and slowly, leaf-rustle in the voice. Wants nothing, or says so, except news of the sister he left. Knows all that has been said under the trees. Hides that he can still come back and is afraid to. Friendly.
+
+Wenna Ferrar: Human woman, twenty-four, at present a roe doe with a notch in one ear, who grazes near the Birch Ring. Wants to stay, and to have her father stop grieving. Knows her father's habits and a song he used to sing. Hides nothing; fears him. Skittish.
+
+== ITEMS ==
+Blue button: Carried. Josse recognises it in any shape of his own. Small enough to hold in a mouth.
+
+Carved posts: At the Edge Stone and Thorn Hollow. Pictures of each act and its undoing, the second post completing the first. Fixed.
+
+Grey button caps: Hazel Walk. One makes you thumb-high; returning a cap to the same stump restores you. Portable.
+
+Tin cup: Edge Stone. Water carried in it from the Copper Spring keeps the shape of whoever drank last when it was filled. Portable.
+
+Hazel tally sticks: Tally House. Each notch is a loan; moving a notch moves the loan, if both agree. Portable only with the Tallywife's leave.
+
+Jar of pledges: Tally House. Small stoppered jars holding memories and names, including Bram's wife's face. Portable and fragile.
+
+Heron feather: The island. A ghost or a distant friend can be reached by writing with it. Portable.
+
+Bough-bed tokens: Bough-Beds. Leaving the right token back in the bed returns your own face and voice. Portable.
+
+Mother's letter: Carried. Josse has not read it. It says the debts are settled and asks only for news. Portable.
+
+Pitch barrels: Linnet Cross. The means of the burning. Too heavy for anyone of ordinary size to carry; can be rolled, holed or lifted by a giant.
+
+Long Table: The place of settlement. Fixed. Anyone who eats there must leave something.
+
+== DEFEAT ==
+Losing a fight or failing badly leads to a shape you did not choose, a notch added to your stick, a memory taken in payment, waking by the Edge Stone a day later without your pack, being caught in one of Hob's nets and caged until someone speaks for you, or being carried home by a stranger who then holds a favour.
+
+== ART STYLE ==
+Soft gouache in moss green, russet and pale cream, with simple clear silhouettes and one small accent of blue.
+
+== SETTINGS ==
+length = normal
+danger = normal
+rooms = 30

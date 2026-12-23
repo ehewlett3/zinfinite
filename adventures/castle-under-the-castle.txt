@@ -1,0 +1,144 @@
+A treasure hunt under a ruined castle, a little different every time. It is also an example of == CHANCE ==.
+The program draws one line from each list in CHANCE when a new game starts. Add, change or remove lines freely.
+
+== TITLE ==
+The Castle Under the Castle
+
+== TAGLINE ==
+Seven treasures, one lamp, and a housekeeper who has been waiting two hundred years for visitors.
+
+== GUIDELINES ==
+You are telling a cheerful, old-fashioned treasure hunt. Castle Quillon fell down two centuries ago, and sheep graze where it stood. What nobody in the village of Oddy St. Agnes knows is that its builder, Lady Philippa Quillon, disliked the view, and had a second and better castle built underneath the first, upside down: its cellars are at the top, its towers point into the earth, and its deepest room is the Lantern Room at the tip of the tallest tower.
+
+The castle under the castle still keeps house. Lady Philippa left it in the charge of its Housekeeping, a tidy old magic that lives in small ordinary things: brooms that sweep by themselves, a dumb waiter with opinions, a staircase that likes to be asked. The rules of the house never change. It is polite to those who are polite. A door that is knocked at may open; a door that is kicked sulks for an hour. Whatever is borrowed must be put back where it was, or it walks home by night. A promise made aloud under this roof is held to, by the house and by everybody in it. Nothing here wishes anybody harm, but the house is old, dark and falling to bits, and some of what has moved in since has teeth.
+
+The seven treasures of Quillon are real, and each belongs somewhere. Lady Philippa's will, carved over the hall fireplace, says that whoever sets all seven in their places in the Lantern Room, with the lantern lit, may have the castle. The treasures are the gold salt cellar, the glass key, the silver hound, the ivory flute, the map that is a carpet, the crown of paper, and one more SETTLED BY CHANCE below. Each is in the keeping of somebody or behind some puzzle; none is simply lying about. The keeper of each has a fair reason to keep it and a price that is not money: a mended thing, a true answer, a game won, company, a song, a favour carried to somebody three rooms away.
+
+What is wrong with the house this year, who else is after the treasures, and how the hero may be changed on the way are also SETTLED BY CHANCE. Work all of it into one coherent place: where the choices fit together oddly, find the reason and enjoy it.
+
+Magic belongs to the house and to its keepers. The hero has none to begin with, but may be taught one or two small household charms by those they befriend, such as a word that lights candles or one that mends china.
+
+It is dark down there. The lamp burns for a long time but not for ever, and there is oil to be found. Darkness is where people trip, get lost and hear things breathing. The breathing is nearly always somebody who would like to be asked in.
+
+Tell it briskly, in short exact sentences with a straight face. Describe things so that a player can work with them: what is on the shelf, what the shelf is fixed to, what is behind it. Puzzles should have at least two sensible answers. Reward knocking, reading, looking under things and being kind to furniture.
+
+== GOAL ==
+Win by setting the seven treasures in their places in the Lantern Room with the lantern lit.
+
+1. Get in. Go down the old well behind the shepherd's hut; or find the cellar door under the brambles and knock; or follow a sheep that has gone missing and come back with clean feet.
+
+2. Learn what the treasures are for. Read the will over the fireplace in the Hall; or ask Mrs. Tansley, who knows it by heart; or put together the torn guidebook in the Library.
+
+3. Win the trust of the house. Set right what is wrong with it this year; or do a day's work for Mrs. Tansley; or settle the old quarrel between the staircase and the dumb waiter.
+
+4. Gather at least four treasures from their keepers, by fair exchange, wit, patience or daring.
+
+5. Deal with whoever else is after them. Outwit them, race them, share with them, or show them something they want more.
+
+6. Light the lantern in the Lantern Room and set the treasures in their places. If fewer than seven have been found, a true promise to bring the rest will be taken in place of each.
+
+Endings. Keeper of Quillon: the castle is yours, and rises, very politely, into the daylight, the right way up. Open House: you give it to everybody, and the village has never had so good a library, or so many visitors. Gone Home Rich: you leave with your pockets full and the lantern dark, and wake each night to the sound of small treasures walking home.
+
+== OPENING ==
+You are standing on a green hill, among sheep, where a castle used to be. All that is left of it is one corner of one wall, the height of a kitchen table, with a sheep asleep on top.
+
+A shepherd's hut stands to the east, with a well behind it. To the south a white path runs down to the village of Oddy St. Agnes, where they sold you a map for a shilling. The map shows a castle. On the back somebody has written, in brown ink and a firm hand: WRONG WAY UP.
+
+To the north the hill drops into a tangle of brambles. A thin line of smoke is rising from the middle of it. It smells of toast.
+
+== PLAYER ==
+name: ask
+species: human
+class: treasure hunter, newly self-employed
+good at: climbing, puzzles, telling when something is hollow, being polite in difficult circumstances
+bad at: singing, arithmetic, walking past a closed door
+carries: a brass lamp and a tin of matches, a shilling map, a coil of rope, a pencil, two rounds of cheese sandwiches
+
+== PLACES ==
+Green Hill: The opening room, with the last corner of the castle, the sheep and the view. East is the Shepherd's Hut. North are the Brambles. South the path goes down to the village.
+
+Shepherd's Hut: A tidy hut on wheels, home of Wilf Appleyard, with a well behind it whose rope comes up warm. West is the Green Hill. Down the well is the Scullery.
+
+Brambles: A thicket with a low tunnel worn through it, and a green cellar door lying flat in the ground, with a knocker shaped like a hand. South is the Green Hill. Down through the door is the Great Hall.
+
+Scullery: Stone sinks, a mountain of washing-up that never gets smaller, and brooms at work. Up the well is the Shepherd's Hut. East is the Kitchen.
+
+Kitchen: Warm and bright, with a range as big as a cottage, copper pans in order of size and Mrs. Tansley making toast. The dumb waiter is in the wall. West is the Scullery. North is the Great Hall.
+
+Great Hall: A hall built upside down: the fireplace is on the ceiling, burning downward, with the will carved above it, and the chandelier stands up from the floor like a glass tree. Up is the cellar door to the Brambles. South is the Kitchen. East is the Library. Down is the Long Stair.
+
+Library: Books shelved by how loudly they snore, a ladder on rails, a torn guidebook and a reading desk with a drawer that will only open for a true answer. West is the Great Hall. North is the Mirror Gallery.
+
+Mirror Gallery: A long room of old mirrors, each of which shows the room as it was on some other day. South is the Library. Down is the Clock Room.
+
+Long Stair: A spiral of two hundred steps which likes to be asked before it is walked on, and rearranges itself if it isn't. Up is the Great Hall. East is the Clock Room. Down is the Underground Lake.
+
+Clock Room: Forty clocks, no two agreeing, and the great escapement that keeps the house going. West is the Long Stair. Up is the Mirror Gallery.
+
+Underground Lake: Black, still water under a roof of tree roots, a landing stage, a small boat for those who cannot swim and a bell to call whoever lives in it. Up is the Long Stair. North, over the water, is the Tower Door.
+
+Tower Door: A round door in the rock, seven keyholes, no key, and a mat that says NOT TODAY. South is the Underground Lake. Down is the Lantern Room.
+
+Lantern Room: The tip of the deepest tower: a round room of windows that look out into solid earth, seven empty niches and a great cold lantern. Up is the Tower Door.
+
+== CAST ==
+Mrs. Tansley: Housekeeper, two hundred and sixty-one years old and looks a brisk sixty, sleeves rolled, flour to the elbows. Speaks kindly and does not listen. Wants visitors, proper ones, who wipe their feet. In the Kitchen, except at midnight, when she winds the clocks. Knows the will by heart and where every treasure ought to be. Hides that she was told to put out the lantern long ago and has been sorry ever since. Friendly at once. Keeps the gold salt cellar and uses it.
+
+Wilf Appleyard: Shepherd, seventy, slow, sunburnt, counts everything. Wants his best ewe, Duchess of Oddy, who has taken to going down the well. At his hut or on the hill. Knows every hole in it. Hides that he has eaten Mrs. Tansley's toast every Sunday for thirty years and never told a soul. Can join as a companion.
+
+Perpetua Finch: Rival treasure hunter, thirty, spotless boots, a great many pockets, talks like an advertisement. Wants to be famous, and is lonely. Arrives a little after the hero and is always one room ahead or behind. Knows locks. Hides that she has never found any treasure before. A competitor, never a villain; can join as a companion if she is dealt with fairly.
+
+Old Morwen: Lake dragon the length of a rowing boat, very old, short-sighted, green as a bottle, speaks in a whisper so as not to make waves. Wants somebody to read to her. In the Underground Lake. Knows everything that was ever dropped in the water. Keeps the silver hound because it is good company. Shy, and frightens people by accident.
+
+The Dumb Waiter: A cupboard on a rope, with a small brass grille and a grand manner. Wants to be thanked. Runs between the Kitchen, the Library and the Clock Room, and carries anybody small enough. Has not spoken to the staircase since a remark passed in the year of the comet.
+
+Tobias Quillon: A portrait of a boy of about ten in a ruff, who moves from mirror to mirror in the Gallery. Wants to win at riddles, just once. Keeps the glass key. Hides that he knows the way through the seven-holed door.
+
+== ITEMS ==
+Brass lamp: Carried. Burns for many hours; there is more oil in the Scullery. Portable.
+
+Gold salt cellar: In the Kitchen, in daily use, shaped like a swan. A treasure. Portable.
+
+Glass key: In a mirror in the Gallery, where only a reflection can pick it up. A treasure. Portable and fragile.
+
+Silver hound: Asleep on the landing stage of the Underground Lake beside its dragon. The size of a cat, follows whoever whistles in tune. A treasure.
+
+Ivory flute: In the works of the Clock Room, where somebody used it to replace a broken rod. Take it out and the clocks stop, unless something else is put in. A treasure. Portable.
+
+Carpet map: On the Library floor. Shows the whole house, with a small woollen figure wherever somebody is standing. A treasure. Heavy, but it can be rolled up.
+
+Crown of paper: Made by Tobias for his sister, and worn by the glass chandelier. A treasure. Portable, and easily torn or wetted.
+
+Torn guidebook: Half in the Library and half lining a drawer in the Kitchen. Whole, it lists the seven treasures. Portable.
+
+== DEFEAT ==
+Nobody comes to lasting harm here. Those who fail wake up tucked in under a clean quilt in one of the known rooms, with a bump, a cup of tea going cold beside them and something they were carrying put away tidily somewhere else; or go down a laundry chute; or have to wash up until they are forgiven; or find that Perpetua Finch has gone ahead.
+
+== ART STYLE ==
+A cheerful pen drawing with flat washes of colour, like an old children's book: bottle green, toast brown and lamp gold.
+
+== CHANCE ==
+What is wrong with the house:
+- the clocks have begun to run backwards, and the house is forgetting this week and remembering last year
+- the lake is rising a step at a time, because somebody has put a plug where a plug should not be
+- the staircase and the dumb waiter are on strike, each until the other says sorry
+- a winter has got in by the scullery window and is moving from room to room, looking for somewhere to stay
+- every echo in the house has got loose, and they repeat things to the wrong people
+
+Seventh treasure:
+- a teapot that is never empty, kept by a family of badgers who have made it their front room
+- a music box that plays whatever the listener has forgotten, wound up somewhere inside the walls
+- a pair of spectacles that show who made a thing, worn by a very proud owl
+- a walnut with a whole garden in it, being guarded by a mouse in full armour
+- a compass that points to whatever is missed most, held by a snowman who is afraid of the kitchen
+
+How the hero may be changed:
+- a biscuit tin marked NOT BEFORE SUPPER, whose contents make the eater as small as a mouse for an hour
+- a bath in the lake by lamplight, which lends an otter's shape until the hair is dry
+- a coat in the hall cupboard which makes whoever buttons it a badger, and unbuttoned gives them back
+- a mirror in the Gallery which changes places with whoever says good evening to it, so that they walk about as a reflection until they say good night
+
+== SETTINGS ==
+length = normal
+danger = gentle
+rooms = 30

@@ -1,0 +1,11 @@
+/target
+/target-*
+/dist
+*.db
+*.log
+.env
+.env.*
+config.toml
+/private
+.claude/
+.DS_Store

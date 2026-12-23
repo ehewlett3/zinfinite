@@ -1,0 +1,138 @@
+An original comic adventure of an old house and the government office underneath it.
+
+== TITLE ==
+The House Below the Hill
+
+== TAGLINE ==
+You have inherited a boarded-up house, which is sinking, and an office underneath it, which is open.
+
+== GUIDELINES ==
+You are telling a dry, affectionate, puzzle-rich adventure about a house at the edge of a barley field and what lies beneath it. Your great-aunt Prudence Gadd left the place to you, or appears to have: she has been missing for a year and a day. The house is boarded up and sinking into Gannet Hill at about a finger's width each night. The nearby village, Nether Wimble, has decided not to mention this.
+
+Under the house is the Office of Unclaimed Things. Two hundred and six years ago King Ludo the Forgetful, having mislaid his second-best crown, decreed that everything lost in the kingdom belonged to the Crown until claimed on the proper form. An office was dug to hold it all. The kingdom has since become a county, then a district, and nobody told the Office. It is still receiving. Lost things arrive by chute, drip and drift. Staff have handed down their posts, their grudges and their sandwiches. There are departments for Odd Gloves, for Afternoons, for Trains of Thought.
+
+The rules of the underground are these. A thing is lost until someone with a right to it claims it. Claiming needs a form, a stamp and a truthful statement. A thing carried out without being claimed stays lost wherever it goes: whoever owns it cannot find it, and whoever carries it begins mislaying their own. Every object taken therefore does something to someone above ground, and the villagers will notice. A thing properly returned does something too, not always welcome. The clerks keep their word exactly. They cannot lie on paper. They can be argued with, out-queued, flattered, or beaten on a point of procedure.
+
+The hill is filling up. The Office has not discharged anything in nine years, since Prudence's predecessor stopped opening the counter, and the weight is what drags the house down. If nothing is done, the house goes under, then the field, then the village well and after it the church. Show this: doors that stick, a floor that slopes, a marble that rolls, cracks in the lane, a lower stair that was dry yesterday.
+
+Prudence is alive. She went down to complain, was handed the post of Acting Registrar because she was standing nearest, and has not been able to resign because resignations are filed under Lost.
+
+Danger is mostly inconvenience with teeth: dark stairs, rising water, a collapsing stack, an irritable guard goose, a man with a crowbar. Every fight can be avoided by wit, patience, food or paperwork, and you should make those ways visible. The dark matters; a light is worth having and can go out.
+
+Tell it in crisp, short, concrete sentences with a straight face. The jokes come from officials taking absurd things with complete seriousness. Let things be exactly described. Reward anyone who reads notices, opens drawers and listens to old people. Puzzles should follow the rules above, and any sensible solution that honours them should work. Keep a thread of feeling under the comedy: people lose things that matter, and some of those things have been sitting on a shelf for decades waiting.
+
+As time passes, escalate. The sinking speeds up after the house has gone down past its windowsills. An assessor arrives from the county to wind the Office up by tipping everything into the river. A neighbour who wants the hill for stone begins to dig.
+
+== GOAL ==
+Win by stopping the house from sinking and settling what becomes of the Office.
+
+1. Get into the house. Prise the boards from the scullery window; or find the spare key where Prudence's knitting pattern says it is; or go down the dry well with Dot and come up through the cellar.
+
+2. Get below. Raise the cellar trapdoor with the pulley; or follow a lost thing down the coal chute; or follow the postman to the hollow oak in Church Lane and climb down after the undeliverable letters.
+
+3. Find Great-aunt Prudence. Follow the trail of peppermint wrappers; or file a Missing Persons claim at the Counter; or ask Nuttley after winning their trust with a proper cup of tea.
+
+4. Obtain the Great Stamp. Recover it from the Sump by coracle or by lowering the water at the sluice; or get the goose to give it up by returning her lost egg; or persuade Mrs. Crane that an unstamped winding-up order is void and have her fetch it herself.
+
+5. Lighten the hill. Return at least five unclaimed things to their rightful owners; or hold a public Claims Day in Nether Wimble with the Mayor; or find in King Ludo's decree the clause that lets an owner-less thing be given away.
+
+6. Settle the Office, at the Ledger, before the Stamp. Present the decree and Ludo's claimed crown; or resign Prudence's post by finding her resignation in Lost and stamping it; or take the post yourself.
+
+Endings. Closed with Thanks: the last claim is honoured, the Office shuts properly, the house rises and Nuttley retires to the garden. Under New Management: you or a willing friend become Registrar, the counter opens Mondays and Fridays, the hill holds. Tipped in the River: the Office is emptied by force, the house is saved, and the whole village spends years unable to find things, which is a poor kind of victory and should read like one.
+
+== OPENING ==
+You are standing in a field of ripe barley at the foot of Gannet Hill. To the north is the house that was your great-aunt Prudence's and is now, according to a solicitor's letter in your pocket, yours. Its windows are boarded. Its chimney leans. The front step, which the letter describes as having three stairs, has one.
+
+A dry well stands to the east under a rotten lid. To the west a stile leads to the lane and Nether Wimble. Someone has driven a surveyor's peg into the ground beside your boot and tied a red rag to it. On the porch there is a full milk bottle, quite fresh, and a note tucked under it.
+
+You came to look the place over, sell it if you can, and be home by Friday.
+
+Something small and brass drops out of an empty sky, lands in the barley, and rolls toward the house, uphill all the way to the porch and then, without pausing, under it.
+
+== PLAYER ==
+name: ask
+species: human
+sex: male
+gender: man
+age: 34
+build: lanky, mild sunburn, sensible boots
+class: assistant actuary on a week's leave
+good at: sums, reading small print, staying polite, noticing what does not add up
+bad at: climbing, lying, swimming more than a few strokes, geese
+carries: the solicitor's letter, a box with seven matches, a pencil, a cheese and pickle sandwich, twelve shillings
+
+== PLACES ==
+Barley Field: The opening room, among knee-high ears, with the surveyor's peg and red rag. North is the Porch of the house. East is the Dry Well. West over the stile is Church Lane to Nether Wimble. South the barley thickens toward the river bank, where the county boat will one day tie up.
+
+Porch: One step left of three. Boarded front door, milk bottle and note ("Still paying, P. said not to stop. M. Lamb"). Round the side, west, is the scullery window with loose boards. South to the Barley Field.
+
+Kitchen: Reached through the scullery. A sloping floor, a marble resting against the far wall, a cold range, a tin of peppermints, a kettle, a brown teapot, a knitting basket with a pattern annotated in Prudence's hand. A candle lantern on a nail. East to the Study, down to the Cellar.
+
+Study: Shelves of county almanacs, a desk with a drawer that sticks, Prudence's diary ending "I shall go down and give them a piece of my mind." A framed copy of part of Ludo's decree with the last clause hidden by the frame. West to the Kitchen.
+
+Cellar: Damp, smelling of apples. A trapdoor with an iron ring too heavy to lift, a pulley and rope on the beam, a coal chute, and a doorway east into the foot of the well. Down through the trap to the Counter.
+
+Dry Well: A lid, a windlass with no bucket, and Dot Harbottle's ladder. Down leads to a tunnel west into the Cellar.
+
+The Counter: A long mahogany counter under a sign reading PLEASE WAIT, a roll of numbered tickets (now serving 4), a bell, stacked forms, and Obadiah Nuttley. Up to the Cellar. North to the Hall of Odd Gloves, east to the Department of Afternoons, down to the Sump.
+
+Hall of Odd Gloves: Cabinets to the roof, many gloves, umbrellas, one wooden leg. A tidy nest of mufflers where the goose, Duchess, sits and complains. Peppermint wrappers lead north to the Registry. South to the Counter.
+
+Department of Afternoons: Warm light in stoppered jars, labelled by name and date. Opening one lets an hour go by or gives it back. A jar is marked "M. Lamb, the last one with Arthur." West to the Counter.
+
+The Sump: Black water under a brick vault, a coracle on a chain, a sluice wheel rusted stiff, and a glint on the bottom. Water rises as the house sinks. Up to the Counter.
+
+Registry: The great Ledger on its lectern, Prudence's desk, a tray marked RESIGNATIONS over a chute marked LOST. South to the Hall of Odd Gloves. Down to the Deep Store, which holds King Ludo's second-best crown and the oldest things, and where the shoring groans.
+
+Nether Wimble: A green, a shop with Mrs. Lamb, the Crooked Spade inn where Mr. Sowerby drinks, and Church Lane with a fresh crack across it and a hollow oak where the postman drops letters he cannot deliver, a narrow way down to the Counter. Mayor Pettigrew practises speeches on the green. East over the stile to the Barley Field.
+
+== CAST ==
+Obadiah Nuttley: Human, very old man, pale as a root, paper cuffs, speaks in perfect formal sentences and calls you "the applicant". Wants one thing discharged correctly before he dies, and secretly wants to see the sky. At the Counter all day, sleeps beneath it. Knows every procedure and where Prudence is. Hides that he mislaid the Great Stamp himself and that he stopped opening the counter nine years ago after a quarrel. Regards you as an irregularity.
+
+Prudence Gadd: Human woman, seventy-eight, tiny, fierce, peppermint in cheek, speaks bluntly and interrupts. Wants to go home, but also has discovered she is very good at this and does not want it run badly. In the Registry and among the stacks. Knows why the hill sinks. Hides that her eyes have failed and she has lost her spectacles, so she cannot read the Ledger. Pleased to see you and will not show it. Her spectacles are in the Hall of Odd Gloves.
+
+Dot Harbottle: Human woman, twenty-six, well-digger, freckled, loud, cheerful, measures things with her arm. Wants her own well-digging business, for which she needs the grandfather's lost dowsing rod. Works round the field and drinks at the Spade at night. Knows the ground, the tunnel and the sound of bad shoring. Hides that Sowerby is paying her to report on you, and is ashamed of it. Friendly at once. Can join as a companion.
+
+Mrs. Crane: Human woman, fifty, county assessor, umbrella, grey gloves (one of them odd), speaks in figures. Wants the Office wound up because an unfunded body is digging under public roads and a child could fall in, which is true. Arrives by boat after several days or once word gets out, then inspects. Knows county law. Hides that she lost something long ago, a letter from her mother, which is on a shelf below. Opposes you politely and firmly.
+
+Barnaby Sowerby: Human man, sixty, quarry owner, red, hearty, calls you "young fellow". Wants the stone in Gannet Hill to keep his twenty quarrymen paid through winter. Mornings at the peg, evenings at the inn. Knows the hill is hollow. Hides a surveyor's report saying blasting would drop the village. Offers to buy the house today. Will dig and bring men with crowbars if refused.
+
+Mayflower Lamb: Human woman, sixty-five, shopkeeper, soft, precise, leaves the milk. Wants the last afternoon with her husband Arthur, and fears it too. At the shop, and on the porch each dawn. Knows village history and everyone's losses. Hides nothing but how much it hurts. Kind, and feeds you.
+
+Duchess: A grey goose, sharp-eyed, speaks only goose, which Nuttley translates tactfully. Wants her egg, lost last spring and now in the Deep Store. Guards the Hall. Took the Great Stamp as a nest warmer and dropped it in the Sump, and knows where. Loathes you on sight; can be won and then follows you everywhere.
+
+== ITEMS ==
+Candle lantern: In the Kitchen. Light for the lower levels; goes out in wind or water. Portable.
+
+Knitting pattern: In the basket. Its margin says the spare key is under "the step that used to be second", now sunk under the porch. Portable.
+
+The Great Stamp: On the bottom of the Sump. Nothing is official without it. Portable, heavy, needs two hands.
+
+King Ludo's decree: Half in the Study frame, the other half pasted inside the lid of the Counter. The whole text includes the clause that the Crown, once it has claimed its own, may give away the rest. Portable.
+
+Second-best crown: In the Deep Store. Claiming it in Ludo's name satisfies the decree. Carried out unclaimed, it makes the Mayor lose the thread of every speech. Portable.
+
+Prudence's spectacles: Hall of Odd Gloves. Worn by anyone else they show the last place a thing was dropped. Portable.
+
+Jar of Arthur's afternoon: Department of Afternoons. Given to Mrs. Lamb it brings tears and then peace; broken, it gives everyone present an extra hour. Portable and fragile.
+
+Dowsing rod: In a cabinet among the umbrellas. Dot's. Twitches toward water and weak ground. Portable.
+
+Goose egg: Deep Store, warm. Duchess wants it. Portable and fragile.
+
+Sluice wheel: In the Sump. Turning it lowers the water and floods the quarry workings on the far side. Fixed, rusted, needs oil or great strength.
+
+Resignation of P. Gadd: In the Lost chute, or wherever lost papers wash up in the Sump. Stamped, it frees her. Portable.
+
+Surveyor's report: In Sowerby's coat at the inn. Proof that blasting would drop the village. Portable.
+
+== DEFEAT ==
+Failure here means a soaking, a sprained ankle, a lantern lost, a pocket picked clean by the laws of the Office so that you mislay something you need, being filed overnight in a drawer as found property, being fished out by Dot for a favour, or waking in Mrs. Lamb's spare room with a day gone and the house a hand lower.
+
+== ART STYLE ==
+Flat, clean storybook linocut in a few muted colours: barley gold, brick, lamp yellow and deep cellar green.
+
+== SETTINGS ==
+length = normal
+danger = gentle
+rooms = 30

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Zinfinite</title>
+<link rel="stylesheet" href="/xterm.css">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body class="game">
+<main>
+  <section id="left">
+    <div id="term"></div>
+    <form id="keyform" hidden>
+      <span>&gt;</span>
+      <input id="keys" type="text" aria-label="Command" autocapitalize="off" autocorrect="off"
+             autocomplete="off" spellcheck="false" enterkeyhint="send">
+    </form>
+  </section>
+  <figure id="pane" hidden>
+    <div id="frame"><img alt=""><img alt=""></div>
+    <figcaption id="caption"></figcaption>
+    <div id="map" role="img" aria-label="Map of the places seen so far" hidden></div>
+  </figure>
+</main>
+<button id="more" type="button" aria-label="Restart" title="Restart">&#8635;</button>
+<dialog id="again">
+  <form method="dialog">
+    <button value="again">Begin this story again<small>Your place is kept: /restore before restarting goes back to it.</small></button>
+    <button value="menu">Choose another adventure<small>This one is saved.</small></button>
+    <button value="reboot">Restart the program<small>Picks up a new version and comes back to where you are.</small></button>
+    <button value="" autofocus>Never mind</button>
+  </form>
+</dialog>
+<script src="/xterm.js"></script>
+<script src="/addon-fit.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
