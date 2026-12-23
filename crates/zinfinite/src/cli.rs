@@ -66,6 +66,9 @@ pub enum Command {
     Check { files: Vec<std::path::PathBuf> },
     /// What the text AI has cost, by game.
     Costs,
+    /// The licences of Zinfinite and of the Zork adventures in it
+    #[command(alias = "licenses")]
+    Licences,
     /// Draw a test picture and time it.
     Images {
         #[arg(default_value = "A stone cellar with a brass-bound trapdoor, muted storybook illustration.")]
@@ -136,6 +139,7 @@ pub async fn run(cli: Cli) -> Result<()> {
         }
         Some(Command::Check { files }) => tools::check(&files),
         Some(Command::Costs) => tools::costs(&cfg),
+        Some(Command::Licences) => tools::licences(),
         Some(Command::Images { prompt, count }) => tools::images(cfg, &prompt, count).await,
         Some(Command::SetupPictures { folder }) => crate::fetch::run(&folder.unwrap_or(cfg.image_dir())).await,
         Some(Command::Config) => show_config(cfg),

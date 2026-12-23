@@ -30,6 +30,9 @@ pub struct World {
     pub epilogue: bool,
     /// Turns spent within reach of the change the story hangs on.
     pub near_change: u32,
+    /// What is so in a written world, and what is due in it.
+    pub flags: BTreeMap<String, i32>,
+    pub clocks: BTreeMap<String, u32>,
     counter: u32,
 }
 
@@ -110,6 +113,7 @@ impl World {
                     i.holder = to.clone();
                     i.worn = false;
                     i.scenery = false;
+                    i.first.clear();
                 }
             }
             Event::ItemWorn { item, worn } => {
@@ -131,12 +135,18 @@ impl World {
                 }
             }
             Event::ItemRewritten { item, name, desc } => {
+                let written = self.realm().is_some();
                 if let Some(i) = self.items.get_mut(item) {
                     if !name.is_empty() && *name != i.name {
                         let old = std::mem::replace(&mut i.name, name.clone());
                         i.aliases.push(old);
                     }
                     if !desc.is_empty() {
+                        // What has a sentence of its own where it lies gets this one.
+                        if written && !i.lying.is_empty() {
+                            i.lying = desc.clone();
+                            i.first.clear();
+                        }
                         i.desc = desc.clone();
                     }
                 }
@@ -308,6 +318,12 @@ impl World {
             Event::Progress => self.last_progress = self.turn,
             Event::Ended { how, text } => self.ended = Some((*how, text.clone())),
             Event::BookBegun { outline, title, source } => {
+                // One written world gives way to the next; nothing of it is carried over but the hero.
+                if outline.realm.is_some() {
+                    self.rooms.clear();
+                    self.items.clear();
+                    self.actors.retain(|id, _| id == PC);
+                }
                 let old = std::mem::take(&mut self.outline.first_aim);
                 self.journal.retain(|f| *f != old);
                 self.outline = (**outline).clone();
@@ -319,7 +335,56 @@ impl World {
                 self.score = 0;
                 self.hints = 0;
                 self.near_change = 0;
+                self.flags.clear();
+                self.clocks.clear();
                 self.last_progress = self.turn;
+            }
+            Event::ItemLit { item, on } => {
+                if let Some(i) = self.items.get_mut(item) {
+                    if let Some(l) = i.lamp.as_mut().filter(|l| *on && l.each > 0) {
+                        l.left = l.each;
+                        l.uses -= 1;
+                    }
+                    i.light = *on;
+                }
+            }
+            Event::FuelLeft { item, left } => {
+                if let Some(l) = self.items.get_mut(item).and_then(|i| i.lamp.as_mut()) {
+                    l.left = *left;
+                }
+            }
+            Event::ItemHidden { item, hidden } => {
+                if let Some(i) = self.items.get_mut(item) {
+                    i.hidden = *hidden;
+                }
+            }
+            Event::ItemFixed { item, fixed } => {
+                if let Some(i) = self.items.get_mut(item) {
+                    i.portable = !*fixed;
+                }
+            }
+            Event::ActorLeft { actor } => {
+                if let Some(a) = self.actors.get_mut(actor).filter(|a| a.id != PC) {
+                    a.room = None;
+                }
+            }
+            Event::ActorShown { actor, shown } => {
+                if let Some(a) = self.actors.get_mut(actor) {
+                    a.shown = shown.clone();
+                }
+            }
+            Event::FlagSet { flag, to } => {
+                if *to == 0 {
+                    self.flags.remove(flag);
+                } else {
+                    self.flags.insert(flag.clone(), *to);
+                }
+            }
+            Event::ClockSet { clock, due } => {
+                match due {
+                    Some(d) => self.clocks.insert(clock.clone(), *d),
+                    None => self.clocks.remove(clock),
+                };
             }
             Event::ChangeNeared => self.near_change += 1,
             Event::Continued => {
@@ -397,6 +462,9 @@ impl World {
         self.items
             .values()
             .filter(|i| {
+                if i.hidden {
+                    return false;
+                }
                 let mut at = *i;
                 for _ in 0..32 {
                     match &at.holder {
@@ -429,7 +497,9 @@ impl World {
     /// Can the player see in this room?
     pub fn lit(&self) -> bool {
         let Some(r) = self.here() else { return true };
-        !r.dark
+        let lamps = self.flag(&format!("bright {}", r.id));
+        lamps > 0
+            || !r.dark && lamps == 0
             || self.pc().can(Cap::SeeInDark)
             || self.items.values().any(|i| i.light && self.room_of(&i.id).as_deref() == Some(&r.id))
     }
@@ -454,6 +524,10 @@ impl World {
                 Some(c) => format!("You can't go anywhere: {}.", c.name.to_lowercase()),
                 None => "You can't move from this spot.".into(),
             });
+        }
+        if !exit.when.is_empty() && exit.or.is_empty() && !self.holds(&exit.when) {
+            let no = "You can't go that way.";
+            return Some(if exit.refusal.is_empty() { no.into() } else { exit.refusal.clone() });
         }
         if let Some(b) = &exit.barrier
             && !b.open
@@ -492,7 +566,7 @@ impl World {
         let mut q = VecDeque::from([from.to_string()]);
         while let Some(at) = q.pop_front() {
             for x in &self.rooms.get(&at)?.exits {
-                let ExitTo::Room { id } = &x.to else { continue };
+                let Some(id) = self.leads(x) else { continue };
                 if id == from || prev.contains_key(id) || self.blocked(who, x).is_some() {
                     continue;
                 }
@@ -518,6 +592,18 @@ impl World {
         None
     }
 
+    /// The room at the end of an exit, as things stand.
+    pub fn leads<'a>(&self, x: &'a Exit) -> Option<&'a Id> {
+        match &x.to {
+            ExitTo::Room { .. } if !x.or.is_empty() && !self.holds(&x.when) => Some(&x.or),
+            ExitTo::Room { id } => Some(id),
+            ExitTo::Stub { .. } => None,
+        }
+    }
+    /// The ways out that anybody would notice.
+    pub fn ways<'a>(&'a self, r: &'a Room) -> impl Iterator<Item = &'a Exit> {
+        r.exits.iter().filter(|x| self.holds(&x.secret))
+    }
     /// The exit label leading from one room to a neighbouring one.
     pub fn way(&self, from: &str, to: &str) -> Option<&str> {
         self.rooms.get(from)?.exits.iter().find(|x| x.to == ExitTo::Room { id: to.into() }).map(|x| x.label.as_str())

@@ -46,7 +46,7 @@ spec!(ItemSpec {
     container: bool = "lax::yes", open: bool = "lax::yes", locked: bool = "lax::yes", key: String = "lax::text",
     slot: String = "lax::text", worn: bool = "lax::yes", damage: i32 = "lax::number", armour: i32 = "lax::number",
     light: bool = "lax::yes", owner: String = "lax::text", inside: String = "lax::text",
-    scenery: bool = "lax::yes", plot: String = "lax::text",
+    scenery: bool = "lax::yes", plot: String = "lax::text", read: String = "lax::text", first: String = "lax::text",
 });
 spec!(StepSpec {
     act: String = "lax::text",
@@ -195,7 +195,7 @@ impl ItemSpec {
             // The apostrophe people have on their keyboards.
             name: plain_name(&clip(&self.name, 60).replace('\u{2019}', "'")),
             aliases: self.aliases.iter().take(6).map(|a| clip(a, 40)).collect(),
-            desc: clip(&self.desc, 600),
+            desc: sentence(&clip(&self.desc, 600)),
             portable: !self.fixed && size < Size::Huge,
             weight: self.weight.clamp(0, 5000),
             size,
@@ -212,8 +212,28 @@ impl ItemSpec {
             holder,
             plot: clip(&self.plot, 80),
             scenery: self.scenery || self.fixed,
+            read: clip(&self.read, 1500),
+            first: if self.fixed || self.scenery { String::new() } else { clip(&self.first, 300) },
+            lamp: if self.fixed { None } else { lamp(&self.name) },
+            ..Item::default()
         }
     }
+}
+/// "a stout branch" as it is printed when somebody looks at it.
+fn sentence(s: &str) -> String {
+    let end = if s.is_empty() || s.ends_with(|c: char| ".!?\"\u{201d}\u{2026})".contains(c)) { "" } else { "." };
+    format!("{}{end}", zi_core::tick::cap_first(s))
+}
+/// Things that everybody knows how to put on and out.
+fn lamp(name: &str) -> Option<Lamp> {
+    let name = name.to_lowercase();
+    let last = name.split(" of ").next().and_then(|n| n.split_whitespace().last()).unwrap_or("").trim_end_matches('s');
+    let flame = ["torch", "candle", "taper"].contains(&last);
+    (flame || ["lamp", "lantern", "flashlight"].contains(&last)).then(|| Lamp {
+        flame,
+        strikes: true,
+        ..Lamp::default()
+    })
 }
 impl PersonSpec {
     pub fn make(&self, id: Id, room: Option<Id>) -> Actor {

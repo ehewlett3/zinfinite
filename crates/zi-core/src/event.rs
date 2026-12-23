@@ -175,4 +175,39 @@ pub enum Event {
     ChangeNeared,
     /// The player chose to keep exploring after winning.
     Continued,
+    /// A light is put on or out.
+    ItemLit {
+        item: Id,
+        on: bool,
+    },
+    /// Turns of light left in it.
+    FuelLeft {
+        item: Id,
+        left: i32,
+    },
+    ItemHidden {
+        item: Id,
+        hidden: bool,
+    },
+    ItemFixed {
+        item: Id,
+        fixed: bool,
+    },
+    /// Out of the world, but not dead.
+    ActorLeft {
+        actor: Id,
+    },
+    ActorShown {
+        actor: Id,
+        shown: String,
+    },
+    /// Something about a written world, and the turn on which something in it is due.
+    FlagSet {
+        flag: String,
+        to: i32,
+    },
+    ClockSet {
+        clock: String,
+        due: Option<u32>,
+    },
 }

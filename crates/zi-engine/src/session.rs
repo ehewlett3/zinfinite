@@ -183,7 +183,7 @@ async fn run(cfg: Config, llm: Llm, mut cmds: mpsc::Receiver<Cmd>, out: mpsc::Se
     }
 }
 
-fn dirs(cfg: &Config) -> Vec<PathBuf> {
+pub(crate) fn dirs(cfg: &Config) -> Vec<PathBuf> {
     let mut v = vec![cfg.data_dir.join("adventures")];
     v.extend(cfg.adventure_dirs.clone());
     v
@@ -422,10 +422,11 @@ impl Session {
             let id = self.saves[n - 1 - self.adventures.len()].id.clone();
             return self.open(&id).await;
         }
-        if self.no_text_ai() {
+        let a = self.adventures[n - 1].clone();
+        // One that was written in advance can be played without a storyteller.
+        if self.no_text_ai() && a.setting("world").is_none() {
             return self.setup(&[About::Text, About::Pictures]).await;
         }
-        let a = self.adventures[n - 1].clone();
         if a.asks_name() {
             self.out.send(UiEvent::Clear).await;
             self.out.block(Style::Title, a.title().to_uppercase()).await;

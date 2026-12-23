@@ -36,4 +36,5 @@ Things worth knowing:
   turn given wherever they are. Nothing later in GOAL counts before it.
 - Each step in GOAL should have at least one way that isn't a fight. If you give none, the game adds one.
 - `zinfinite check FILE` finds mistakes in the format.
+- A world whose every room and puzzle is fixed beforehand, like Zork, is another kind of file. `WORLDS.md` in the project's `docs` folder explains it (`worlds/HOW-TO-WRITE-A-WORLD.md` in a release).
 - The same file can shape a sequel: `/sequel FILE-NAME` after winning something else.

@@ -70,6 +70,9 @@ pub fn passing(w: &World, note: &str) -> bool {
 
 /// The fixed description of a place, without whatever it says of people who aren't there just now.
 pub fn described(w: &World, r: &Room) -> String {
+    if w.realm().is_some() {
+        return w.told(r);
+    }
     let mut gone = vec![];
     for a in w.actors.values().filter(|a| a.id != PC && (a.dead || a.room.as_deref() != Some(&r.id))) {
         gone.extend(called(w, a));

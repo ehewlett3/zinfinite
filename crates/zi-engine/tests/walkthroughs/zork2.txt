@@ -1,0 +1,259 @@
+# Lamp, sword and the things in the gazebo
+take lamp and sword
+light lamp
+s. s. s. sw. s
+! Dark Tunnel
+se. in
+! Gazebo
+take all from table
+out. n. ne
+! Shallow Ford
+fill teapot with water
+! full of water
+s. sw. sw
+wander Carousel = southeast | Marble Hall = south | Topiary = west | Menhir = north | Path Near Stream = southwest | Cobwebby = northeast | Cool Room = southeast until Riddle Room
+# The riddle and the well
+a well
+! clap of thunder
+e. take pearl. e
+! Circular Room
+enter bucket
+pour water in bucket
+! Top of Well
+out. e
+! Tea Room
+take all the cakes
+eat green cake
+! very large
+e
+throw red cake in pool
+! evaporates
+take candy
+w
+eat blue cake
+! getting smaller
+# The robot
+nw
+! robot
+robot, go east
+e
+! Machine Room
+robot, push the triangular button
+! dull thump
+robot, go south
+s
+take red sphere
+! steel cage
+robot, lift the cage
+! smiling
+take red sphere
+n. w
+wander Machine Room = west | Low Room = southeast until Tea Room
+w
+enter bucket
+fill teapot
+! descends
+drop teapot
+out. w. w. nw
+! Carousel
+open box
+take violin
+# String, brick and the locked door
+n. n. n. u
+! Tiny Room
+put mat under door
+open lid
+put letter opener in keyhole
+! faint noise
+take mat
+! falls from it
+drop mat
+drop letter opener
+take key
+unlock door with key
+open door
+drop key
+n
+! Dreary Room
+take blue sphere
+s. d. w. n
+! Dragon Room
+# The dragon
+attack dragon with sword
+attack dragon with sword
+s
+! follows
+attack dragon with sword
+s
+! follows
+attack dragon with sword
+w
+! melts rapidly
+e. n. n. n
+! Dragon's Lair
+# The princess
+open chest
+! startled the young woman
+open chest
+repeat take statuette | wait until walks south
+s
+repeat wait until walks east
+e
+repeat wait until walks east
+e
+repeat wait until climbs daintily
+d
+repeat wait until walks south
+s
+repeat wait until slides away
+e
+repeat wait until walks east
+e
+repeat wait until walks north
+n
+repeat wait until enters the gazebo
+in
+repeat wait until unicorn
+i
+! gold key
+# The bank
+out. s. s. w. nw. n. n. w
+drop red sphere, blue sphere, sword, candy, violin, pearl and statuette
+w
+! Bank Entrance
+nw. w. s
+! Office
+take portrait
+n
+enter curtain
+! Small Room
+enter south wall
+! Depository
+enter curtain
+! Vault
+take bills
+enter north wall
+drop bills and portrait
+w. w
+take bills and portrait
+enter curtain
+! Viewing Room
+s. e. e. s. s. se. sw
+! Cobwebby
+drop bills and portrait
+ne. nw. n. n. w
+take all
+e. s. s. se. sw
+! Cobwebby
+drop sword, violin, pearl, candy, statuette, red sphere and blue sphere
+take string
+ne. n. take brick. s. nw. w. w
+! Lava Room
+take ruby
+s
+# The volcano
+open receptacle
+put newspaper in receptacle
+enter basket
+light match
+light newspaper with match
+! burns inside
+repeat wait until Volcano Near Small Ledge
+land
+tie wire to hook
+out
+take coin
+s
+open purple book
+take stamp
+n
+enter basket
+untie wire
+repeat wait until Volcano Near Wide Ledge
+land
+tie wire to hook
+out
+s
+put string in brick
+put brick in hole
+light match
+light string with match
+n
+repeat wait until explosion
+s
+take crown
+n
+enter basket
+close receptacle
+untie wire
+repeat wait until landed
+out
+n. e. u. s
+drop ruby, coin, stamp and crown
+take candy, sword, red sphere and blue sphere
+sw
+! Guarded Room
+# The Wizard's workshop
+give candy to lizard
+unlock door with gold key
+open door
+s. w. w
+throw sword at aquarium
+! shatters
+take clear sphere
+e
+put red sphere on ruby stand
+put blue sphere on sapphire stand
+put clear sphere on diamond stand
+! black sphere
+take black sphere
+s
+put black sphere in circle
+! new master
+n. e. n. n
+take violin, pearl, statuette, ruby, coin, stamp and crown
+sw. s. w. s
+give violin to demon
+give pearl to demon
+give statuette to demon
+give ruby to demon
+give coin to demon
+give stamp to demon
+give crown to demon
+n. e. n. n
+take bills and portrait
+sw. s. w. s
+give bills to demon
+give portrait to demon
+give gold key to demon
+! suffice
+demon, give me the wand
+! I hear and obey
+take wand
+n. e. n. n. ne. s
+! Menhir Room
+# The hound
+wave wand at menhir
+float
+! majestically
+sw
+take collar
+ne. s. d
+! Oddly-angled
+s
+se
+ne
+nw
+sw
+! rusty squeal
+repeat n | e | s | w until marble stairway
+d
+! Cerberus
+put collar on dog
+e
+open door
+s
+turn off lamp
+! faint outline
+open secret door
+s

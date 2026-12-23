@@ -1,0 +1,3443 @@
+# Zork I: The Great Underground Empire, as a world for Zinfinite.
+#
+# The rooms, things, puzzles and words are from the original source, copyright (c) 2025 Microsoft and
+# released under the MIT licence (see LICENSE-ZORK.txt beside this file). Written by Marc Blank, Dave Lebling,
+# Bruce Daniels and Tim Anderson; published by Infocom in 1980. The licence
+# grants no rights to trademarks. This is an unofficial adaptation, neither made nor endorsed by any of them.
+#
+# docs/WORLDS.md explains how to read and change this file.
+
+start = "WEST-OF-HOUSE"
+hour = 9
+next = "zork2"
+home = "TROPHY-CASE"
+max_score = 350
+ranks = [
+  [0, "Beginner"], [25, "Amateur Adventurer"], [50, "Novice Adventurer"], [100, "Junior Adventurer"],
+  [200, "Adventurer"], [300, "Master"], [330, "Wizard"], [350, "Master Adventurer"],
+]
+goal = "Find the treasures of the Great Underground Empire and bring every one of them home to the trophy case in the white house."
+premise = "Beneath a lonely white house in a forest lie the ruins of the Great Underground Empire of Zork: caves, temples, a dam, a river and a coal mine, half magical and long deserted, or nearly. Its treasures lie scattered through them. The trophy case in the house waits."
+tone = "Dry, playful and a little mocking, with a taste for the absurd. Short sentences. The narrator is amused by the adventurer and never explains a joke."
+danger = "normal"
+art_style = "pen and ink with muted watercolour, like an old illustrated guidebook to a ruined empire"
+flags = ["ZORK-I"]
+notes = """
+This is Zork I. The Great Underground Empire fell long ago; its last ruler was Lord Dimwit Flathead the Excessive, and its coin is the zorkmid. The Frobozz Magic Companies made everything. Grues live in the dark and fear light. A thief roams underground and never comes above ground or into holy places."""
+
+[death]
+lives = 2
+penalty = 10
+wakes = "FOREST-1"
+message = "****  You have died  ****"
+again = """
+Now, let's take a look here...
+Well, you probably deserve another chance. I can't quite fix you up completely, but you can't have everything."""
+last = "You clearly are not cut out for this line of work. We can't allow such recklessness in the cave, since it may harm other adventurers. Your remains will be installed in the Land of the Living Dead, where your fellow adventurers may gloat over them."
+fixed = { LAMP = "LIVING-ROOM", COFFIN = "EGYPT-ROOM" }
+scatter = ["WEST-OF-HOUSE", "NORTH-OF-HOUSE", "SOUTH-OF-HOUSE", "EAST-OF-HOUSE", "FOREST-1", "FOREST-2", "FOREST-3", "PATH", "CLEARING", "CANYON-VIEW"]
+
+[dark]
+warning = "It is pitch black. You are likely to be eaten by a grue."
+chance = 80
+death = "Oh, no! You have walked into the slavering fangs of a lurking grue!"
+
+[prowler]
+who = "THIEF"
+den = "TREASURE-ROOM"
+chance = 8
+arrives = "Someone carrying a large bag is casually leaning against one of the walls here. He does not speak, but it is clear from his aspect that the bag will be taken only over his dead body."
+steals = "A seedy-looking individual with a large bag just wandered through the room. On the way through, he quietly abstracted some valuables from the room and from your possession, mumbling something about \"Doing unto others before...\""
+leaves = "The holder of the large bag just left, looking disgusted. Fortunately, he took nothing."
+defends = "You hear a scream of anguish as you violate the robber's hideaway. Using passages unknown to you, he rushes to its defense."
+opens = ["EGG"]
+
+[let]
+TROLL-FLAG = "beaten:TROLL|gone:TROLL"
+COFFIN-CURE = "!has:COFFIN"
+EMPTY-HANDED = "load<=2"
+CHIMNEY-LOAD = "has:LAMP, things<=2"
+MACHINE-OPEN = "open:MACHINE"
+DEFLATE = "!has:INFLATED-BOAT, !IN-BOAT"
+QUIET = "LOW-TIDE, !GATES-OPEN"
+FLAME = "burning:TORCH|burning:CANDLES|burning:MATCH"
+SHARP = "has:SCEPTRE|has:KNIFE|has:SWORD|has:RUSTY-KNIFE|has:AXE|has:STILETTO"
+AFLOAT = "at:RIVER-1|at:RIVER-2|at:RIVER-3|at:RIVER-4|at:RIVER-5|at:RESERVOIR|at:IN-STREAM"
+WATERSIDE = "at:RESERVOIR-SOUTH|at:RESERVOIR-NORTH|at:RESERVOIR|at:STREAM-VIEW|at:IN-STREAM|at:river|at:DAM-ROOM|at:DAM-BASE|at:ARAGAIN-FALLS|at:END-OF-RAINBOW|at:CANYON-BOTTOM"
+
+# ---------------------------------------------------------------- the way through, for hints
+
+[[step]]
+title = "Get into the white house"
+done = "seen:KITCHEN"
+hints = ["The front door is a lost cause. Walk round the house.", "There is a window at the back, behind the house.", "Behind the house: open window, then go in."]
+
+[[step]]
+title = "Find the way down"
+done = "seen:CELLAR"
+hints = ["You'll need a light, and the living room has more in it than meets the eye.", "What might lie under a large oriental rug?", "Take the lamp and the sword, move the rug, open the trap door, turn on the lamp and go down."]
+
+[[step]]
+title = "Get past the troll"
+done = "TROLL-FLAG"
+hints = ["He isn't one for conversation.", "The elvish sword above the trophy case was made for this.", "North of the cellar: attack troll with sword, until one of you stops."]
+
+[[step]]
+title = "Come out of the maze another way"
+done = "MAGIC-FLAG|CYCLOPS-FLAG"
+hints = ["A cyclops has read his classics, or had them read to him.", "Who put out the eye of the most famous cyclops?", "Say Odysseus (or Ulysses) in the Cyclops Room."]
+
+[[step]]
+title = "Quiet the Loud Room"
+done = "has:BAR|in:BAR:TROPHY-CASE|LOUD-FLAG"
+hints = ["Listen to what the room does with your words.", "Say the word for what you hear.", "Type: echo. Then take the bar."]
+
+[[step]]
+title = "Get down into the temple"
+done = "seen:TORCH-ROOM"
+hints = ["It is a long way down from the dome, and there is a stout railing.", "There was a rope in the attic of the house.", "In the Dome Room: tie rope to railing, then go down."]
+
+[[step]]
+title = "Drain the reservoir"
+done = "has:TRUNK|in:TRUNK:TROPHY-CASE|LOW-TIDE"
+hints = ["The dam has a control panel with a bolt, and a bubble that ought to be glowing.", "One of the four buttons in the Maintenance Room wakes the panel. The bolt wants a tool.", "Press the yellow button, take the wrench, go to the dam and turn the bolt with the wrench. Then wait a little."]
+
+[[step]]
+title = "Open the gate of Hades"
+done = "LLD-FLAG"
+hints = ["It takes a ceremony, with three things from the temple.", "Bell, book and candle, but not in that order.", "At the gate: ring bell, take candles, light match, light candles with match, read book."]
+
+[[step]]
+title = "Make a diamond"
+done = "has:DIAMOND|in:DIAMOND:TROPHY-CASE"
+hints = ["Diamonds are only coal that has been under pressure. There is a machine at the bottom of the mine.", "Nothing much fits through the narrow passage, not even a lamp. The basket on the chain goes down the same shaft, and no flame may pass the Gas Room. Garlic keeps off the bat.", "Put the torch, the coal and the screwdriver in the basket and lower it; walk round with the lamp and leave it in the Timber Room; go through empty-handed; put the coal in the machine, close the lid and turn the switch with the screwdriver."]
+
+[[step]]
+title = "Walk on the rainbow"
+done = "RAINBOW-FLAG|has:POT-OF-GOLD|in:POT-OF-GOLD:TROPHY-CASE"
+hints = ["Something in an Egyptian coffin has power over light and colour.", "Pray at the altar with the coffin in your arms, open it, and take the sceptre to the falls.", "Go down the canyon to the End of the Rainbow and wave the sceptre."]
+
+[[step]]
+title = "Travel down the Frigid River"
+done = "has:SCARAB|in:SCARAB:TROPHY-CASE"
+hints = ["There is a pile of plastic below the dam, and a pump by the reservoir.", "Sharp things don't agree with the boat. Something bobs on the river, and something lies under the sand.", "Inflate the plastic with the pump, leave the weapons, get in and launch. Take the buoy, land east at the sandy beach, take the shovel and dig in the cave until something shows."]
+
+[[step]]
+title = "Settle with the thief"
+done = "beaten:THIEF"
+hints = ["He has a talent you lack. Let him have the egg for a while.", "His den is above the cyclops, and whatever he took is there. He grows no weaker; you may grow stronger.", "When you have gained some experience, go up past the cyclops and attack the thief with a good blade."]
+
+[[step]]
+title = "Fill the trophy case"
+done = "WON-FLAG"
+hints = ["Every treasure belongs in the case. The adventurer who gathers them all will hear about it.", "Have you wound the canary in the forest?", "Egg, canary, bauble, painting, bar, coffin, sceptre, torch, skull, trunk, trident, bag of coins, chalice, jade figurine, bracelet, diamond, scarab, emerald and pot of gold."]
+
+[[step]]
+title = "Find the final secret"
+done = "DONE"
+hints = ["Look to your treasures.", "There is something new in the trophy case. Read it.", "From the west of the house go southwest to the stone barrow, and go in."]
+
+# ---------------------------------------------------------------- the house and the forest
+
+[[rule]]
+do = ["open ?small ?kitchen window", "push ?kitchen window", "pull ?kitchen window"]
+at = ["EAST-OF-HOUSE", "KITCHEN"]
+if = "!KITCHEN-WINDOW-OPEN"
+text = "With great effort, you open the window far enough to allow entry."
+then = ["set KITCHEN-WINDOW-OPEN"]
+
+[[rule]]
+do = ["close ?small ?kitchen window"]
+at = ["EAST-OF-HOUSE", "KITCHEN"]
+if = "KITCHEN-WINDOW-OPEN"
+text = "The window closes (more easily than it opened)."
+then = ["clear KITCHEN-WINDOW-OPEN"]
+
+[[rule]]
+do = ["enter ?kitchen window|house"]
+at = ["EAST-OF-HOUSE"]
+then = ["walk west"]
+
+[[rule]]
+do = ["enter ?kitchen window", "exit house|window"]
+at = ["KITCHEN"]
+then = ["walk east"]
+
+[[rule]]
+do = ["open ?front door", "knock ?front door", "push ?front door", "break ?front door", "enter ?front door|house"]
+at = ["WEST-OF-HOUSE"]
+text = "The door cannot be opened. It is boarded, and the boards are securely fastened."
+
+[[rule]]
+do = ["take boards|board", "pull boards|board"]
+at = ["house-exterior"]
+text = "The boards are securely fastened."
+
+[[rule]]
+do = ["open ?boarded window|windows", "break ?boarded window|windows"]
+at = ["NORTH-OF-HOUSE", "SOUTH-OF-HOUSE"]
+text = "The windows are boarded and can't be opened."
+
+[[rule]]
+do = ["take MAILBOX", "push MAILBOX", "pull MAILBOX"]
+at = ["WEST-OF-HOUSE"]
+text = "It is securely anchored."
+
+[[rule]]
+do = ["climb ?up ?large tree", "enter ?large tree"]
+at = ["PATH"]
+then = ["walk up"]
+
+[[rule]]
+do = ["climb ?down tree", "exit tree"]
+at = ["UP-A-TREE"]
+then = ["walk down"]
+
+[[rule]]
+do = ["climb ?up tree"]
+at = ["forest"]
+if = "!at:PATH, !at:UP-A-TREE"
+text = "There is no tree here suitable for climbing."
+
+[[rule]]
+id = "tree-jump"
+do = ["jump ?down"]
+at = ["UP-A-TREE"]
+text = "In a feat of unaccustomed daring, you manage to land on your feet without killing yourself."
+then = ["go PATH"]
+
+[[rule]]
+do = ["push LEAVES", "pull LEAVES", "move LEAVES", "lift LEAVES", "search LEAVES", "kick LEAVES", "clear LEAVES", "rake LEAVES", "sweep LEAVES", "examine LEAVES"]
+at = ["GRATING-CLEARING"]
+if = "!GRATE-REVEALED"
+text = "In disturbing the pile of leaves, a grating is revealed."
+then = ["set GRATE-REVEALED"]
+
+[[rule]]
+do = ["take LEAVES"]
+at = ["GRATING-CLEARING"]
+if = "!GRATE-REVEALED"
+text = "In disturbing the pile of leaves, a grating is revealed."
+then = ["set GRATE-REVEALED", "move LEAVES me"]
+
+[[rule]]
+do = ["look under LEAVES"]
+at = ["GRATING-CLEARING"]
+if = "!GRATE-REVEALED"
+text = "Underneath the pile of leaves is a grating. As you release the leaves, the grating is once again concealed from view."
+
+[[rule]]
+do = ["count LEAVES"]
+text = "There are 69,105 leaves here."
+
+[[rule]]
+do = ["burn LEAVES", "light LEAVES"]
+if = "FLAME"
+text = "The leaves burn."
+then = ["move LEAVES nowhere", "when at:GRATING-CLEARING: set GRATE-REVEALED"]
+
+[[rule]]
+do = ["unlock grating|grate|lock ?KEYS", "open grating|grate|lock KEYS"]
+at = ["GRATING-ROOM"]
+if = "!GRATE-UNLOCKED, has:KEYS"
+text = "The grate is unlocked."
+then = ["set GRATE-UNLOCKED"]
+
+[[rule]]
+do = ["unlock grating|grate|lock ?KEYS"]
+at = ["GRATING-ROOM"]
+if = "!GRATE-UNLOCKED"
+text = "You have nothing that fits the skull-and-crossbones lock."
+
+[[rule]]
+do = ["unlock grating|grate|lock ?KEYS"]
+at = ["GRATING-CLEARING"]
+if = "GRATE-REVEALED, !GRATE-UNLOCKED"
+text = "You can't reach the lock from here."
+
+[[rule]]
+do = ["open grating|grate", "push grating|grate", "lift grating|grate", "pull grating|grate"]
+at = ["GRATING-ROOM", "GRATING-CLEARING"]
+if = "!GRATE-UNLOCKED, at:GRATING-ROOM|GRATE-REVEALED"
+text = "The grating is locked."
+
+[[rule]]
+do = ["open grating|grate ?KEYS", "push grating|grate", "lift grating|grate"]
+at = ["GRATING-ROOM"]
+if = "GRATE-UNLOCKED, !GRATE-OPEN"
+text = "The grating opens to reveal trees above you."
+then = ["when !GRATE-REVEALED: say A pile of leaves falls onto your head and to the ground.", "when !GRATE-REVEALED: move LEAVES here", "set GRATE-OPEN", "set GRATE-REVEALED", "brighten GRATING-ROOM"]
+
+[[rule]]
+do = ["open grating|grate ?KEYS", "lift grating|grate", "pull grating|grate"]
+at = ["GRATING-CLEARING"]
+if = "GRATE-UNLOCKED, !GRATE-OPEN"
+text = "The grating opens."
+then = ["set GRATE-OPEN", "brighten GRATING-ROOM"]
+
+[[rule]]
+do = ["close grating|grate"]
+at = ["GRATING-ROOM", "GRATING-CLEARING"]
+if = "GRATE-OPEN"
+text = "The grating is closed."
+then = ["clear GRATE-OPEN", "darken GRATING-ROOM"]
+
+[[rule]]
+do = ["enter grating|grate"]
+at = ["GRATING-CLEARING"]
+then = ["walk down"]
+
+[[rule]]
+do = ["enter grating|grate"]
+at = ["GRATING-ROOM"]
+then = ["walk up"]
+
+[[rule]]
+do = ["push RUG", "pull RUG", "move RUG", "roll RUG", "roll up RUG"]
+at = ["LIVING-ROOM"]
+if = "!RUG-MOVED"
+text = "With a great effort, the rug is moved to one side of the room, revealing the dusty cover of a closed trap door."
+then = ["set RUG-MOVED"]
+note = "Anything that shifts the rug right off its place will do."
+
+[[rule]]
+do = ["take RUG", "lift RUG"]
+at = ["LIVING-ROOM"]
+if = "!RUG-MOVED"
+text = "The rug is too heavy to lift, but in trying to take it you have noticed an irregularity beneath it."
+
+[[rule]]
+do = ["look under RUG", "look beneath RUG"]
+at = ["LIVING-ROOM"]
+if = "!RUG-MOVED"
+text = "Underneath the rug is a closed trap door. As you drop the corner of the rug, the trap door is once again concealed from view."
+
+[[rule]]
+do = ["push RUG", "pull RUG", "move RUG", "take RUG", "lift RUG"]
+at = ["LIVING-ROOM"]
+text = "Having moved the carpet previously, you find it impossible to move it again."
+
+[[rule]]
+do = ["open ?trap door|trapdoor|trap-door|cover", "lift ?trap door|trapdoor|trap-door|cover", "pull ?trap door|trapdoor|trap-door|cover"]
+at = ["LIVING-ROOM"]
+if = "RUG-MOVED, !TRAP-DOOR-OPEN"
+text = "The door reluctantly opens to reveal a rickety staircase descending into darkness."
+then = ["set TRAP-DOOR-OPEN"]
+
+[[rule]]
+do = ["close ?trap door|trapdoor|trap-door|cover"]
+at = ["LIVING-ROOM"]
+if = "TRAP-DOOR-OPEN"
+text = "The door swings shut and closes."
+then = ["clear TRAP-DOOR-OPEN"]
+
+[[rule]]
+do = ["enter ?trap door|trapdoor|trap-door|stairs|staircase"]
+at = ["LIVING-ROOM"]
+if = "RUG-MOVED"
+then = ["walk down"]
+
+[[rule]]
+do = ["open ?wooden door", "break ?wooden door", "enter ?wooden door"]
+at = ["LIVING-ROOM"]
+if = "!MAGIC-FLAG"
+text = "The door is nailed shut."
+
+[[rule]]
+do = ["read ?gothic lettering|writing|engravings", "read ?wooden door", "examine ?gothic lettering|writing"]
+at = ["LIVING-ROOM"]
+text = "The engravings translate to \"This space intentionally left blank.\""
+
+[[rule]]
+do = ["take TROPHY-CASE"]
+text = "The trophy case is securely fastened to the wall."
+
+[[rule]]
+do = ["open ?trap door|trapdoor|trap-door", "push ?trap door|trapdoor|trap-door", "unlock ?trap door|trapdoor"]
+at = ["CELLAR"]
+if = "!TRAP-DOOR-OPEN"
+text = "The door is locked from above."
+
+[[rule]]
+id = "crash"
+on = "enter"
+at = ["CELLAR"]
+if = "TRAP-DOOR-OPEN"
+once = true
+text = "The trap door crashes shut, and you hear someone barring it."
+then = ["clear TRAP-DOOR-OPEN"]
+
+[[rule]]
+do = ["climb ?up ?metal ramp|slide|chute"]
+at = ["CELLAR"]
+text = "You try to ascend the ramp, but it is impossible, and you slide back down."
+
+[[rule]]
+do = ["climb ?up chimney", "enter chimney|fireplace"]
+at = ["STUDIO"]
+then = ["walk up"]
+
+[[rule]]
+do = ["enter slide|chute", "climb ?down slide|chute", "slide ?down ?slide|chute", "ride slide|chute"]
+at = ["SLIDE-ROOM"]
+text = "You tumble down the slide...."
+then = ["go CELLAR"]
+
+# The bird's egg
+
+[[rule]]
+do = ["open EGG"]
+if = "!open:EGG"
+text = "You have neither the tools nor the expertise."
+note = "Only the thief can open it without harm. Forcing it is the rule 'break-egg'."
+
+[[rule]]
+id = "break-egg"
+do = ["break EGG", "break open EGG", "open EGG KNIFE|SWORD|SCREWDRIVER|WRENCH|AXE|STILETTO|RUSTY-KNIFE", "attack EGG ?SWORD", "throw EGG", "throw EGG *"]
+if = "!open:EGG"
+text = "The egg is now open, but the clumsiness of your attempt has seriously compromised its esthetic appeal."
+then = ["move BROKEN-EGG here", "when in:CANARY:EGG: move CANARY nowhere", "move EGG nowhere"]
+
+[[rule]]
+do = ["drop EGG", "drop NEST"]
+at = ["UP-A-TREE"]
+if = "in:EGG:NEST|has:EGG, has:NEST|has:EGG, !open:EGG"
+text = "The egg falls to the ground and springs open, seriously damaged."
+then = ["move BROKEN-EGG PATH", "when in:CANARY:EGG: move CANARY nowhere", "move EGG nowhere", "when has:NEST: move NEST PATH"]
+
+[[rule]]
+id = "wind"
+do = ["wind CANARY", "wind up CANARY", "turn CANARY"]
+at = ["FOREST-1", "FOREST-2", "FOREST-3", "PATH", "UP-A-TREE", "CLEARING"]
+once = true
+text = "The canary chirps, slightly off-key, an aria from a forgotten opera. From out of the greenery flies a lovely songbird. It perches on a limb just over your head and opens its beak to sing. As it does so a beautiful brass bauble drops from its mouth, bounces off the top of your head, and lands glimmering in the grass. As the canary winds down, the songbird flies away."
+then = ["when at:UP-A-TREE: move BAUBLE PATH", "when !at:UP-A-TREE: move BAUBLE here"]
+
+[[rule]]
+do = ["wind CANARY", "wind up CANARY", "turn CANARY"]
+text = "The canary chirps blithely, if somewhat tinnily, for a short time."
+
+[[rule]]
+do = ["wind BROKEN-CANARY", "wind up BROKEN-CANARY"]
+text = "There is an unpleasant grinding noise from inside the canary."
+
+# ---------------------------------------------------------------- the troll, the maze and the cyclops
+
+[[rule]]
+id = "glow"
+on = "enter"
+at = ["CELLAR", "EW-PASSAGE", "MAZE-1"]
+if = "has:SWORD, !TROLL-FLAG"
+text = "Your sword is glowing with a faint blue glow."
+
+[[rule]]
+on = "enter"
+at = ["TROLL-ROOM"]
+if = "has:SWORD, !TROLL-FLAG"
+text = "Your sword has begun to glow very brightly."
+
+[[rule]]
+on = "enter"
+at = ["CYCLOPS-ROOM"]
+if = "has:SWORD, !CYCLOPS-FLAG"
+text = "Your sword has begun to glow very brightly."
+
+[[rule]]
+id = "troll-gone"
+on = "turn"
+at = ["TROLL-ROOM"]
+if = "beaten:TROLL"
+once = true
+text = "Almost as soon as the troll is beaten, a cloud of sinister black fog envelops him, and when the fog lifts, he has disappeared."
+then = ["when in:AXE:TROLL: move AXE here", "move TROLL nowhere"]
+
+[[rule]]
+do = ["take BONES", "push BONES", "pull BONES", "move BONES", "kick BONES", "rub BONES", "search BONES"]
+at = ["MAZE-5"]
+text = "A ghost appears in the room and is appalled at your desecration of the remains of a fellow adventurer. He casts a curse on your valuables and banishes them to the Land of the Living Dead. The ghost leaves, muttering obscenities."
+then = ["curse LAND-OF-LIVING-DEAD"]
+
+[[rule]]
+id = "pulse"
+on = "turn"
+if = "has:RUSTY-KNIFE, has:SWORD"
+once = true
+text = "As you touch the rusty knife, your sword gives a single pulse of blinding blue light."
+
+[[rule]]
+id = "odysseus"
+do = ["odysseus|ulysses", "say odysseus|ulysses ?CYCLOPS", "say name odysseus|ulysses"]
+at = ["CYCLOPS-ROOM"]
+if = "!MAGIC-FLAG, !ASLEEP"
+text = "The cyclops, hearing the name of his father's deadly nemesis, flees the room by knocking down the wall on the east of the room."
+then = ["set MAGIC-FLAG", "set CYCLOPS-FLAG", "move CYCLOPS nowhere"]
+note = "Any way of naming Odysseus or Ulysses aloud, or claiming to be him, will do."
+
+[[rule]]
+do = ["odysseus|ulysses", "say odysseus|ulysses"]
+text = "Wasn't he a sailor?"
+
+[[rule]]
+id = "feed"
+do = ["give LUNCH ?CYCLOPS", "give CYCLOPS LUNCH", "throw LUNCH CYCLOPS"]
+at = ["CYCLOPS-ROOM"]
+if = "!CYCLOPS-FLAG"
+text = "The cyclops says \"Mmm Mmm. I love hot peppers! But oh, could I use a drink. Perhaps I could drink the blood of that thing.\" From the gleam in his eye, it could be surmised that you are \"that thing\"."
+then = ["move LUNCH nowhere", "set THIRSTY", "set WRATH 0"]
+
+[[rule]]
+id = "water-him"
+do = ["give WATER|BOTTLE ?CYCLOPS", "give CYCLOPS WATER|BOTTLE"]
+at = ["CYCLOPS-ROOM"]
+if = "THIRSTY, !CYCLOPS-FLAG, in:WATER:BOTTLE, has:BOTTLE"
+text = "The cyclops takes the bottle, checks that it's open, and drinks the water. A moment later, he lets out a yawn that nearly blows you over, and then falls fast asleep (what did you put in that drink, anyway?)."
+then = ["move WATER nowhere", "move BOTTLE here", "open BOTTLE", "set CYCLOPS-FLAG", "set ASLEEP", "calm CYCLOPS"]
+
+[[rule]]
+do = ["give WATER|BOTTLE ?CYCLOPS", "give CYCLOPS WATER|BOTTLE"]
+at = ["CYCLOPS-ROOM"]
+if = "!CYCLOPS-FLAG"
+text = "The cyclops apparently is not thirsty and refuses your generous offer."
+
+[[rule]]
+do = ["give GARLIC ?CYCLOPS", "give CYCLOPS GARLIC"]
+at = ["CYCLOPS-ROOM"]
+text = "The cyclops may be hungry, but there is a limit."
+
+[[rule]]
+do = ["attack CYCLOPS", "attack CYCLOPS *", "kick CYCLOPS", "push CYCLOPS"]
+at = ["CYCLOPS-ROOM"]
+if = "!CYCLOPS-FLAG"
+text = "The cyclops shrugs but otherwise ignores your pitiful attempt."
+then = ["set THIRSTY"]
+
+[[rule]]
+do = ["attack CYCLOPS", "attack CYCLOPS *", "wake CYCLOPS", "wake up CYCLOPS", "kick CYCLOPS"]
+at = ["CYCLOPS-ROOM"]
+if = "ASLEEP"
+text = "The cyclops yawns and stares at the thing that woke him up."
+then = ["clear CYCLOPS-FLAG", "clear ASLEEP", "set THIRSTY"]
+
+[[rule]]
+id = "wrath"
+on = "turn"
+at = ["CYCLOPS-ROOM"]
+if = "THIRSTY, !CYCLOPS-FLAG"
+then = [
+  "add WRATH 1",
+  "when WRATH=2: say The cyclops seems somewhat agitated.",
+  "when WRATH=3: say The cyclops appears to be getting more agitated.",
+  "when WRATH=4: say The cyclops is moving about the room, looking for something.",
+  "when WRATH=5: say The cyclops was looking for salt and pepper. No doubt they are condiments for his upcoming snack.",
+  "when WRATH=6: say The cyclops is moving toward you in an unfriendly manner.",
+  "when WRATH=7: say You have two choices: 1. Leave  2. Become dinner.",
+  "when WRATH>=8: say The cyclops, tired of all of your games and trickery, grabs you firmly. As he licks his chops, he says \"Mmm. Just like Mom used to make 'em.\" It's nice to be appreciated.",
+  "when WRATH>=8: die",
+]
+
+[[rule]]
+do = ["take CHALICE", "take all", "take everything"]
+at = ["TREASURE-ROOM"]
+if = "in:THIEF:TREASURE-ROOM, !beaten:THIEF"
+text = "You'd be stabbed in the back first."
+
+# ---------------------------------------------------------------- caverns, mirrors and the temple
+
+[[rule]]
+id = "echo"
+do = ["echo", "say echo"]
+at = ["LOUD-ROOM"]
+if = "!LOUD-FLAG"
+text = "The acoustics of the room change subtly."
+then = ["set LOUD-FLAG"]
+
+[[rule]]
+do = ["take BAR", "take all", "take everything", "take BAR *"]
+at = ["LOUD-ROOM"]
+if = "!LOUD-FLAG, !QUIET"
+text = "Your words come back at you from every wall, louder each time: \"bar bar bar...\" You can't hear yourself think, and you clap your hands to your ears instead."
+
+[[rule]]
+id = "too-loud"
+on = "turn"
+at = ["LOUD-ROOM"]
+if = "GATES-OPEN, !LOW-TIDE"
+text = "It is unbearably loud here, with an ear-splitting roar seeming to come from all around you. There is a pounding in your head which won't stop. With a tremendous effort, you scramble out of the room."
+then = ["go DAMP-CAVE|ROUND-ROOM|DEEP-CANYON"]
+
+[[rule]]
+id = "mirror"
+do = ["rub MIRROR-1"]
+at = ["MIRROR-ROOM-1"]
+if = "!MIRROR-BROKEN"
+text = "There is a rumble from deep within the earth and the room shakes."
+then = ["go MIRROR-ROOM-2"]
+
+[[rule]]
+id = "mirror"
+do = ["rub MIRROR-2"]
+at = ["MIRROR-ROOM-2"]
+if = "!MIRROR-BROKEN"
+text = "There is a rumble from deep within the earth and the room shakes."
+then = ["go MIRROR-ROOM-1"]
+
+[[rule]]
+do = ["break MIRROR-1|MIRROR-2", "attack MIRROR-1|MIRROR-2", "break MIRROR-1|MIRROR-2 *", "throw * MIRROR-1|MIRROR-2"]
+if = "!MIRROR-BROKEN"
+text = "You have broken the mirror. I hope you have a seven years' supply of good luck handy."
+then = ["set MIRROR-BROKEN"]
+
+[[rule]]
+id = "tie"
+do = ["tie ROPE ?RAILING", "tie ROPE *", "throw ROPE ?over RAILING"]
+at = ["DOME-ROOM"]
+if = "!DOME-FLAG"
+text = "The rope drops over the side and comes within ten feet of the floor."
+then = ["set DOME-FLAG", "move ROPE here", "hide ROPE"]
+
+[[rule]]
+do = ["tie ROPE", "tie ROPE *"]
+if = "!at:DOME-ROOM"
+text = "You can't tie the rope to that."
+
+[[rule]]
+do = ["untie rope", "untie rope railing"]
+at = ["DOME-ROOM"]
+if = "DOME-FLAG"
+text = "The rope is now untied."
+then = ["clear DOME-FLAG", "show ROPE"]
+
+[[rule]]
+do = ["take rope"]
+at = ["DOME-ROOM"]
+if = "DOME-FLAG"
+text = "The rope is tied to the railing."
+
+[[rule]]
+do = ["climb ?down rope", "slide ?down rope", "enter rope"]
+at = ["DOME-ROOM"]
+if = "DOME-FLAG"
+then = ["walk down"]
+
+[[rule]]
+do = ["jump", "jump *"]
+at = ["DOME-ROOM"]
+if = "!DOME-FLAG"
+text = "I'm afraid that the leap you attempted has done you in."
+then = ["die"]
+
+[[rule]]
+id = "pray"
+do = ["pray", "pray *"]
+at = ["SOUTH-TEMPLE"]
+then = ["go FOREST-1"]
+
+[[rule]]
+do = ["pray", "pray *"]
+text = "If you pray enough, your prayers may be answered."
+
+[[rule]]
+id = "bell"
+do = ["ring BELL"]
+at = ["ENTRANCE-TO-HADES"]
+if = "!LLD-FLAG"
+text = "The bell suddenly becomes red hot and falls to the ground. The wraiths, as if paralyzed, stop their jeering and slowly turn to face you. On their ashen faces, the expression of a long-forgotten terror takes shape."
+then = ["set XB", "move BELL nowhere", "move HOT-BELL here", "clock XB 7", "clock COOL 20", "when has:CANDLES: say In your confusion, the candles drop to the ground (and they are out).", "when has:CANDLES: douse CANDLES", "when has:CANDLES: move CANDLES here"]
+
+[[rule]]
+do = ["ring BELL"]
+text = "Ding, dong."
+
+[[rule]]
+do = ["take HOT-BELL", "ring HOT-BELL", "rub HOT-BELL"]
+text = "The bell is very hot and cannot be taken."
+
+[[rule]]
+do = ["pour WATER ?HOT-BELL", "throw WATER HOT-BELL"]
+if = "here:HOT-BELL, has:WATER"
+text = "The water cools the bell and is evaporated."
+then = ["move WATER nowhere", "move HOT-BELL nowhere", "move BELL here", "stop COOL"]
+
+[[rule]]
+id = "candles-lit"
+on = "turn"
+at = ["ENTRANCE-TO-HADES"]
+if = "XB, !XC, has:CANDLES, shining:CANDLES"
+text = "The flames flicker wildly and appear to dance. The earth beneath your feet trembles, and your legs nearly buckle beneath you. The spirits cower at your unearthly power."
+then = ["set XC", "stop XB", "clock XC 5"]
+
+[[rule]]
+id = "exorcise"
+do = ["read BOOK", "read prayer", "read BOOK *"]
+at = ["ENTRANCE-TO-HADES"]
+if = "XC, !LLD-FLAG, has:BOOK"
+text = "Each word of the prayer reverberates through the hall in a deafening confusion. As the last word fades, a voice, loud and commanding, speaks: \"Begone, fiends!\" A heart-stopping scream fills the cavern, and the spirits, sensing a greater power, flee through the walls."
+then = ["set LLD-FLAG", "clear XB", "clear XC", "stop XB", "stop XC", "move GHOSTS nowhere"]
+
+[[rule]]
+do = ["exorcise GHOSTS", "exorcise *", "banish GHOSTS"]
+at = ["ENTRANCE-TO-HADES"]
+if = "!LLD-FLAG, has:BELL, has:BOOK, has:CANDLES"
+text = "You must perform the ceremony."
+
+[[rule]]
+do = ["exorcise GHOSTS", "exorcise *", "banish GHOSTS"]
+at = ["ENTRANCE-TO-HADES"]
+if = "!LLD-FLAG"
+text = "You aren't equipped for an exorcism."
+
+[[rule]]
+do = ["attack GHOSTS", "attack GHOSTS *"]
+at = ["ENTRANCE-TO-HADES"]
+text = "How can you attack a spirit with material objects?"
+
+[[rule]]
+id = "bell-fades"
+on = "clock XB"
+then = ["clear XB", "when at:ENTRANCE-TO-HADES: say The tension of this ceremony is broken, and the wraiths, amused but shaken at your clumsy attempt, resume their hideous jeering."]
+
+[[rule]]
+id = "flames-fade"
+on = "clock XC"
+if = "!LLD-FLAG"
+then = ["clear XB", "clear XC", "when at:ENTRANCE-TO-HADES: say The tension of this ceremony is broken, and the wraiths, amused but shaken at your clumsy attempt, resume their hideous jeering."]
+
+[[rule]]
+id = "bell-cools"
+on = "clock COOL"
+then = ["move HOT-BELL nowhere", "move BELL ENTRANCE-TO-HADES", "when at:ENTRANCE-TO-HADES: say The bell appears to have cooled down."]
+
+[[rule]]
+do = ["enter gate|gateway"]
+at = ["ENTRANCE-TO-HADES"]
+then = ["walk south"]
+
+[[rule]]
+id = "gust"
+on = "turn"
+at = ["TINY-CAVE"]
+if = "has:CANDLES, shining:CANDLES"
+chance = 50
+text = "A gust of wind blows out your candles!"
+then = ["douse CANDLES"]
+
+[[rule]]
+do = ["light CANDLES TORCH", "burn CANDLES TORCH"]
+if = "!shining:CANDLES, shining:TORCH"
+text = "The heat from the torch is so intense that the candles are vaporized."
+then = ["move CANDLES nowhere"]
+
+[[rule]]
+do = ["count CANDLES"]
+text = "Let's see, how many objects in a pair? Don't tell me, I'll get it."
+
+[[rule]]
+do = ["douse TORCH"]
+text = "You nearly burn your hand trying to extinguish the flame."
+
+# ---------------------------------------------------------------- the dam and the reservoir
+
+[[rule]]
+id = "yellow"
+do = ["push YELLOW-BUTTON"]
+at = ["MAINTENANCE-ROOM"]
+text = "Click."
+then = ["set GATE-FLAG"]
+
+[[rule]]
+id = "brown"
+do = ["push BROWN-BUTTON"]
+at = ["MAINTENANCE-ROOM"]
+text = "Click."
+then = ["clear GATE-FLAG"]
+
+[[rule]]
+id = "red"
+do = ["push RED-BUTTON"]
+at = ["MAINTENANCE-ROOM"]
+if = "!LIGHTS"
+text = "The lights within the room come on."
+then = ["set LIGHTS", "brighten MAINTENANCE-ROOM"]
+
+[[rule]]
+id = "red"
+do = ["push RED-BUTTON"]
+at = ["MAINTENANCE-ROOM"]
+if = "LIGHTS"
+text = "The lights within the room shut off."
+then = ["clear LIGHTS", "darken MAINTENANCE-ROOM"]
+
+[[rule]]
+id = "blue"
+do = ["push BLUE-BUTTON"]
+at = ["MAINTENANCE-ROOM"]
+if = "!LEAKING, !PLUGGED"
+text = "There is a rumbling sound and a stream of water appears to burst from the east wall of the room (apparently, a leak has occurred in a pipe)."
+then = ["set LEAKING", "show LEAK"]
+
+[[rule]]
+do = ["push BLUE-BUTTON"]
+at = ["MAINTENANCE-ROOM"]
+text = "The blue button appears to be jammed."
+
+[[rule]]
+do = ["read YELLOW-BUTTON|BROWN-BUTTON|RED-BUTTON|BLUE-BUTTON", "read buttons"]
+at = ["MAINTENANCE-ROOM"]
+text = "They're greek to you."
+
+[[rule]]
+id = "plug"
+do = ["put PUTTY LEAK", "plug LEAK ?PUTTY", "stop LEAK ?PUTTY", "fix LEAK ?PUTTY", "repair LEAK ?PUTTY"]
+at = ["MAINTENANCE-ROOM"]
+if = "LEAKING, has:PUTTY"
+text = "By some miracle of Zorkian technology, you have managed to stop the leak in the dam."
+then = ["clear LEAKING", "set PLUGGED", "hide LEAK"]
+
+[[rule]]
+id = "rising"
+on = "turn"
+if = "LEAKING"
+then = [
+  "add LEVEL 1",
+  "when at:MAINTENANCE-ROOM, LEVEL<=2: say The water level here is now up to your ankles.",
+  "when at:MAINTENANCE-ROOM, LEVEL>=3, LEVEL<=4: say The water level here is now up to your shins.",
+  "when at:MAINTENANCE-ROOM, LEVEL>=5, LEVEL<=6: say The water level here is now up to your knees.",
+  "when at:MAINTENANCE-ROOM, LEVEL>=7, LEVEL<=8: say The water level here is now up to your hips.",
+  "when at:MAINTENANCE-ROOM, LEVEL>=9, LEVEL<=10: say The water level here is now up to your waist.",
+  "when at:MAINTENANCE-ROOM, LEVEL>=11, LEVEL<=12: say The water level here is now up to your chest.",
+  "when at:MAINTENANCE-ROOM, LEVEL=13: say The water level here is now up to your neck.",
+  "when LEVEL>=14: set FLOODED",
+  "when LEVEL>=14: clear LEAKING",
+  "when LEVEL>=14, at:MAINTENANCE-ROOM: say I'm afraid you have done drowned yourself.",
+  "when LEVEL>=14, at:MAINTENANCE-ROOM: die",
+]
+
+[[rule]]
+do = ["take TOOL-CHEST", "open TOOL-CHEST", "push TOOL-CHEST"]
+at = ["MAINTENANCE-ROOM"]
+text = "The chests are so rusty and corroded that they crumble when you touch them."
+then = ["move TOOL-CHEST nowhere"]
+
+[[rule]]
+do = ["squeeze TUBE"]
+if = "open:TUBE, in:PUTTY:TUBE"
+text = "The viscous material oozes into your hand."
+then = ["move PUTTY me"]
+
+[[rule]]
+do = ["squeeze TUBE"]
+if = "!open:TUBE"
+text = "The tube is closed."
+
+[[rule]]
+id = "open-gates"
+do = ["turn BOLT ?WRENCH", "loosen BOLT ?WRENCH", "undo BOLT ?WRENCH", "unscrew BOLT ?WRENCH", "use WRENCH BOLT", "put WRENCH BOLT"]
+at = ["DAM-ROOM"]
+if = "GATE-FLAG, has:WRENCH, !GATES-OPEN"
+text = "The sluice gates open and water pours through the dam."
+then = ["set GATES-OPEN", "clock TIDE 8"]
+
+[[rule]]
+id = "close-gates"
+do = ["turn BOLT ?WRENCH", "tighten BOLT ?WRENCH", "use WRENCH BOLT", "put WRENCH BOLT"]
+at = ["DAM-ROOM"]
+if = "GATE-FLAG, has:WRENCH, GATES-OPEN"
+text = "The sluice gates close and water starts to collect behind the dam."
+then = ["clear GATES-OPEN", "clock TIDE 8"]
+
+[[rule]]
+do = ["turn BOLT ?WRENCH", "loosen BOLT ?WRENCH", "undo BOLT ?WRENCH", "unscrew BOLT ?WRENCH", "use WRENCH BOLT"]
+at = ["DAM-ROOM"]
+if = "has:WRENCH"
+text = "The bolt won't turn with your best effort."
+
+[[rule]]
+do = ["turn BOLT", "turn BOLT *", "loosen BOLT", "undo BOLT", "unscrew BOLT"]
+at = ["DAM-ROOM"]
+text = "The bolt won't turn with that. It wants the proper tool."
+
+[[rule]]
+do = ["take BOLT|BUBBLE|CONTROL-PANEL"]
+at = ["DAM-ROOM"]
+text = "It is an integral part of the control panel."
+
+[[rule]]
+do = ["oil BOLT ?PUTTY", "put PUTTY BOLT"]
+at = ["DAM-ROOM"]
+text = "Hmm. It appears the tube contained glue, not oil. Turning the bolt won't get any easier...."
+
+[[rule]]
+id = "drained"
+on = "clock TIDE"
+if = "GATES-OPEN"
+then = [
+  "set LOW-TIDE", "show TRUNK",
+  "when at:RESERVOIR, IN-BOAT: say The water level has dropped to the point at which the boat can no longer stay afloat. It sinks into the mud.",
+  "when at:DEEP-CANYON: say The roar of rushing water is quieter now.",
+  "when at:RESERVOIR-NORTH|at:RESERVOIR-SOUTH: say The water level is now quite low here and you could easily cross over to the other side.",
+]
+
+[[rule]]
+id = "refilled"
+on = "clock TIDE"
+if = "!GATES-OPEN"
+then = [
+  "clear LOW-TIDE", "when in:TRUNK:RESERVOIR: hide TRUNK",
+  "when at:RESERVOIR, IN-BOAT: say The boat lifts gently out of the mud and is now floating on the reservoir.",
+  "when at:DEEP-CANYON: say A sound, like that of flowing water, starts to come from below.",
+  "when at:RESERVOIR-NORTH|at:RESERVOIR-SOUTH: say You notice that the water level has risen to the point that it is impossible to cross.",
+  "when at:RESERVOIR, !IN-BOAT: say You are lifted up by the rising river! You try to swim, but the currents are too strong. You come closer, closer to the awesome structure of Flood Control Dam #3. The dam beckons to you. The roar of the water nearly deafens you, but you remain conscious as you tumble over the dam toward your certain doom among the rocks at its base.",
+  "when at:RESERVOIR, !IN-BOAT: die",
+]
+
+# ---------------------------------------------------------------- the boat and the river
+
+[[rule]]
+id = "inflate"
+do = ["inflate INFLATABLE-BOAT PUMP", "fill INFLATABLE-BOAT PUMP", "inflate INFLATABLE-BOAT", "pump up INFLATABLE-BOAT ?PUMP", "pump INFLATABLE-BOAT", "blow up INFLATABLE-BOAT PUMP", "use PUMP INFLATABLE-BOAT"]
+if = "has:PUMP|here:PUMP, in:INFLATABLE-BOAT:here"
+text = "The boat inflates and appears seaworthy."
+then = ["when !LABEL-SEEN: say A tan label is lying inside the boat.", "set LABEL-SEEN", "move INFLATABLE-BOAT nowhere", "move INFLATED-BOAT here"]
+
+[[rule]]
+do = ["inflate INFLATABLE-BOAT", "inflate INFLATABLE-BOAT PUMP", "pump up INFLATABLE-BOAT ?PUMP", "fill INFLATABLE-BOAT PUMP"]
+if = "has:PUMP|here:PUMP"
+text = "The boat must be on the ground to be inflated."
+
+[[rule]]
+do = ["inflate INFLATABLE-BOAT", "inflate INFLATABLE-BOAT *", "blow up INFLATABLE-BOAT", "blow INFLATABLE-BOAT"]
+text = "You don't have enough lung power to inflate it."
+
+[[rule]]
+do = ["inflate PUNCTURED-BOAT", "inflate PUNCTURED-BOAT *"]
+text = "No chance. Some moron punctured it."
+
+[[rule]]
+id = "patch"
+do = ["put PUTTY PUNCTURED-BOAT", "plug PUNCTURED-BOAT ?PUTTY", "fix PUNCTURED-BOAT ?PUTTY", "repair PUNCTURED-BOAT ?PUTTY", "patch PUNCTURED-BOAT ?PUTTY"]
+if = "has:PUTTY"
+text = "Well done. The boat is repaired."
+then = ["move PUNCTURED-BOAT nowhere", "move INFLATABLE-BOAT here"]
+
+[[rule]]
+do = ["deflate INFLATED-BOAT", "open valve"]
+if = "IN-BOAT"
+text = "You can't deflate the boat while you're in it."
+
+[[rule]]
+id = "deflate"
+do = ["deflate INFLATED-BOAT", "open valve"]
+if = "in:INFLATED-BOAT:here"
+text = "The boat deflates."
+then = ["pour INFLATED-BOAT here", "move INFLATED-BOAT nowhere", "move INFLATABLE-BOAT here"]
+
+[[rule]]
+do = ["deflate INFLATED-BOAT"]
+text = "The boat must be on the ground to be deflated."
+
+[[rule]]
+id = "puncture"
+do = ["enter INFLATED-BOAT"]
+if = "!IN-BOAT, SHARP, in:INFLATED-BOAT:here"
+text = "Oops! Something sharp seems to have slipped and punctured the boat. The boat deflates to the sounds of hissing, sputtering, and cursing."
+then = ["pour INFLATED-BOAT here", "move INFLATED-BOAT nowhere", "move PUNCTURED-BOAT here"]
+
+[[rule]]
+id = "board"
+do = ["enter INFLATED-BOAT"]
+if = "!IN-BOAT, in:INFLATED-BOAT:here"
+text = "You are now in the magic boat."
+then = ["set IN-BOAT"]
+
+[[rule]]
+do = ["enter INFLATED-BOAT"]
+if = "!IN-BOAT"
+text = "The boat must be on the ground to get into it."
+
+[[rule]]
+do = ["exit INFLATED-BOAT", "out", "stand", "stand up"]
+if = "IN-BOAT, AFLOAT, !LOW-TIDE|!at:RESERVOIR"
+text = "You realize that getting out here would be fatal."
+
+[[rule]]
+id = "step-out"
+do = ["exit INFLATED-BOAT", "out", "stand", "stand up"]
+if = "IN-BOAT"
+text = "You are on your own feet again."
+then = ["clear IN-BOAT"]
+
+[[rule]]
+do = ["take INFLATED-BOAT"]
+if = "IN-BOAT"
+text = "You can't take the boat while you're in it."
+
+[[rule]]
+do = ["launch ?INFLATED-BOAT"]
+if = "IN-BOAT, AFLOAT"
+text = "You are on the water already, or have you forgotten?"
+
+[[rule]]
+id = "launch"
+do = ["launch ?INFLATED-BOAT", "row", "sail", "push off"]
+at = ["DAM-BASE"]
+if = "IN-BOAT"
+then = ["go RIVER-1", "move INFLATED-BOAT here", "clock RIVER 4"]
+
+[[rule]]
+id = "launch"
+do = ["launch ?INFLATED-BOAT", "row", "sail", "push off"]
+at = ["WHITE-CLIFFS-NORTH"]
+if = "IN-BOAT"
+then = ["go RIVER-3", "move INFLATED-BOAT here", "clock RIVER 3"]
+
+[[rule]]
+id = "launch"
+do = ["launch ?INFLATED-BOAT", "row", "sail", "push off"]
+at = ["WHITE-CLIFFS-SOUTH", "SANDY-BEACH"]
+if = "IN-BOAT"
+then = ["go RIVER-4", "move INFLATED-BOAT here", "clock RIVER 2"]
+
+[[rule]]
+id = "launch"
+do = ["launch ?INFLATED-BOAT", "row", "sail", "push off"]
+at = ["SHORE"]
+if = "IN-BOAT"
+then = ["go RIVER-5", "move INFLATED-BOAT here", "clock RIVER 1"]
+
+[[rule]]
+id = "launch"
+do = ["launch ?INFLATED-BOAT", "row", "sail", "push off"]
+at = ["RESERVOIR-SOUTH", "RESERVOIR-NORTH"]
+if = "IN-BOAT, !LOW-TIDE"
+then = ["go RESERVOIR", "move INFLATED-BOAT here"]
+
+[[rule]]
+id = "launch"
+do = ["launch ?INFLATED-BOAT", "row", "sail", "push off"]
+at = ["STREAM-VIEW"]
+if = "IN-BOAT"
+then = ["go IN-STREAM", "move INFLATED-BOAT here"]
+
+[[rule]]
+do = ["launch ?INFLATED-BOAT"]
+if = "IN-BOAT"
+text = "You can't launch it here."
+
+[[rule]]
+do = ["launch ?INFLATED-BOAT"]
+if = "here:INFLATED-BOAT"
+text = "You're not in the boat!"
+
+[[rule]]
+do = ["north|south|east|west|northeast|northwest|southeast|southwest|up|down|in"]
+if = "IN-BOAT, !AFLOAT"
+text = "You are sitting in a boat on dry land. Get out of it first, or launch it."
+
+[[rule]]
+do = ["land ?INFLATED-BOAT"]
+at = ["RIVER-1", "RIVER-3"]
+then = ["walk west"]
+
+[[rule]]
+do = ["land ?INFLATED-BOAT"]
+at = ["RIVER-5"]
+then = ["walk east"]
+
+[[rule]]
+do = ["land ?INFLATED-BOAT"]
+at = ["RIVER-2"]
+text = "There is no safe landing spot here."
+
+[[rule]]
+do = ["land ?INFLATED-BOAT"]
+at = ["RIVER-4"]
+text = "You can land either to the east or the west."
+
+[[rule]]
+do = ["land ?INFLATED-BOAT"]
+at = ["RESERVOIR"]
+text = "You can land either to the north or the south."
+
+[[rule]]
+do = ["land ?INFLATED-BOAT", "south"]
+at = ["IN-STREAM"]
+then = ["go STREAM-VIEW", "move INFLATED-BOAT here"]
+
+[[rule]]
+id = "boat-follows"
+on = "enter"
+if = "IN-BOAT, !in:INFLATED-BOAT:here"
+then = ["move INFLATED-BOAT here", "when at:RIVER-2: clock RIVER 4", "when at:RIVER-3: clock RIVER 3", "when at:RIVER-4: clock RIVER 2", "when at:RIVER-5: clock RIVER 1"]
+
+[[rule]]
+id = "drift"
+on = "clock RIVER"
+at = ["RIVER-1", "RIVER-2", "RIVER-3", "RIVER-4"]
+text = "The flow of the river carries you downstream."
+then = ["walk down"]
+
+[[rule]]
+id = "over-the-falls"
+on = "clock RIVER"
+at = ["RIVER-5"]
+text = "Unfortunately, the magic boat doesn't provide protection from the rocks and boulders one meets at the bottom of waterfalls. Including this one."
+then = ["clear IN-BOAT", "move INFLATED-BOAT nowhere", "die"]
+
+[[rule]]
+id = "buoy"
+on = "turn"
+at = ["RIVER-4", "SANDY-BEACH", "WHITE-CLIFFS-SOUTH"]
+if = "has:BUOY, in:EMERALD:BUOY"
+once = true
+text = "You notice something funny about the feel of the buoy."
+
+[[rule]]
+do = ["swim", "swim *", "enter river|water|reservoir|lake", "jump river|water|reservoir|lake"]
+if = "WATERSIDE"
+text = "A look before leaping reveals that the water is wide and dangerous, with swift currents and large, half-hidden rocks. You decide to forgo your swim."
+
+[[rule]]
+id = "dig"
+do = ["dig ?SAND ?SHOVEL", "dig hole ?SHOVEL", "dig hole SAND ?SHOVEL"]
+at = ["SANDY-CAVE"]
+if = "has:SHOVEL"
+then = [
+  "add DIGS 1",
+  "when DIGS=1: say You seem to be digging a hole here.",
+  "when DIGS=2: say The hole is getting deeper, but that's about it.",
+  "when DIGS=3: say You are surrounded by a wall of sand on all sides.",
+  "when DIGS=4, !hidden:SCARAB: say You dig a little deeper and find nothing more.",
+  "when DIGS=4, hidden:SCARAB: say You can see a scarab here in the sand.",
+  "when DIGS=4: show SCARAB",
+  "when DIGS>=5: say The hole collapses, smothering you.",
+  "when DIGS>=5: die",
+]
+note = "Digging on after the scarab has been found is fatal."
+
+[[rule]]
+do = ["dig ?SAND", "dig hole", "dig SAND *"]
+at = ["SANDY-CAVE", "SANDY-BEACH"]
+text = "There's no reason to be digging here with that."
+
+[[rule]]
+id = "rainbow"
+do = ["wave SCEPTRE", "raise SCEPTRE", "wave SCEPTRE rainbow", "point SCEPTRE rainbow"]
+at = ["ARAGAIN-FALLS", "END-OF-RAINBOW"]
+if = "!RAINBOW-FLAG"
+text = "Suddenly, the rainbow appears to become solid and, I venture, walkable (I think the giveaway was the stairs and bannister)."
+then = ["set RAINBOW-FLAG", "show POT-OF-GOLD", "when at:END-OF-RAINBOW, in:POT-OF-GOLD:END-OF-RAINBOW: say A shimmering pot of gold appears at the end of the rainbow."]
+
+[[rule]]
+do = ["wave SCEPTRE", "raise SCEPTRE", "wave SCEPTRE rainbow"]
+at = ["ARAGAIN-FALLS", "END-OF-RAINBOW"]
+text = "The rainbow seems to have become somewhat run-of-the-mill."
+then = ["clear RAINBOW-FLAG"]
+
+[[rule]]
+do = ["wave SCEPTRE", "raise SCEPTRE"]
+at = ["ON-RAINBOW"]
+text = "The structural integrity of the rainbow is severely compromised, leaving you hanging in midair, supported only by water vapor. Bye."
+then = ["clear RAINBOW-FLAG", "die"]
+
+[[rule]]
+do = ["wave SCEPTRE", "raise SCEPTRE"]
+text = "A dazzling display of color briefly emanates from the sceptre."
+
+[[rule]]
+do = ["enter rainbow", "climb rainbow", "cross rainbow"]
+at = ["ARAGAIN-FALLS"]
+if = "RAINBOW-FLAG"
+then = ["walk west"]
+
+[[rule]]
+do = ["enter rainbow", "climb rainbow", "cross rainbow"]
+at = ["END-OF-RAINBOW"]
+if = "RAINBOW-FLAG"
+then = ["walk east"]
+
+[[rule]]
+do = ["enter rainbow", "climb rainbow", "cross rainbow"]
+at = ["ARAGAIN-FALLS", "END-OF-RAINBOW"]
+text = "Can you walk on water vapor?"
+
+[[rule]]
+do = ["jump", "jump *"]
+at = ["ARAGAIN-FALLS", "CANYON-VIEW"]
+text = "This was not a very safe place to try jumping. Nobody has ever done it twice."
+then = ["die"]
+
+[[rule]]
+do = ["fill BOTTLE ?water ?river|lake|stream|reservoir", "put water BOTTLE", "take water"]
+if = "WATERSIDE, has:BOTTLE, !in:WATER:BOTTLE"
+text = "The bottle is now full of water."
+then = ["open BOTTLE", "move WATER BOTTLE"]
+
+[[rule]]
+do = ["drink WATER", "drink water"]
+if = "here:WATER|has:WATER"
+text = "Thank you very much. I was rather thirsty (from all this talking, probably)."
+then = ["move WATER nowhere"]
+
+[[rule]]
+do = ["drink water", "drink ?river|lake|stream"]
+if = "WATERSIDE"
+text = "Thank you very much. I was rather thirsty (from all this talking, probably)."
+
+[[rule]]
+do = ["pour WATER", "pour out WATER", "drop WATER", "empty BOTTLE"]
+if = "has:WATER|here:WATER"
+text = "The water spills to the floor and evaporates immediately."
+then = ["move WATER nowhere"]
+
+# ---------------------------------------------------------------- the coal mine
+
+[[rule]]
+id = "bat"
+on = "enter"
+at = ["BAT-ROOM"]
+if = "!has:GARLIC, !here:GARLIC"
+text = """
+A large vampire bat, hanging from the ceiling, swoops down at you!
+
+    Fweep!
+    Fweep!
+    Fweep!
+
+The bat grabs you by the scruff of your neck and lifts you away...."""
+then = ["go MINE-1|MINE-2|MINE-3|MINE-4|LADDER-TOP|LADDER-BOTTOM|SQUEEKY-ROOM|MINE-ENTRANCE"]
+
+[[rule]]
+do = ["attack BAT", "attack BAT *", "take BAT"]
+at = ["BAT-ROOM"]
+text = "You can't reach him; he's on the ceiling."
+
+[[rule]]
+id = "lower"
+do = ["lower ?RAISED-BASKET|LOWERED-BASKET", "lower chain"]
+at = ["SHAFT-ROOM", "LOWER-SHAFT"]
+if = "!CAGE-DOWN"
+text = "The basket is lowered to the bottom of the shaft."
+then = ["set CAGE-DOWN", "move RAISED-BASKET LOWER-SHAFT", "move LOWERED-BASKET SHAFT-ROOM"]
+
+[[rule]]
+id = "raise"
+do = ["raise ?RAISED-BASKET|LOWERED-BASKET", "raise chain", "lift RAISED-BASKET|LOWERED-BASKET", "pull chain"]
+at = ["SHAFT-ROOM", "LOWER-SHAFT"]
+if = "CAGE-DOWN"
+text = "The basket is raised to the top of the shaft."
+then = ["clear CAGE-DOWN", "move RAISED-BASKET SHAFT-ROOM", "move LOWERED-BASKET LOWER-SHAFT"]
+
+[[rule]]
+do = ["take RAISED-BASKET"]
+text = "The cage is securely fastened to the iron chain."
+
+[[rule]]
+do = ["take LOWERED-BASKET", "put * LOWERED-BASKET", "examine LOWERED-BASKET", "open LOWERED-BASKET"]
+text = "The basket is at the other end of the chain."
+
+[[rule]]
+do = ["light MATCH", "attack MATCH"]
+at = ["LOWER-SHAFT", "TIMBER-ROOM"]
+text = "This room is drafty, and the match goes out instantly."
+
+[[rule]]
+do = ["attack MATCH"]
+if = "!burning:MATCH"
+text = "One of the matches starts to burn."
+then = ["light MATCH"]
+
+[[rule]]
+id = "light-shaft"
+on = "turn"
+at = ["LOWER-SHAFT"]
+if = "lit"
+once = true
+then = ["score 13 for bringing light to the bottom of the shaft"]
+
+[[rule]]
+id = "boom"
+on = "turn"
+at = ["GAS-ROOM"]
+if = "burning:TORCH|burning:CANDLES|burning:MATCH"
+text = """
+Oh dear. It appears that the smell coming from this room was coal gas. I would have thought twice about carrying flaming objects in here.
+
+      ** BOOOOOOOOOOOM **"""
+then = ["die"]
+
+[[rule]]
+do = ["turn MACHINE-SWITCH ?SCREWDRIVER", "move MACHINE-SWITCH ?SCREWDRIVER", "light MACHINE ?SCREWDRIVER", "turn MACHINE SCREWDRIVER", "flip MACHINE-SWITCH ?SCREWDRIVER", "use SCREWDRIVER MACHINE-SWITCH"]
+at = ["MACHINE-ROOM"]
+if = "has:SCREWDRIVER, open:MACHINE"
+text = "The machine doesn't seem to want to do anything."
+
+[[rule]]
+id = "diamond"
+do = ["turn MACHINE-SWITCH ?SCREWDRIVER", "move MACHINE-SWITCH ?SCREWDRIVER", "light MACHINE ?SCREWDRIVER", "turn MACHINE SCREWDRIVER", "flip MACHINE-SWITCH ?SCREWDRIVER", "use SCREWDRIVER MACHINE-SWITCH"]
+at = ["MACHINE-ROOM"]
+if = "has:SCREWDRIVER, in:COAL:MACHINE"
+text = "The machine comes to life (figuratively) with a dazzling display of colored lights and bizarre noises. After a few moments, the excitement abates."
+then = ["move COAL nowhere", "move DIAMOND MACHINE"]
+
+[[rule]]
+id = "slag"
+do = ["turn MACHINE-SWITCH ?SCREWDRIVER", "move MACHINE-SWITCH ?SCREWDRIVER", "light MACHINE ?SCREWDRIVER", "turn MACHINE SCREWDRIVER", "flip MACHINE-SWITCH ?SCREWDRIVER", "use SCREWDRIVER MACHINE-SWITCH"]
+at = ["MACHINE-ROOM"]
+if = "has:SCREWDRIVER"
+text = "The machine comes to life (figuratively) with a dazzling display of colored lights and bizarre noises. After a few moments, the excitement abates."
+then = ["pour MACHINE nowhere", "move GUNK MACHINE"]
+
+[[rule]]
+do = ["turn MACHINE-SWITCH", "turn MACHINE-SWITCH *", "push MACHINE-SWITCH", "light MACHINE", "flip MACHINE-SWITCH"]
+at = ["MACHINE-ROOM"]
+text = "It's not clear how to turn it with your bare hands."
+
+[[rule]]
+do = ["take GUNK", "rub GUNK"]
+text = "The slag was rather insubstantial, and crumbles into dust at your touch."
+then = ["move GUNK nowhere"]
+
+# ---------------------------------------------------------------- the end
+
+[[rule]]
+id = "won"
+on = "turn"
+if = "hoard>=129"
+once = true
+text = "An almost inaudible voice whispers in your ear, \"Look to your treasures for the final secret.\""
+then = ["set WON-FLAG", "show MAP", "move MAP TROPHY-CASE"]
+
+[[rule]]
+id = "barrow"
+do = ["west", "in", "enter barrow|door|tomb", "enter stone door|barrow"]
+at = ["STONE-BARROW"]
+text = """
+Inside the Barrow
+As you enter the barrow, the door closes inexorably behind you. Around you it is dark, but ahead is an enormous cavern, brightly lit. Through its center runs a wide stream. Spanning the stream is a small wooden footbridge, and beyond a path leads into a dark tunnel. Above the bridge, floating in the air, is a large sign. It reads: All ye who stand before this bridge have completed a great and perilous adventure which has tested your wit and courage. You have mastered the first part of the ZORK trilogy. Those who pass over this bridge must be prepared to undertake an even greater adventure that will severely test your skill and bravery!"""
+then = ["set DONE", "win"]
+
+# ---------------------------------------------------------------- pleasantries
+
+[[rule]]
+do = ["eat LUNCH", "eat GARLIC"]
+if = "has:LUNCH|here:LUNCH|has:GARLIC|here:GARLIC"
+text = "Thank you very much. It really hit the spot."
+then = ["when has:LUNCH|here:LUNCH: move LUNCH nowhere"]
+note = "Only the lunch can be eaten up. Nobody finishes a clove of garlic."
+
+[[rule]]
+do = ["hello ?sailor", "say hello ?sailor", "hi"]
+text = "Nothing happens here."
+if = "!here:THIEF, !here:TROLL, !here:CYCLOPS"
+
+[[rule]]
+do = ["xyzzy|plugh", "say xyzzy|plugh"]
+text = "A hollow voice says \"Fool.\""
+
+[[rule]]
+do = ["zork"]
+text = "At your service!"
+
+[[rule]]
+do = ["jump"]
+text = "Wheeeeeeeeee!!!!!"
+
+[[rule]]
+do = ["what grue", "examine grue", "what is grue"]
+text = "The grue is a sinister, lurking presence in the dark places of the earth. Its favorite diet is adventurers, but its insatiable appetite is tempered by its fear of light. No grue has ever been seen by the light of day, and few have survived its fearsome jaws to tell the tale."
+
+[[rule]]
+do = ["where grue"]
+text = "There is no grue here, but I'm sure there is at least one lurking in the darkness nearby. I wouldn't let my light go out if I were you!"
+
+# ---------------------------------------------------------------- places
+
+[room.WEST-OF-HOUSE]
+name = "West of House"
+region = "house-exterior"
+sacred = true
+text = "You are standing in an open field west of a white house, with a boarded front door.{path}"
+[room.WEST-OF-HOUSE.exits]
+north = "NORTH-OF-HOUSE"
+south = "SOUTH-OF-HOUSE"
+east = "=The door is boarded and you can't remove the boards."
+west = "FOREST-1"
+northeast = "NORTH-OF-HOUSE"
+southeast = "SOUTH-OF-HOUSE"
+southwest = { to = "STONE-BARROW", if = "WON-FLAG", secret = "WON-FLAG" }
+in = "=The door is boarded and you can't remove the boards."
+[room.WEST-OF-HOUSE.slots]
+path = [
+  { if = "WON-FLAG", text = " A secret path leads southwest into the forest." },
+  { text = "" },
+]
+
+[room.STONE-BARROW]
+name = "Stone Barrow"
+region = "house-exterior"
+sacred = true
+text = "You are standing in front of a massive barrow of stone. In the east face is a huge stone door which is open. You cannot see into the dark of the tomb."
+[room.STONE-BARROW.exits]
+northeast = "WEST-OF-HOUSE"
+west = "=The door is there."
+
+[room.NORTH-OF-HOUSE]
+name = "North of House"
+region = "house-exterior"
+sacred = true
+text = "You are facing the north side of a white house. There is no door here, and all the windows are boarded up. To the north a narrow path winds through the trees."
+[room.NORTH-OF-HOUSE.exits]
+north = "PATH"
+south = "=The windows are all boarded."
+east = "EAST-OF-HOUSE"
+west = "WEST-OF-HOUSE"
+southeast = "EAST-OF-HOUSE"
+southwest = "WEST-OF-HOUSE"
+
+[room.SOUTH-OF-HOUSE]
+name = "South of House"
+region = "house-exterior"
+sacred = true
+text = "You are facing the south side of a white house. There is no door here, and all the windows are boarded."
+[room.SOUTH-OF-HOUSE.exits]
+north = "=The windows are all boarded."
+south = "FOREST-3"
+east = "EAST-OF-HOUSE"
+west = "WEST-OF-HOUSE"
+northeast = "EAST-OF-HOUSE"
+northwest = "WEST-OF-HOUSE"
+
+[room.EAST-OF-HOUSE]
+name = "Behind House"
+region = "house-exterior"
+sacred = true
+text = "You are behind the white house. A path leads into the forest to the east. In one corner of the house there is a small window which is {window}"
+[room.EAST-OF-HOUSE.exits]
+north = "NORTH-OF-HOUSE"
+south = "SOUTH-OF-HOUSE"
+east = "CLEARING"
+west = { to = "KITCHEN", if = "KITCHEN-WINDOW-OPEN", else = "The kitchen window is closed." }
+northwest = "NORTH-OF-HOUSE"
+southwest = "SOUTH-OF-HOUSE"
+in = { to = "KITCHEN", if = "KITCHEN-WINDOW-OPEN", else = "The kitchen window is closed." }
+[room.EAST-OF-HOUSE.slots]
+window = [
+  { if = "KITCHEN-WINDOW-OPEN", text = "open." },
+  { text = "slightly ajar." },
+]
+
+[room.FOREST-1]
+name = "Forest"
+region = "forest"
+sacred = true
+text = "This is a forest, with trees in all directions. To the east, there appears to be sunlight."
+[room.FOREST-1.exits]
+north = "GRATING-CLEARING"
+south = "FOREST-3"
+east = "PATH"
+west = "=You would need a machete to go further west."
+up = "=There is no tree here suitable for climbing."
+
+[room.FOREST-2]
+name = "Forest"
+region = "forest"
+sacred = true
+text = "This is a dimly lit forest, with large trees all around."
+[room.FOREST-2.exits]
+north = "=The forest becomes impenetrable to the north."
+south = "CLEARING"
+east = "MOUNTAINS"
+west = "PATH"
+up = "=There is no tree here suitable for climbing."
+
+[room.MOUNTAINS]
+name = "Forest"
+region = "forest"
+sacred = true
+text = "The forest thins out, revealing impassable mountains."
+[room.MOUNTAINS.exits]
+north = "FOREST-2"
+south = "FOREST-2"
+east = "=The mountains are impassable."
+west = "FOREST-2"
+up = "=The mountains are impassable."
+
+[room.FOREST-3]
+name = "Forest"
+region = "forest"
+sacred = true
+text = "This is a dimly lit forest, with large trees all around."
+[room.FOREST-3.exits]
+north = "CLEARING"
+south = "=Storm-tossed trees block your way."
+east = "=The rank undergrowth prevents eastward movement."
+west = "FOREST-1"
+northwest = "SOUTH-OF-HOUSE"
+up = "=There is no tree here suitable for climbing."
+
+[room.PATH]
+name = "Forest Path"
+region = "forest"
+sacred = true
+text = "This is a path winding through a dimly lit forest. The path heads north-south here. One particularly large tree with some low branches stands at the edge of the path."
+[room.PATH.exits]
+north = "GRATING-CLEARING"
+south = "NORTH-OF-HOUSE"
+east = "FOREST-2"
+west = "FOREST-1"
+up = "UP-A-TREE"
+
+[room.UP-A-TREE]
+name = "Up a Tree"
+region = "forest"
+sacred = true
+text = "You are about 10 feet above the ground nestled among some large branches. The nearest branch above you is above your reach."
+[room.UP-A-TREE.exits]
+up = "=You cannot climb any higher."
+down = "PATH"
+
+[room.GRATING-CLEARING]
+name = "Clearing"
+region = "forest"
+sacred = true
+text = "You are in a clearing, with a forest surrounding you on all sides. A path leads south.{grate}"
+[room.GRATING-CLEARING.exits]
+north = "=The forest becomes impenetrable to the north."
+south = "PATH"
+east = "FOREST-2"
+west = "FOREST-1"
+down = { to = "GRATING-ROOM", if = "GRATE-OPEN", else = "The grating is closed!", secret = "GRATE-REVEALED" }
+[room.GRATING-CLEARING.slots]
+grate = [
+  { if = "GRATE-OPEN", text = "\nThere is an open grating, descending into darkness." },
+  { if = "GRATE-REVEALED", text = "\nThere is a grating securely fastened into the ground." },
+  { text = "" },
+]
+
+[room.CLEARING]
+name = "Clearing"
+region = "forest"
+sacred = true
+text = "You are in a small clearing in a well marked forest path that extends to the east and west."
+[room.CLEARING.exits]
+north = "FOREST-2"
+south = "FOREST-3"
+east = "CANYON-VIEW"
+west = "EAST-OF-HOUSE"
+up = "=There is no tree here suitable for climbing."
+
+[room.KITCHEN]
+name = "Kitchen"
+region = "house"
+sacred = true
+points = 10
+text = "You are in the kitchen of the white house. A table seems to have been used recently for the preparation of food. A passage leads to the west and a dark staircase can be seen leading upward. A dark chimney leads down and to the east is a small window which is {window}"
+[room.KITCHEN.exits]
+east = { to = "EAST-OF-HOUSE", if = "KITCHEN-WINDOW-OPEN", else = "The kitchen window is closed." }
+west = "LIVING-ROOM"
+up = "ATTIC"
+down = "=Only Santa Claus climbs down chimneys."
+out = { to = "EAST-OF-HOUSE", if = "KITCHEN-WINDOW-OPEN", else = "The kitchen window is closed." }
+[room.KITCHEN.slots]
+window = [
+  { if = "KITCHEN-WINDOW-OPEN", text = "open." },
+  { text = "slightly ajar." },
+]
+
+[room.ATTIC]
+name = "Attic"
+region = "house"
+dark = true
+sacred = true
+text = "This is the attic. The only exit is a stairway leading down."
+[room.ATTIC.exits]
+down = "KITCHEN"
+
+[room.LIVING-ROOM]
+name = "Living Room"
+region = "house"
+sacred = true
+text = "You are in the living room. There is a doorway to the east{door}a trophy case, {rug}"
+[room.LIVING-ROOM.exits]
+east = "KITCHEN"
+west = { to = "STRANGE-PASSAGE", if = "MAGIC-FLAG", else = "The door is nailed shut." }
+down = { to = "CELLAR", if = "TRAP-DOOR-OPEN", else = "The trap door is closed.", secret = "RUG-MOVED" }
+[room.LIVING-ROOM.slots]
+door = [
+  { if = "MAGIC-FLAG", text = ". To the west is a cyclops-shaped opening in an old wooden door, above which is some strange gothic lettering, " },
+  { text = ", a wooden door with strange gothic lettering to the west, which appears to be nailed shut, " },
+]
+rug = [
+  { if = "RUG-MOVED, TRAP-DOOR-OPEN", text = "and a rug lying beside an open trap door." },
+  { if = "RUG-MOVED", text = "and a closed trap door at your feet." },
+  { if = "TRAP-DOOR-OPEN", text = "and an open trap door at your feet." },
+  { text = "and a large oriental rug in the center of the room." },
+]
+
+[room.CELLAR]
+name = "Cellar"
+region = "cellar"
+dark = true
+points = 25
+text = "You are in a dark and damp cellar with a narrow passageway leading north, and a crawlway to the south. On the west is the bottom of a steep metal ramp which is unclimbable."
+[room.CELLAR.exits]
+north = "TROLL-ROOM"
+south = "EAST-OF-CHASM"
+west = "=You try to ascend the ramp, but it is impossible, and you slide back down."
+up = { to = "LIVING-ROOM", if = "TRAP-DOOR-OPEN", else = "The trap door is closed." }
+
+[room.TROLL-ROOM]
+name = "The Troll Room"
+region = "cellar"
+dark = true
+note = "The troll lets nobody through east or west while he stands. He may be fought; he can be delayed or insulted, not reasoned with for long."
+text = "This is a small room with passages to the east and south and a forbidding hole leading west. Bloodstains and deep scratches (perhaps made by an axe) mar the walls."
+[room.TROLL-ROOM.exits]
+south = "CELLAR"
+east = { to = "EW-PASSAGE", if = "TROLL-FLAG", else = "The troll fends you off with a menacing gesture." }
+west = { to = "MAZE-1", if = "TROLL-FLAG", else = "The troll fends you off with a menacing gesture." }
+
+[room.EAST-OF-CHASM]
+name = "East of Chasm"
+region = "cellar"
+dark = true
+text = "You are on the east edge of a chasm, the bottom of which cannot be seen. A narrow passage goes north, and the path you are on continues to the east."
+[room.EAST-OF-CHASM.exits]
+north = "CELLAR"
+east = "GALLERY"
+down = "=The chasm probably leads straight to the infernal regions."
+
+[room.GALLERY]
+name = "Gallery"
+region = "cellar"
+text = "This is an art gallery. Most of the paintings have been stolen by vandals with exceptional taste. The vandals left through either the north or west exits."
+[room.GALLERY.exits]
+north = "STUDIO"
+west = "EAST-OF-CHASM"
+
+[room.STUDIO]
+name = "Studio"
+region = "cellar"
+dark = true
+text = "This appears to have been an artist's studio. The walls and floors are splattered with paints of 69 different colors. Strangely enough, nothing of value is hanging here. At the south end of the room is an open door (also covered with paint). A dark and narrow chimney leads up from a fireplace; although you might be able to get up it, it seems unlikely you could get back down."
+[room.STUDIO.exits]
+south = "GALLERY"
+up = { to = "KITCHEN", if = "CHIMNEY-LOAD", else = "You can't get up there with what you're carrying." }
+
+[room.MAZE-1]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-1.exits]
+north = "MAZE-1"
+south = "MAZE-2"
+east = "TROLL-ROOM"
+west = "MAZE-4"
+
+[room.MAZE-2]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-2.exits]
+south = "MAZE-1"
+east = "MAZE-3"
+down = "MAZE-4"
+
+[room.MAZE-3]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-3.exits]
+north = "MAZE-4"
+west = "MAZE-2"
+up = "MAZE-5"
+
+[room.MAZE-4]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-4.exits]
+north = "MAZE-1"
+east = "DEAD-END-1"
+west = "MAZE-3"
+
+[room.DEAD-END-1]
+name = "Dead End"
+region = "maze"
+dark = true
+text = "You have come to a dead end in the maze."
+[room.DEAD-END-1.exits]
+south = "MAZE-4"
+
+[room.MAZE-5]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike. A skeleton, probably the remains of a luckless adventurer, lies here."
+[room.MAZE-5.exits]
+north = "MAZE-3"
+east = "DEAD-END-2"
+southwest = "MAZE-6"
+
+[room.DEAD-END-2]
+name = "Dead End"
+region = "maze"
+dark = true
+text = "You have come to a dead end in the maze."
+[room.DEAD-END-2.exits]
+west = "MAZE-5"
+
+[room.MAZE-6]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-6.exits]
+east = "MAZE-7"
+west = "MAZE-6"
+up = "MAZE-9"
+down = "MAZE-5"
+
+[room.MAZE-7]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-7.exits]
+south = "MAZE-15"
+east = "MAZE-8"
+west = "MAZE-6"
+up = "MAZE-14"
+down = "DEAD-END-1"
+
+[room.MAZE-8]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-8.exits]
+west = "MAZE-8"
+northeast = "MAZE-7"
+southeast = "DEAD-END-3"
+
+[room.DEAD-END-3]
+name = "Dead End"
+region = "maze"
+dark = true
+text = "You have come to a dead end in the maze."
+[room.DEAD-END-3.exits]
+north = "MAZE-8"
+
+[room.MAZE-9]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-9.exits]
+north = "MAZE-6"
+south = "MAZE-13"
+east = "MAZE-10"
+west = "MAZE-12"
+northwest = "MAZE-9"
+down = "MAZE-11"
+
+[room.MAZE-10]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-10.exits]
+east = "MAZE-9"
+west = "MAZE-13"
+up = "MAZE-11"
+
+[room.MAZE-11]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-11.exits]
+northeast = "GRATING-ROOM"
+northwest = "MAZE-13"
+southwest = "MAZE-12"
+down = "MAZE-10"
+
+[room.GRATING-ROOM]
+name = "Grating Room"
+region = "maze"
+dark = true
+text = """
+You are in a small room near the maze. There are twisty passages in the immediate vicinity.
+{grate}"""
+[room.GRATING-ROOM.exits]
+southwest = "MAZE-11"
+up = { to = "GRATING-CLEARING", if = "GRATE-OPEN", else = "The grating is closed." }
+[room.GRATING-ROOM.slots]
+grate = [
+  { if = "GRATE-OPEN", text = "Above you is an open grating with sunlight pouring in." },
+  { if = "GRATE-UNLOCKED", text = "Above you is a grating." },
+  { text = "Above you is a grating locked with a skull-and-crossbones lock." },
+]
+
+[room.MAZE-12]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-12.exits]
+north = "DEAD-END-4"
+east = "MAZE-13"
+southwest = "MAZE-11"
+up = "MAZE-9"
+down = "MAZE-5"
+
+[room.DEAD-END-4]
+name = "Dead End"
+region = "maze"
+dark = true
+text = "You have come to a dead end in the maze."
+[room.DEAD-END-4.exits]
+south = "MAZE-12"
+
+[room.MAZE-13]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-13.exits]
+south = "MAZE-10"
+east = "MAZE-9"
+west = "MAZE-11"
+down = "MAZE-12"
+
+[room.MAZE-14]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-14.exits]
+south = "MAZE-7"
+west = "MAZE-15"
+northeast = "MAZE-7"
+northwest = "MAZE-14"
+
+[room.MAZE-15]
+name = "Maze"
+region = "maze"
+dark = true
+text = "This is part of a maze of twisty little passages, all alike."
+[room.MAZE-15.exits]
+south = "MAZE-7"
+west = "MAZE-14"
+southeast = "CYCLOPS-ROOM"
+
+[room.CYCLOPS-ROOM]
+name = "Cyclops Room"
+region = "maze"
+dark = true
+note = "The cyclops flees at the name of Odysseus or Ulysses, his father's old enemy. He can also be fed the hot pepper lunch and then given water, and falls asleep. Blows do not trouble him at all."
+text = "This room has an exit on the northwest, and a staircase leading up.{cyclops}"
+[room.CYCLOPS-ROOM.exits]
+east = { to = "STRANGE-PASSAGE", if = "MAGIC-FLAG", else = "The east wall is solid rock." }
+northwest = "MAZE-15"
+up = { to = "TREASURE-ROOM", if = "CYCLOPS-FLAG", else = "The cyclops doesn't look like he'll let you past." }
+[room.CYCLOPS-ROOM.slots]
+cyclops = [
+  { if = "MAGIC-FLAG", text = "\nThe east wall, previously solid, now has a cyclops-sized opening in it." },
+  { if = "CYCLOPS-FLAG", text = "\nThe cyclops is sleeping blissfully at the foot of the stairs." },
+  { text = "\nA cyclops, who looks prepared to eat horses (much less mere adventurers), blocks the staircase. From his state of health, and the bloodstains on the walls, you gather that he is not very friendly, though he likes people." },
+]
+
+[room.STRANGE-PASSAGE]
+name = "Strange Passage"
+region = "maze"
+dark = true
+text = "This is a long passage. To the west is one entrance. On the east there is an old wooden door, with a large opening in it (about cyclops sized)."
+[room.STRANGE-PASSAGE.exits]
+east = "LIVING-ROOM"
+west = "CYCLOPS-ROOM"
+in = "CYCLOPS-ROOM"
+
+[room.TREASURE-ROOM]
+name = "Treasure Room"
+region = "maze"
+dark = true
+points = 25
+note = "The den of the thief. He fights for it."
+text = "This is a large room, whose east wall is solid granite. A number of discarded bags, which crumble at your touch, are scattered about on the floor. There is an exit down a staircase."
+[room.TREASURE-ROOM.exits]
+down = "CYCLOPS-ROOM"
+
+[room.RESERVOIR-SOUTH]
+name = "Reservoir South"
+region = "reservoir"
+dark = true
+text = """
+{lake}
+There is a path along the stream to the east or west, a steep pathway climbing southwest along the edge of a chasm, and a path leading into a canyon to the southeast."""
+[room.RESERVOIR-SOUTH.exits]
+north = { to = "RESERVOIR", if = "LOW-TIDE", else = "You would drown." }
+east = "DAM-ROOM"
+west = "STREAM-VIEW"
+southeast = "DEEP-CANYON"
+southwest = "CHASM-ROOM"
+[room.RESERVOIR-SOUTH.slots]
+lake = [
+  { if = "LOW-TIDE", text = "You are in a long room, to the north of which was formerly a lake. However, with the water level lowered, there is merely a wide stream running through the center of the room." },
+  { text = "You are in a long room on the south shore of a large lake, far too deep and wide for crossing." },
+]
+
+[room.RESERVOIR]
+name = "Reservoir"
+region = "reservoir"
+dark = true
+water = true
+text = "{lake}"
+[room.RESERVOIR.exits]
+north = "RESERVOIR-NORTH"
+south = "RESERVOIR-SOUTH"
+west = { to = "IN-STREAM", if = "IN-BOAT", else = "You can't go there without a vehicle." }
+down = "=The dam blocks your way."
+[room.RESERVOIR.slots]
+lake = [
+  { if = "LOW-TIDE", text = "You are on what used to be a large lake, but which is now a large mud pile. There are \"shores\" to the north and south." },
+  { text = "You are on the lake. Beaches can be seen north and south. Upstream a small stream enters the lake through a narrow cleft in the rocks. The dam can be seen downstream." },
+]
+
+[room.RESERVOIR-NORTH]
+name = "Reservoir North"
+region = "reservoir"
+dark = true
+text = """
+{lake}
+There is a slimy stairway leaving the room to the north."""
+[room.RESERVOIR-NORTH.exits]
+north = "ATLANTIS-ROOM"
+south = { to = "RESERVOIR", if = "LOW-TIDE", else = "You would drown." }
+[room.RESERVOIR-NORTH.slots]
+lake = [
+  { if = "LOW-TIDE", text = "You are in a large cavernous room, the south of which was formerly a lake. However, with the water level lowered, there is merely a wide stream running through there." },
+  { text = "You are in a large cavernous room, north of a large lake." },
+]
+
+[room.STREAM-VIEW]
+name = "Stream View"
+region = "reservoir"
+dark = true
+text = "You are standing on a path beside a gently flowing stream. The path follows the stream, which flows from west to east."
+[room.STREAM-VIEW.exits]
+east = "RESERVOIR-SOUTH"
+west = "=The stream emerges from a spot too small for you to enter."
+
+[room.IN-STREAM]
+name = "Stream"
+region = "reservoir"
+dark = true
+water = true
+text = "You are on the gently flowing stream. The upstream route is too narrow to navigate, and the downstream route is invisible due to twisting walls. There is a narrow beach to land on."
+[room.IN-STREAM.exits]
+east = "RESERVOIR"
+west = "=The channel is too narrow."
+up = "=The channel is too narrow."
+down = "RESERVOIR"
+
+[room.MIRROR-ROOM-1]
+name = "Mirror Room"
+region = "mirrors"
+dark = true
+text = "You are in a large square room with tall ceilings. On the south wall is an enormous mirror which fills the entire wall. There are exits on the other three sides of the room.{mirror}"
+[room.MIRROR-ROOM-1.exits]
+north = "COLD-PASSAGE"
+east = "SMALL-CAVE"
+west = "TWISTING-PASSAGE"
+[room.MIRROR-ROOM-1.slots]
+mirror = [
+  { if = "MIRROR-BROKEN", text = "\nUnfortunately, the mirror has been destroyed by your recklessness." },
+  { text = "" },
+]
+
+[room.MIRROR-ROOM-2]
+name = "Mirror Room"
+region = "mirrors"
+text = "You are in a large square room with tall ceilings. On the south wall is an enormous mirror which fills the entire wall. There are exits on the other three sides of the room.{mirror}"
+[room.MIRROR-ROOM-2.exits]
+north = "NARROW-PASSAGE"
+east = "TINY-CAVE"
+west = "WINDING-PASSAGE"
+[room.MIRROR-ROOM-2.slots]
+mirror = [
+  { if = "MIRROR-BROKEN", text = "\nUnfortunately, the mirror has been destroyed by your recklessness." },
+  { text = "" },
+]
+
+[room.SMALL-CAVE]
+name = "Cave"
+region = "mirrors"
+dark = true
+text = "This is a tiny cave with entrances west and north, and a staircase leading down."
+[room.SMALL-CAVE.exits]
+north = "MIRROR-ROOM-1"
+south = "ATLANTIS-ROOM"
+west = "TWISTING-PASSAGE"
+down = "ATLANTIS-ROOM"
+
+[room.TINY-CAVE]
+name = "Cave"
+region = "mirrors"
+dark = true
+text = "This is a tiny cave with entrances west and north, and a dark, forbidding staircase leading down."
+[room.TINY-CAVE.exits]
+north = "MIRROR-ROOM-2"
+west = "WINDING-PASSAGE"
+down = "ENTRANCE-TO-HADES"
+
+[room.COLD-PASSAGE]
+name = "Cold Passage"
+region = "mirrors"
+dark = true
+text = "This is a cold and damp corridor where a long east-west passageway turns into a southward path."
+[room.COLD-PASSAGE.exits]
+south = "MIRROR-ROOM-1"
+west = "SLIDE-ROOM"
+
+[room.NARROW-PASSAGE]
+name = "Narrow Passage"
+region = "caverns"
+dark = true
+text = "This is a long and narrow corridor where a long north-south passageway briefly narrows even further."
+[room.NARROW-PASSAGE.exits]
+north = "ROUND-ROOM"
+south = "MIRROR-ROOM-2"
+
+[room.WINDING-PASSAGE]
+name = "Winding Passage"
+region = "mirrors"
+dark = true
+text = "This is a winding passage. It seems that there are only exits on the east and north."
+[room.WINDING-PASSAGE.exits]
+north = "MIRROR-ROOM-2"
+east = "TINY-CAVE"
+
+[room.TWISTING-PASSAGE]
+name = "Twisting Passage"
+region = "mirrors"
+dark = true
+text = "This is a winding passage. It seems that there are only exits on the east and north."
+[room.TWISTING-PASSAGE.exits]
+north = "MIRROR-ROOM-1"
+east = "SMALL-CAVE"
+
+[room.ATLANTIS-ROOM]
+name = "Atlantis Room"
+region = "reservoir"
+dark = true
+text = "This is an ancient room, long under water. There is an exit to the south and a staircase leading up."
+[room.ATLANTIS-ROOM.exits]
+south = "RESERVOIR-NORTH"
+up = "SMALL-CAVE"
+
+[room.EW-PASSAGE]
+name = "East-West Passage"
+region = "caverns"
+dark = true
+points = 5
+text = "This is a narrow east-west passageway. There is a narrow stairway leading down at the north end of the room."
+[room.EW-PASSAGE.exits]
+north = "CHASM-ROOM"
+east = "ROUND-ROOM"
+west = "TROLL-ROOM"
+down = "CHASM-ROOM"
+
+[room.ROUND-ROOM]
+name = "Round Room"
+region = "caverns"
+dark = true
+text = "This is a circular stone room with passages in all directions. Several of them have unfortunately been blocked by cave-ins."
+[room.ROUND-ROOM.exits]
+north = "NS-PASSAGE"
+south = "NARROW-PASSAGE"
+east = "LOUD-ROOM"
+west = "EW-PASSAGE"
+southeast = "ENGRAVINGS-CAVE"
+
+[room.DEEP-CANYON]
+name = "Deep Canyon"
+region = "caverns"
+dark = true
+text = "You are on the south edge of a deep canyon. Passages lead off to the east, northwest and southwest. A stairway leads down.{sound}"
+[room.DEEP-CANYON.exits]
+east = "DAM-ROOM"
+northwest = "RESERVOIR-SOUTH"
+southwest = "NS-PASSAGE"
+down = "LOUD-ROOM"
+[room.DEEP-CANYON.slots]
+sound = [
+  { if = "GATES-OPEN, !LOW-TIDE", text = " You can hear a loud roaring sound, like that of rushing water, from below." },
+  { if = "!LOW-TIDE", text = " You can hear the sound of flowing water from below." },
+  { text = "" },
+]
+
+[room.DAMP-CAVE]
+name = "Damp Cave"
+region = "caverns"
+dark = true
+text = "This cave has exits to the west and east, and narrows to a crack toward the south. The earth is particularly damp here."
+[room.DAMP-CAVE.exits]
+south = "=It is too narrow for most insects."
+east = "WHITE-CLIFFS-NORTH"
+west = "LOUD-ROOM"
+
+[room.LOUD-ROOM]
+name = "Loud Room"
+region = "caverns"
+dark = true
+note = "Until somebody says \"echo\" here, or the water below is stilled, the noise drowns every word and thought."
+text = "This is a large room with a ceiling which cannot be detected from the ground. There is a narrow passage from east to west and a stone stairway leading upward.{noise}"
+[room.LOUD-ROOM.exits]
+east = "DAMP-CAVE"
+west = "ROUND-ROOM"
+up = "DEEP-CANYON"
+[room.LOUD-ROOM.slots]
+noise = [
+  { if = "LOUD-FLAG", text = " The room is eerie in its quietness." },
+  { if = "LOW-TIDE, !GATES-OPEN", text = " The room is eerie in its quietness." },
+  { text = " The room is deafeningly loud with an undetermined rushing sound. The sound seems to reverberate from all of the walls, making it difficult even to think." },
+]
+
+[room.NS-PASSAGE]
+name = "North-South Passage"
+region = "caverns"
+dark = true
+text = "This is a high north-south passage, which forks to the northeast."
+[room.NS-PASSAGE.exits]
+north = "CHASM-ROOM"
+south = "ROUND-ROOM"
+northeast = "DEEP-CANYON"
+
+[room.CHASM-ROOM]
+name = "Chasm"
+region = "caverns"
+dark = true
+text = "A chasm runs southwest to northeast and the path follows it. You are on the south side of the chasm, where a crack opens into a passage."
+[room.CHASM-ROOM.exits]
+south = "NS-PASSAGE"
+northeast = "RESERVOIR-SOUTH"
+southwest = "EW-PASSAGE"
+up = "EW-PASSAGE"
+down = "=Are you out of your mind?"
+
+[room.ENTRANCE-TO-HADES]
+name = "Entrance to Hades"
+region = "hades"
+note = "The spirits yield only to the ancient rite: ring the brass bell, then light the candles, then read the black book, each soon after the last. The program works the rite by its rules."
+text = """
+You are outside a large gateway, on which is inscribed
+
+Abandon every hope all ye who enter here!
+
+{gate}"""
+[room.ENTRANCE-TO-HADES.exits]
+south = { to = "LAND-OF-LIVING-DEAD", if = "LLD-FLAG", else = "Some invisible force prevents you from passing through the gate." }
+up = "TINY-CAVE"
+in = { to = "LAND-OF-LIVING-DEAD", if = "LLD-FLAG", else = "Some invisible force prevents you from passing through the gate." }
+[room.ENTRANCE-TO-HADES.slots]
+gate = [
+  { if = "LLD-FLAG", text = "The gate is open; through it you can see a desolation, with a pile of mangled bodies in one corner. Thousands of voices, lamenting some hideous fate, can be heard." },
+  { text = "The way through the gate is barred by evil spirits, who jeer at your attempts to pass." },
+]
+
+[room.LAND-OF-LIVING-DEAD]
+name = "Land of the Dead"
+region = "hades"
+text = "You have entered the Land of the Living Dead. Thousands of lost souls can be heard weeping and moaning. In the corner are stacked the remains of dozens of previous adventurers less fortunate than yourself. A passage exits to the north."
+[room.LAND-OF-LIVING-DEAD.exits]
+north = "ENTRANCE-TO-HADES"
+out = "ENTRANCE-TO-HADES"
+
+[room.ENGRAVINGS-CAVE]
+name = "Engravings Cave"
+region = "caverns"
+dark = true
+text = "You have entered a low cave with passages leading northwest and east."
+[room.ENGRAVINGS-CAVE.exits]
+east = "DOME-ROOM"
+northwest = "ROUND-ROOM"
+
+[room.EGYPT-ROOM]
+name = "Egyptian Room"
+region = "temple"
+dark = true
+text = "This is a room which looks like an Egyptian tomb. There is an ascending staircase to the west."
+[room.EGYPT-ROOM.exits]
+west = "NORTH-TEMPLE"
+up = "NORTH-TEMPLE"
+
+[room.DOME-ROOM]
+name = "Dome Room"
+region = "temple"
+dark = true
+text = "You are at the periphery of a large dome, which forms the ceiling of another room below. Protecting you from a precipitous drop is a wooden railing which circles the dome.{rope}"
+[room.DOME-ROOM.exits]
+west = "ENGRAVINGS-CAVE"
+down = { to = "TORCH-ROOM", if = "DOME-FLAG", else = "You cannot go down without fracturing many bones." }
+[room.DOME-ROOM.slots]
+rope = [
+  { if = "DOME-FLAG", text = "\nHanging down from the railing is a rope which ends about ten feet from the floor below." },
+  { text = "" },
+]
+
+[room.TORCH-ROOM]
+name = "Torch Room"
+region = "temple"
+dark = true
+text = "This is a large room with a prominent doorway leading to a down staircase. Above you is a large dome. Up around the edge of the dome (20 feet up) is a wooden railing. In the center of the room sits a white marble pedestal.{rope}"
+[room.TORCH-ROOM.exits]
+south = "NORTH-TEMPLE"
+up = "=You cannot reach the rope."
+down = "NORTH-TEMPLE"
+[room.TORCH-ROOM.slots]
+rope = [
+  { if = "DOME-FLAG", text = "\nA piece of rope descends from the railing above, ending some five feet above your head." },
+  { text = "" },
+]
+
+[room.NORTH-TEMPLE]
+name = "Temple"
+region = "temple"
+sacred = true
+text = "This is the north end of a large temple. On the east wall is an ancient inscription, probably a prayer in a long-forgotten language. Below the prayer is a staircase leading down. The west wall is solid granite. The exit to the north end of the room is through huge marble pillars."
+[room.NORTH-TEMPLE.exits]
+north = "TORCH-ROOM"
+south = "SOUTH-TEMPLE"
+east = "EGYPT-ROOM"
+up = "TORCH-ROOM"
+down = "EGYPT-ROOM"
+out = "TORCH-ROOM"
+
+[room.SOUTH-TEMPLE]
+name = "Altar"
+region = "temple"
+sacred = true
+note = "Whoever prays here is carried to the forest."
+text = "This is the south end of a large temple. In front of you is what appears to be an altar. In one corner is a small hole in the floor which leads into darkness. You probably could not get back up it."
+[room.SOUTH-TEMPLE.exits]
+north = "NORTH-TEMPLE"
+down = { to = "TINY-CAVE", if = "COFFIN-CURE", else = "You haven't a prayer of getting the coffin down there." }
+
+[room.DAM-ROOM]
+name = "Dam"
+region = "dam"
+note = "The bolt turns only with the wrench, and only while the bubble glows, which the yellow button in the Maintenance Room sees to."
+text = """
+You are standing on the top of the Flood Control Dam #3, which was quite a tourist attraction in times far distant. There are paths to the north, south, and west, and a scramble down.
+{water}
+There is a control panel here, on which a large metal bolt is mounted. Directly above the bolt is a small green plastic bubble{bubble}."""
+[room.DAM-ROOM.exits]
+north = "DAM-LOBBY"
+south = "DEEP-CANYON"
+east = "DAM-BASE"
+west = "RESERVOIR-SOUTH"
+down = "DAM-BASE"
+[room.DAM-ROOM.slots]
+water = [
+  { if = "GATES-OPEN, LOW-TIDE", text = "The water level behind the dam is low: The sluice gates have been opened. Water rushes through the dam and downstream." },
+  { if = "GATES-OPEN", text = "The sluice gates are open, and water rushes through the dam. The water level behind the dam is still high." },
+  { if = "LOW-TIDE", text = "The sluice gates are closed. The water level in the reservoir is quite low, but the level is rising quickly." },
+  { text = "The sluice gates on the dam are closed. Behind the dam, there can be seen a wide reservoir. Water is pouring over the top of the now abandoned dam." },
+]
+bubble = [
+  { if = "GATE-FLAG", text = " which is glowing serenely" },
+  { text = "" },
+]
+
+[room.DAM-LOBBY]
+name = "Dam Lobby"
+region = "dam"
+text = "This room appears to have been the waiting room for groups touring the dam. There are open doorways here to the north and east marked \"Private\", and there is a path leading south over the top of the dam."
+[room.DAM-LOBBY.exits]
+north = { to = "MAINTENANCE-ROOM", if = "!FLOODED", else = "The room is full of water and cannot be entered." }
+south = "DAM-ROOM"
+east = { to = "MAINTENANCE-ROOM", if = "!FLOODED", else = "The room is full of water and cannot be entered." }
+
+[room.MAINTENANCE-ROOM]
+name = "Maintenance Room"
+region = "dam"
+dark = true
+note = "Yellow button: the bolt on the dam can be turned. Brown: it can not. Red: the lights. Blue: a pipe bursts and the room fills. The gunk in the tube would plug a leak."
+text = "This is what appears to have been the maintenance room for Flood Control Dam #3. Apparently, this room has been ransacked recently, for most of the valuable equipment is gone. On the wall in front of you is a group of buttons colored blue, yellow, brown, and red. There are doorways to the west and south."
+[room.MAINTENANCE-ROOM.exits]
+south = "DAM-LOBBY"
+west = "DAM-LOBBY"
+
+[room.DAM-BASE]
+name = "Dam Base"
+region = "dam"
+sacred = true
+text = "You are at the base of Flood Control Dam #3, which looms above you and to the north. The river Frigid is flowing by here. Along the river are the White Cliffs which seem to form giant walls stretching from north to south along the shores of the river as it winds its way downstream."
+[room.DAM-BASE.exits]
+north = "DAM-ROOM"
+up = "DAM-ROOM"
+
+[room.RIVER-1]
+name = "Frigid River"
+region = "river"
+water = true
+sacred = true
+text = "You are on the Frigid River in the vicinity of the Dam. The river flows quietly here. There is a landing on the west shore."
+[room.RIVER-1.exits]
+east = "=The White Cliffs prevent your landing here."
+west = "DAM-BASE"
+up = "=You cannot go upstream due to strong currents."
+down = "RIVER-2"
+
+[room.RIVER-2]
+name = "Frigid River"
+region = "river"
+dark = true
+water = true
+sacred = true
+text = "The river turns a corner here making it impossible to see the Dam. The White Cliffs loom on the east bank and large rocks prevent landing on the west."
+[room.RIVER-2.exits]
+east = "=The White Cliffs prevent your landing here."
+west = "=Just in time you steer away from the rocks."
+up = "=You cannot go upstream due to strong currents."
+down = "RIVER-3"
+
+[room.RIVER-3]
+name = "Frigid River"
+region = "river"
+dark = true
+water = true
+sacred = true
+text = "The river descends here into a valley. There is a narrow beach on the west shore below the cliffs. In the distance a faint rumbling can be heard."
+[room.RIVER-3.exits]
+west = "WHITE-CLIFFS-NORTH"
+up = "=You cannot go upstream due to strong currents."
+down = "RIVER-4"
+
+[room.WHITE-CLIFFS-NORTH]
+name = "White Cliffs Beach"
+region = "river"
+dark = true
+sacred = true
+text = "You are on a narrow strip of beach which runs along the base of the White Cliffs. There is a narrow path heading south along the Cliffs and a tight passage leading west into the cliffs themselves."
+[room.WHITE-CLIFFS-NORTH.exits]
+south = { to = "WHITE-CLIFFS-SOUTH", if = "DEFLATE", else = "The path is too narrow." }
+west = { to = "DAMP-CAVE", if = "DEFLATE", else = "The path is too narrow." }
+
+[room.WHITE-CLIFFS-SOUTH]
+name = "White Cliffs Beach"
+region = "river"
+dark = true
+sacred = true
+text = "You are on a rocky, narrow strip of beach beside the Cliffs. A narrow path leads north along the shore."
+[room.WHITE-CLIFFS-SOUTH.exits]
+north = { to = "WHITE-CLIFFS-NORTH", if = "DEFLATE", else = "The path is too narrow." }
+
+[room.RIVER-4]
+name = "Frigid River"
+region = "river"
+dark = true
+water = true
+sacred = true
+text = "The river is running faster here and the sound ahead appears to be that of rushing water. On the east shore is a sandy beach. A small area of beach can also be seen below the cliffs on the west shore."
+[room.RIVER-4.exits]
+east = "SANDY-BEACH"
+west = "WHITE-CLIFFS-SOUTH"
+up = "=You cannot go upstream due to strong currents."
+down = "RIVER-5"
+
+[room.RIVER-5]
+name = "Frigid River"
+region = "river"
+water = true
+sacred = true
+text = "The sound of rushing water is nearly unbearable here. On the east shore is a large landing area."
+[room.RIVER-5.exits]
+east = "SHORE"
+up = "=You cannot go upstream due to strong currents."
+down = "=You are quite close enough to the falls already."
+
+[room.SHORE]
+name = "Shore"
+region = "river"
+sacred = true
+text = "You are on the east shore of the river. The water here seems somewhat treacherous. A path travels from north to south here, the south end quickly turning around a sharp corner."
+[room.SHORE.exits]
+north = "SANDY-BEACH"
+south = "ARAGAIN-FALLS"
+
+[room.SANDY-BEACH]
+name = "Sandy Beach"
+region = "river"
+dark = true
+sacred = true
+text = "You are on a large sandy beach on the east shore of the river, which is flowing quickly by. A path runs beside the river to the south here, and a passage is partially buried in sand to the northeast."
+[room.SANDY-BEACH.exits]
+south = "SHORE"
+northeast = "SANDY-CAVE"
+
+[room.SANDY-CAVE]
+name = "Sandy Cave"
+region = "river"
+dark = true
+text = "This is a sand-filled cave whose exit is to the southwest."
+[room.SANDY-CAVE.exits]
+southwest = "SANDY-BEACH"
+
+[room.ARAGAIN-FALLS]
+name = "Aragain Falls"
+region = "canyon"
+sacred = true
+text = """
+You are at the top of Aragain Falls, an enormous waterfall with a drop of about 450 feet. The only path here is on the north end.
+{rainbow}"""
+[room.ARAGAIN-FALLS.exits]
+north = "SHORE"
+west = { to = "ON-RAINBOW", if = "RAINBOW-FLAG", secret = "RAINBOW-FLAG" }
+down = "=It's a long way..."
+[room.ARAGAIN-FALLS.slots]
+rainbow = [
+  { if = "RAINBOW-FLAG", text = "A solid rainbow spans the falls." },
+  { text = "A beautiful rainbow can be seen over the falls and to the west." },
+]
+
+[room.ON-RAINBOW]
+name = "On the Rainbow"
+region = "canyon"
+sacred = true
+text = "You are on top of a rainbow (I bet you never thought you would walk on a rainbow), with a magnificent view of the Falls. The rainbow travels east-west here."
+[room.ON-RAINBOW.exits]
+east = "ARAGAIN-FALLS"
+west = "END-OF-RAINBOW"
+
+[room.END-OF-RAINBOW]
+name = "End of Rainbow"
+region = "canyon"
+text = "You are on a small, rocky beach on the continuation of the Frigid River past the Falls. The beach is narrow due to the presence of the White Cliffs. The river canyon opens here and sunlight shines in from above. A rainbow crosses over the falls to the east and a narrow path continues to the southwest."
+[room.END-OF-RAINBOW.exits]
+east = { to = "ON-RAINBOW", if = "RAINBOW-FLAG", secret = "RAINBOW-FLAG" }
+southwest = "CANYON-BOTTOM"
+
+[room.CANYON-BOTTOM]
+name = "Canyon Bottom"
+region = "canyon"
+sacred = true
+text = "You are beneath the walls of the river canyon which may be climbable here. The lesser part of the runoff of Aragain Falls flows by below. To the north is a narrow path."
+[room.CANYON-BOTTOM.exits]
+north = "END-OF-RAINBOW"
+up = "CLIFF-MIDDLE"
+
+[room.CLIFF-MIDDLE]
+name = "Rocky Ledge"
+region = "canyon"
+sacred = true
+text = "You are on a ledge about halfway up the wall of the river canyon. You can see from here that the main flow from Aragain Falls twists along a passage which it is impossible for you to enter. Below you is the canyon bottom. Above you is more cliff, which appears climbable."
+[room.CLIFF-MIDDLE.exits]
+up = "CANYON-VIEW"
+down = "CANYON-BOTTOM"
+
+[room.CANYON-VIEW]
+name = "Canyon View"
+region = "canyon"
+sacred = true
+text = "You are at the top of the Great Canyon on its west wall. From here there is a marvelous view of the canyon and parts of the Frigid River upstream. Across the canyon, the walls of the White Cliffs join the mighty ramparts of the Flathead Mountains to the east. Following the Canyon upstream to the north, Aragain Falls may be seen, complete with rainbow. The mighty Frigid River flows out from a great dark cavern. To the west and south can be seen an immense forest, stretching for miles around. A path leads northwest. It is possible to climb down into the canyon from here."
+[room.CANYON-VIEW.exits]
+south = "=Storm-tossed trees block your way."
+east = "CLIFF-MIDDLE"
+west = "FOREST-3"
+northwest = "CLEARING"
+down = "CLIFF-MIDDLE"
+
+[room.MINE-ENTRANCE]
+name = "Mine Entrance"
+region = "mine"
+dark = true
+text = "You are standing at the entrance of what might have been a coal mine. The shaft enters the west wall, and there is another exit on the south end of the room."
+[room.MINE-ENTRANCE.exits]
+south = "SLIDE-ROOM"
+west = "SQUEEKY-ROOM"
+in = "SQUEEKY-ROOM"
+
+[room.SQUEEKY-ROOM]
+name = "Squeaky Room"
+region = "mine"
+dark = true
+text = "You are in a small room. Strange squeaky sounds may be heard coming from the passage at the north end. You may also escape to the east."
+[room.SQUEEKY-ROOM.exits]
+north = "BAT-ROOM"
+east = "MINE-ENTRANCE"
+
+[room.BAT-ROOM]
+name = "Bat Room"
+region = "mine"
+dark = true
+sacred = true
+note = "The bat carries off anybody who has no garlic."
+text = "You are in a small room which has doors only to the east and south.{bat}"
+[room.BAT-ROOM.exits]
+south = "SQUEEKY-ROOM"
+east = "SHAFT-ROOM"
+[room.BAT-ROOM.slots]
+bat = [
+  { if = "has:GARLIC|here:GARLIC", text = " In the corner of the room on the ceiling is a large vampire bat who is obviously deranged and holding his nose." },
+  { text = "" },
+]
+
+[room.SHAFT-ROOM]
+name = "Shaft Room"
+region = "mine"
+dark = true
+text = "This is a large room, in the middle of which is a small shaft descending through the floor into darkness below. To the west and the north are exits from this room. Constructed over the top of the shaft is a metal framework to which a heavy iron chain is attached."
+[room.SHAFT-ROOM.exits]
+north = "SMELLY-ROOM"
+west = "BAT-ROOM"
+down = "=You wouldn't fit and would die if you could."
+
+[room.SMELLY-ROOM]
+name = "Smelly Room"
+region = "mine"
+dark = true
+text = "This is a small nondescript room. However, from the direction of a small descending staircase a foul odor can be detected. To the south is a narrow tunnel."
+[room.SMELLY-ROOM.exits]
+south = "SHAFT-ROOM"
+down = "GAS-ROOM"
+
+[room.GAS-ROOM]
+name = "Gas Room"
+region = "mine"
+dark = true
+sacred = true
+note = "Any flame here is death."
+text = "This is a small room which smells strongly of coal gas. There is a short climb up some stairs and a narrow tunnel leading east."
+[room.GAS-ROOM.exits]
+east = "MINE-1"
+up = "SMELLY-ROOM"
+
+[room.LADDER-TOP]
+name = "Ladder Top"
+region = "mine"
+dark = true
+text = "This is a very small room. In the corner is a rickety wooden ladder, leading downward. It might be safe to descend. There is also a staircase leading upward."
+[room.LADDER-TOP.exits]
+up = "MINE-4"
+down = "LADDER-BOTTOM"
+
+[room.LADDER-BOTTOM]
+name = "Ladder Bottom"
+region = "mine"
+dark = true
+text = "This is a rather wide room. On one side is the bottom of a narrow wooden ladder. To the west and the south are passages leaving the room."
+[room.LADDER-BOTTOM.exits]
+south = "DEAD-END-5"
+west = "TIMBER-ROOM"
+up = "LADDER-TOP"
+
+[room.DEAD-END-5]
+name = "Dead End"
+region = "mine"
+dark = true
+text = "You have come to a dead end in the mine."
+[room.DEAD-END-5.exits]
+north = "LADDER-BOTTOM"
+
+[room.TIMBER-ROOM]
+name = "Timber Room"
+region = "mine"
+dark = true
+sacred = true
+text = "This is a long and narrow passage, which is cluttered with broken timbers. A wide passage comes from the east and turns at the west end of the room into a very narrow passageway. From the west comes a strong draft."
+[room.TIMBER-ROOM.exits]
+east = "LADDER-BOTTOM"
+west = { to = "LOWER-SHAFT", if = "EMPTY-HANDED", else = "You cannot fit through this passage with that load." }
+
+[room.LOWER-SHAFT]
+name = "Drafty Room"
+region = "mine"
+dark = true
+sacred = true
+text = "This is a small drafty room in which is the bottom of a long shaft. To the south is a passageway and to the east a very narrow passage. In the shaft can be seen a heavy iron chain."
+[room.LOWER-SHAFT.exits]
+south = "MACHINE-ROOM"
+east = { to = "TIMBER-ROOM", if = "EMPTY-HANDED", else = "You cannot fit through this passage with that load." }
+out = { to = "TIMBER-ROOM", if = "EMPTY-HANDED", else = "You cannot fit through this passage with that load." }
+
+[room.MACHINE-ROOM]
+name = "Machine Room"
+region = "mine"
+dark = true
+note = "Coal shut in the machine becomes a diamond when the switch is turned with the screwdriver."
+text = "This is a large, cold room whose sole exit is to the north. In one corner there is a machine which is reminiscent of a clothes dryer. On its face is a switch which is labelled \"START\". The switch does not appear to be manipulable by any human hand (unless the fingers are about 1/16 by 1/4 inch). On the front of the machine is a large lid, which is {lid}"
+[room.MACHINE-ROOM.exits]
+north = "LOWER-SHAFT"
+[room.MACHINE-ROOM.slots]
+lid = [
+  { if = "MACHINE-OPEN", text = "open." },
+  { text = "closed." },
+]
+
+[room.MINE-1]
+name = "Coal Mine"
+region = "mine"
+dark = true
+text = "This is a nondescript part of a coal mine."
+[room.MINE-1.exits]
+north = "GAS-ROOM"
+east = "MINE-1"
+northeast = "MINE-2"
+
+[room.MINE-2]
+name = "Coal Mine"
+region = "mine"
+dark = true
+text = "This is a nondescript part of a coal mine."
+[room.MINE-2.exits]
+north = "MINE-2"
+south = "MINE-1"
+southeast = "MINE-3"
+
+[room.MINE-3]
+name = "Coal Mine"
+region = "mine"
+dark = true
+text = "This is a nondescript part of a coal mine."
+[room.MINE-3.exits]
+south = "MINE-3"
+east = "MINE-2"
+southwest = "MINE-4"
+
+[room.MINE-4]
+name = "Coal Mine"
+region = "mine"
+dark = true
+text = "This is a nondescript part of a coal mine."
+[room.MINE-4.exits]
+north = "MINE-3"
+west = "MINE-4"
+down = "LADDER-TOP"
+
+[room.SLIDE-ROOM]
+name = "Slide Room"
+region = "mine"
+dark = true
+text = "This is a small chamber, which appears to have been part of a coal mine. On the south wall of the chamber the letters \"Granite Wall\" are etched in the rock. To the east is a long passage, and there is a steep metal slide twisting downward. To the north is a small opening."
+[room.SLIDE-ROOM.exits]
+north = "MINE-ENTRANCE"
+east = "COLD-PASSAGE"
+down = "CELLAR"
+
+# ---------------------------------------------------------------- things
+
+[item.WATER]
+name = "quantity of water"
+words = ["water quantity liquid h2o"]
+in = "BOTTLE"
+weight = 2
+fixed = true
+
+[item.SKULL]
+name = "crystal skull"
+words = ["crystal skull head treasure"]
+in = "LAND-OF-LIVING-DEAD"
+first = "Lying in one corner of the room is a beautifully carved crystal skull. It appears to be grinning at you rather nastily."
+weight = 3
+points = 10
+home = 10
+
+[item.LOWERED-BASKET]
+name = "basket"
+words = ["lowered cage dumbwaiter basket"]
+in = "LOWER-SHAFT"
+lying = "From the chain is suspended a basket."
+fixed = true
+
+[item.RAISED-BASKET]
+name = "basket on a chain"
+words = ["cage dumbwaiter basket"]
+in = "SHAFT-ROOM"
+lying = "At the end of the chain is a basket."
+fixed = true
+holds = true
+open = true
+
+[item.LUNCH]
+name = "lunch"
+words = ["hot pepper food sandwich lunch dinner"]
+in = "SANDWICH-BAG"
+lying = "A hot pepper sandwich is here."
+weight = 3
+
+[item.BELL]
+name = "brass bell"
+words = ["small brass bell"]
+in = "NORTH-TEMPLE"
+weight = 3
+
+[item.HOT-BELL]
+name = "red hot brass bell"
+words = ["brass hot red small bell"]
+lying = "On the ground is a red hot bell."
+fixed = true
+
+[item.AXE]
+name = "bloody axe"
+words = ["bloody axe ax"]
+in = "TROLL"
+weight = 14
+scenery = true
+weapon = 10
+
+[item.BOLT]
+name = "bolt"
+words = ["large metal bolt nut"]
+in = "DAM-ROOM"
+fixed = true
+scenery = true
+
+[item.BUBBLE]
+name = "green bubble"
+words = ["small green plastic bubble"]
+in = "DAM-ROOM"
+fixed = true
+scenery = true
+
+[item.ALTAR]
+name = "altar"
+words = ["altar"]
+in = "SOUTH-TEMPLE"
+fixed = true
+scenery = true
+holds = true
+open = true
+
+[item.BOOK]
+name = "black book"
+words = ["large black book prayer page books"]
+in = "ALTAR"
+first = "On the altar is a large black book, open to page 569."
+read = """
+Commandment #12592
+
+Oh ye who go about saying unto each: "Hello sailor":
+Dost thou know the magnitude of thy sin before the gods?
+Yea, verily, thou shalt be ground between two stones.
+Shall the angry gods cast thy body into the whirlpool?
+Surely, thy eye shall be put out with a sharp stick!
+Even unto the ends of the earth shalt thou wander and
+Unto the land of the dead shalt thou be sent at last.
+Surely thou shalt repent of thy cunning."""
+weight = 6
+holds = true
+
+[item.SCEPTRE]
+name = "sceptre"
+words = ["sharp egyptian ancient enameled sceptre scepter treasure"]
+in = "COFFIN"
+first = "A sceptre, possibly that of ancient Egypt itself, is in the coffin. The sceptre is ornamented with colored enamel, and tapers to a sharp point."
+lying = "An ornamented sceptre, tapering to a sharp point, is here."
+weight = 2
+weapon = 3
+points = 4
+home = 6
+
+[item.TIMBERS]
+name = "broken timber"
+words = ["wooden broken timbers pile"]
+in = "TIMBER-ROOM"
+weight = 40
+
+[item.KITCHEN-TABLE]
+name = "kitchen table"
+words = ["kitchen table"]
+in = "KITCHEN"
+fixed = true
+scenery = true
+holds = true
+open = true
+
+[item.ATTIC-TABLE]
+name = "table"
+words = ["table"]
+in = "ATTIC"
+fixed = true
+scenery = true
+holds = true
+open = true
+
+[item.SANDWICH-BAG]
+name = "brown sack"
+words = ["brown elongated smelly bag sack"]
+in = "KITCHEN-TABLE"
+first = "On the table is an elongated brown sack, smelling of hot peppers."
+weight = 5
+holds = true
+
+[item.TOOL-CHEST]
+name = "group of tool chests"
+words = ["tool chest chests group toolchests"]
+in = "MAINTENANCE-ROOM"
+fixed = true
+lying = "There is a group of tool chests here."
+desc = "The chests are all empty."
+
+[item.YELLOW-BUTTON]
+name = "yellow button"
+words = ["yellow button switch"]
+in = "MAINTENANCE-ROOM"
+fixed = true
+scenery = true
+
+[item.BROWN-BUTTON]
+name = "brown button"
+words = ["brown button switch"]
+in = "MAINTENANCE-ROOM"
+fixed = true
+scenery = true
+
+[item.RED-BUTTON]
+name = "red button"
+words = ["red button switch"]
+in = "MAINTENANCE-ROOM"
+fixed = true
+scenery = true
+
+[item.BLUE-BUTTON]
+name = "blue button"
+words = ["blue button switch"]
+in = "MAINTENANCE-ROOM"
+fixed = true
+scenery = true
+
+[item.TROPHY-CASE]
+name = "trophy case"
+words = ["trophy case"]
+in = "LIVING-ROOM"
+fixed = true
+scenery = true
+holds = true
+
+[item.RUG]
+name = "carpet"
+words = ["large oriental rug carpet"]
+in = "LIVING-ROOM"
+fixed = true
+scenery = true
+
+[item.CHALICE]
+name = "chalice"
+words = ["silver engravings chalice cup treasure"]
+in = "TREASURE-ROOM"
+lying = "There is a silver chalice, intricately engraved, here."
+weight = 6
+holds = true
+points = 10
+home = 5
+
+[item.GARLIC]
+name = "clove of garlic"
+words = ["garlic clove"]
+in = "SANDWICH-BAG"
+weight = 2
+
+[item.TRIDENT]
+name = "crystal trident"
+words = ["poseidon own crystal trident fork treasure"]
+in = "ATLANTIS-ROOM"
+first = "On the shore lies Poseidon's own crystal trident."
+weight = 11
+points = 4
+home = 11
+
+[item.BOTTLE]
+name = "glass bottle"
+words = ["clear glass bottle container"]
+in = "KITCHEN-TABLE"
+first = "A bottle is sitting on the table."
+weight = 3
+holds = true
+
+[item.COFFIN]
+name = "gold coffin"
+words = ["solid gold coffin casket treasure"]
+in = "EGYPT-ROOM"
+lying = "The solid-gold coffin used for the burial of Ramses II is here."
+weight = 30
+holds = true
+points = 10
+home = 15
+
+[item.PUMP]
+name = "hand-held air pump"
+words = ["small hand-held pump air-pump tool tools"]
+in = "RESERVOIR-NORTH"
+weight = 3
+
+[item.DIAMOND]
+name = "huge diamond"
+words = ["huge enormous diamond treasure"]
+lying = "There is an enormous diamond (perfectly cut) here."
+weight = 3
+points = 10
+home = 10
+
+[item.JADE]
+name = "jade figurine"
+words = ["exquisite jade figurine treasure"]
+in = "BAT-ROOM"
+lying = "There is an exquisite jade figurine here."
+weight = 6
+points = 5
+home = 5
+
+[item.KNIFE]
+name = "nasty knife"
+words = ["nasty unrusty knives knife blade"]
+in = "ATTIC-TABLE"
+first = "On a table is a nasty-looking knife."
+weight = 3
+weapon = 5
+
+[item.BONES]
+name = "skeleton"
+words = ["bones skeleton body"]
+in = "MAZE-5"
+fixed = true
+scenery = true
+
+[item.BURNED-OUT-LANTERN]
+name = "burned-out lantern"
+words = ["rusty burned dead useless lantern lamp"]
+in = "MAZE-5"
+first = "The deceased adventurer's useless lantern is here."
+weight = 11
+
+[item.BAG-OF-COINS]
+name = "leather bag of coins"
+words = ["old leather bag coins treasure"]
+in = "MAZE-5"
+lying = "An old leather bag, bulging with coins, is here."
+weight = 8
+points = 10
+home = 5
+
+[item.LAMP]
+name = "brass lantern"
+words = ["brass lamp lantern light"]
+in = "LIVING-ROOM"
+first = "A battery-powered brass lantern is on the trophy case."
+lying = "There is a brass lantern (battery-powered) here."
+weight = 8
+lamp = { left = 385, says = [[185, "The lamp appears a bit dimmer."], [85, "The lamp is definitely dimmer now."], [15, "The lamp is nearly out."], [0, "You'd better have more light than from the brass lantern."]] }
+
+[item.EMERALD]
+name = "large emerald"
+words = ["large emerald treasure"]
+in = "BUOY"
+weight = 3
+points = 5
+home = 10
+
+[item.ADVERTISEMENT]
+name = "leaflet"
+words = ["small advertisement leaflet booklet mail"]
+in = "MAILBOX"
+lying = "A small leaflet is on the ground."
+read = """
+"WELCOME TO ZORK!
+
+ZORK is a game of adventure, danger, and low cunning. In it you will explore some of the most amazing territory ever seen by mortals. No computer should be without one!""""
+weight = 1
+
+[item.LEAK]
+name = "leak"
+words = ["leak drip pipe"]
+in = "MAINTENANCE-ROOM"
+fixed = true
+scenery = true
+hidden = true
+
+[item.MACHINE]
+name = "machine"
+words = ["machine pdp10 dryer lid"]
+in = "MACHINE-ROOM"
+fixed = true
+scenery = true
+holds = true
+desc = "It is reminiscent of a clothes dryer, with a lid on the front and a switch labelled \"START\"."
+
+[item.INFLATED-BOAT]
+name = "magic boat"
+words = ["inflat magic plastic seaworthy boat raft"]
+weight = 11
+holds = true
+open = true
+lying = "There is a magic boat here."
+desc = "It is an inflated boat of thin plastic, big enough for one adventurer."
+
+[item.MAILBOX]
+name = "small mailbox"
+words = ["small mailbox box"]
+in = "WEST-OF-HOUSE"
+fixed = true
+holds = true
+lying = "There is a small mailbox here."
+
+[item.MATCH]
+name = "matchbook"
+words = ["match matches matchbook"]
+in = "DAM-LOBBY"
+lying = "There is a matchbook whose cover says \"Visit Beautiful FCD#3\" here."
+read = """
+(Close cover before striking)
+
+YOU too can make BIG MONEY in the exciting field of PAPER SHUFFLING!
+
+Mr. Anderson of Muddle, Mass. says: "Before I took this course I was a lowly bit twiddler. Now with what I learned at GUE Tech I feel really important and can obfuscate and confuse with the best."
+
+Dr. Blank had this to say: "Ten short days ago all I could look forward to was a dead-end job as a doctor. Now I have a promising future and make really big Zorkmids."
+
+GUE Tech can't promise these fantastic results to everyone. But when you earn your degree from GUE Tech, your future will be brighter."""
+weight = 1
+lamp = { each = 2, uses = 5, flame = true, strikes = true, left = 0, says = [[0, "The match has gone out."]] }
+
+[item.MIRROR-2]
+name = "enormous mirror"
+words = ["reflection mirror enormous"]
+in = "MIRROR-ROOM-2"
+fixed = true
+scenery = true
+desc = "There is an ugly person staring back at you."
+
+[item.MIRROR-1]
+name = "enormous mirror"
+words = ["reflection mirror enormous"]
+in = "MIRROR-ROOM-1"
+fixed = true
+scenery = true
+desc = "There is an ugly person staring back at you."
+
+[item.PAINTING]
+name = "painting"
+words = ["beauti painting art canvas treasure"]
+in = "GALLERY"
+first = "Fortunately, there is still one chance for you to be a vandal, for on the far wall is a painting of unparalleled beauty."
+lying = "A painting by a neglected genius is here."
+weight = 8
+points = 4
+home = 6
+
+[item.CANDLES]
+name = "pair of candles"
+words = ["burning candles pair"]
+in = "SOUTH-TEMPLE"
+first = "On the two ends of the altar are burning candles."
+weight = 6
+shining = true
+lamp = { left = 75, says = [[35, "The candles grow shorter."], [15, "The candles are becoming quite short."], [5, "The candles won't last long now."], [0, "You'd better have more light than from the pair of candles."]], flame = true }
+
+[item.GUNK]
+name = "small piece of vitreous slag"
+words = ["small vitreous gunk piece slag"]
+weight = 6
+
+[item.LEAVES]
+name = "pile of leaves"
+words = ["leaves leaf pile"]
+in = "GRATING-CLEARING"
+lying = "On the ground is a pile of leaves."
+weight = 12
+
+[item.PUNCTURED-BOAT]
+name = "punctured boat"
+words = ["plastic puncture large boat pile"]
+weight = 11
+desc = "The boat has a hole in it."
+
+[item.INFLATABLE-BOAT]
+name = "pile of plastic"
+words = ["plastic inflat boat pile valve"]
+in = "DAM-BASE"
+lying = "There is a folded pile of plastic here which has a small valve attached."
+weight = 11
+
+[item.BAR]
+name = "platinum bar"
+words = ["platinum large bar treasure"]
+in = "LOUD-ROOM"
+lying = "On the ground is a large platinum bar."
+weight = 11
+points = 10
+home = 5
+
+[item.POT-OF-GOLD]
+name = "pot of gold"
+words = ["gold pot treasure"]
+in = "END-OF-RAINBOW"
+first = "At the end of the rainbow is a pot of gold."
+weight = 8
+hidden = true
+points = 10
+home = 10
+
+[item.PRAYER]
+name = "prayer"
+words = ["ancient old prayer inscription"]
+in = "NORTH-TEMPLE"
+read = "The prayer is inscribed in an ancient script, rarely used today. It seems to be a philippic against small insects, absent-mindedness, and the picking up and dropping of small objects. The final verse consigns trespassers to the land of the dead. All evidence indicates that the beliefs of the ancient Zorkers were obscure."
+fixed = true
+scenery = true
+
+[item.RAILING]
+name = "wooden railing"
+words = ["wooden railing rail"]
+in = "DOME-ROOM"
+fixed = true
+scenery = true
+
+[item.BUOY]
+name = "red buoy"
+words = ["red buoy"]
+in = "RIVER-4"
+first = "There is a red buoy here (probably a warning)."
+weight = 6
+holds = true
+
+[item.ROPE]
+name = "rope"
+words = ["large rope hemp coil"]
+in = "ATTIC"
+first = "A large coil of rope is lying in the corner."
+weight = 6
+
+[item.RUSTY-KNIFE]
+name = "rusty knife"
+words = ["rusty knives knife"]
+in = "MAZE-5"
+first = "Beside the skeleton is a rusty knife."
+weight = 11
+weapon = 6
+
+[item.SAND]
+name = "sand"
+words = ["sand"]
+in = "SANDY-CAVE"
+fixed = true
+scenery = true
+
+[item.BRACELET]
+name = "sapphire-encrusted bracelet"
+words = ["sapphire bracelet jewel treasure"]
+in = "GAS-ROOM"
+weight = 6
+points = 5
+home = 5
+
+[item.SCREWDRIVER]
+name = "screwdriver"
+words = ["screw screwdriver tool tools driver"]
+in = "MAINTENANCE-ROOM"
+weight = 3
+
+[item.KEYS]
+name = "skeleton key"
+words = ["skeleton key"]
+in = "MAZE-5"
+weight = 6
+
+[item.SHOVEL]
+name = "shovel"
+words = ["shovel tool tools"]
+in = "SANDY-BEACH"
+weight = 8
+
+[item.COAL]
+name = "small pile of coal"
+words = ["small coal pile heap"]
+in = "DEAD-END-5"
+weight = 11
+
+[item.SCARAB]
+name = "beautiful jeweled scarab"
+words = ["beauti carved jeweled scarab bug beetle treasure"]
+in = "SANDY-CAVE"
+weight = 4
+hidden = true
+points = 5
+home = 5
+
+[item.STILETTO]
+name = "stiletto"
+words = ["vicious stiletto"]
+in = "THIEF"
+weight = 6
+scenery = true
+weapon = 6
+
+[item.MACHINE-SWITCH]
+name = "switch"
+words = ["switch"]
+in = "MACHINE-ROOM"
+fixed = true
+scenery = true
+
+[item.SWORD]
+name = "elvish sword"
+words = ["elvish old antique sword orcrist glamdring blade"]
+in = "LIVING-ROOM"
+first = "Above the trophy case hangs an elvish sword of great antiquity."
+weight = 16
+weapon = 8
+
+[item.MAP]
+name = "ancient map"
+words = ["antique old ancient parchment map"]
+in = "TROPHY-CASE"
+first = "In the trophy case is an ancient parchment which appears to be a map."
+read = "The map shows a forest with three clearings. The largest clearing contains a house. Three paths leave the large clearing. One of these paths, leading southwest, is marked \"To Stone Barrow\"."
+weight = 1
+hidden = true
+
+[item.BOAT-LABEL]
+name = "tan label"
+words = ["tan fine label fineprint print"]
+in = "INFLATED-BOAT"
+read = """
+!!!!FROBOZZ MAGIC BOAT COMPANY!!!!
+
+Hello, Sailor!
+
+Instructions for use:
+
+To get into a body of water, say "Launch".
+To get to shore, say "Land" or the direction in which you want to maneuver the boat.
+
+Warranty:
+
+This boat is guaranteed against all defects for a period of 76 milliseconds from date of purchase or until first used, whichever comes first.
+
+Warning:
+This boat is made of thin plastic.
+Good Luck!"""
+weight = 1
+
+[item.PEDESTAL]
+name = "pedestal"
+words = ["white marble pedestal"]
+in = "TORCH-ROOM"
+fixed = true
+scenery = true
+holds = true
+open = true
+
+[item.TORCH]
+name = "torch"
+words = ["flaming ivory torch treasure"]
+in = "PEDESTAL"
+first = "Sitting on the pedestal is a flaming torch, made of ivory."
+weight = 11
+points = 14
+home = 6
+shining = true
+lamp = { flame = true }
+
+[item.GUIDE]
+name = "tour guidebook"
+words = ["tour guide book books guidebooks"]
+in = "DAM-LOBBY"
+first = "Some guidebooks entitled \"Flood Control Dam #3\" are on the reception desk."
+read = """
+"	Flood Control Dam #3
+
+FCD#3 was constructed in year 783 of the Great Underground Empire to harness the mighty Frigid River. This work was supported by a grant of 37 million zorkmids from your omnipotent local tyrant Lord Dimwit Flathead the Excessive. This impressive structure is composed of 370,000 cubic feet of concrete, is 256 feet tall at the center, and 193 feet wide at the top. The lake created behind the dam has a volume of 1.7 billion cubic feet, an area of 12 million square feet, and a shore line of 36 thousand feet.
+
+The construction of FCD#3 took 112 days from ground breaking to the dedication. It required a work force of 384 slaves, 34 slave drivers, 12 engineers, 2 turtle doves, and a partridge in a pear tree. The work was managed by a command team composed of 2345 bureaucrats, 2347 secretaries (at least two of whom could type), 12,256 paper shufflers, 52,469 rubber stampers, 245,193 red tape processors, and nearly one million dead trees.
+
+We will now point out some of the more interesting features of FCD#3 as we conduct you on a guided tour of the facilities:
+
+1) You start your tour here in the Dam Lobby. You will notice on your right that...."""
+weight = 3
+
+[item.TRUNK]
+name = "trunk of jewels"
+words = ["old trunk chest jewels treasure"]
+in = "RESERVOIR"
+first = "Lying half buried in the mud is an old trunk, bulging with jewels."
+lying = "There is an old trunk here, bulging with assorted jewels."
+weight = 19
+hidden = true
+points = 15
+home = 5
+
+[item.TUBE]
+name = "tube"
+words = ["tube tooth paste"]
+in = "MAINTENANCE-ROOM"
+lying = "There is an object which looks like a tube of toothpaste here."
+read = """
+---> Frobozz Magic Gunk Company <---
+All-Purpose Gunk"""
+weight = 3
+holds = true
+
+[item.PUTTY]
+name = "viscous material"
+words = ["viscous material gunk"]
+in = "TUBE"
+weight = 3
+
+[item.ENGRAVINGS]
+name = "wall with engravings"
+words = ["old ancient wall engravings inscription"]
+in = "ENGRAVINGS-CAVE"
+lying = "There are old engravings on the walls here."
+read = "The engravings were incised in the living rock of the cave wall by an unknown hand. They depict, in symbolic form, the beliefs of the ancient Zorkers. Skillfully interwoven with the bas reliefs are excerpts illustrating the major religious tenets of that time. Unfortunately, a later age seems to have considered them blasphemous and just as skillfully excised them."
+fixed = true
+
+[item.OWNERS-MANUAL]
+name = "ZORK owner's manual"
+words = ["zork owners small manual piece paper"]
+in = "STUDIO"
+first = "Loosely attached to a wall is a small piece of paper."
+read = """
+Congratulations!
+
+You are the privileged owner of ZORK I: The Great Underground Empire, a self-contained and self-maintaining universe. If used and maintained in accordance with normal operating practices for small universes, ZORK will provide many months of trouble-free operation."""
+weight = 3
+
+[item.WRENCH]
+name = "wrench"
+words = ["wrench tool tools"]
+in = "MAINTENANCE-ROOM"
+weight = 6
+
+[item.CONTROL-PANEL]
+name = "control panel"
+words = ["control panel"]
+in = "DAM-ROOM"
+fixed = true
+scenery = true
+
+[item.NEST]
+name = "bird's nest"
+words = ["birds nest"]
+in = "UP-A-TREE"
+first = "Beside you on the branch is a small bird's nest."
+weight = 3
+holds = true
+open = true
+
+[item.EGG]
+name = "jewel-encrusted egg"
+words = ["birds encrusted jeweled egg treasure"]
+in = "NEST"
+first = "In the bird's nest is a large egg encrusted with precious jewels, apparently scavenged by a childless songbird. The egg is covered with fine gold inlay, and ornamented in lapis lazuli and mother-of-pearl. Unlike most eggs, this one is hinged and closed with a delicate looking clasp. The egg appears extremely fragile."
+weight = 3
+holds = true
+points = 5
+home = 5
+
+[item.BROKEN-EGG]
+name = "broken jewel-encrusted egg"
+words = ["broken birds encrusted jewel egg treasure"]
+lying = "There is a somewhat ruined egg here."
+weight = 3
+holds = true
+open = true
+
+[item.BAUBLE]
+name = "beautiful brass bauble"
+words = ["brass beauti bauble treasure"]
+weight = 3
+points = 1
+home = 1
+
+[item.CANARY]
+name = "golden clockwork canary"
+words = ["clockwork gold golden canary treasure"]
+in = "EGG"
+first = "There is a golden clockwork canary nestled in the egg. It has ruby eyes and a silver beak. Through a crystal window below its left wing you can see intricate machinery inside. It appears to have wound down."
+weight = 3
+points = 6
+home = 4
+
+[item.BROKEN-CANARY]
+name = "broken clockwork canary"
+words = ["broken clockwork gold golden canary treasure"]
+in = "BROKEN-EGG"
+first = "There is a golden clockwork canary nestled in the egg. It seems to have recently had a bad experience. The mountings for its jewel-like eyes are empty, and its silver beak is crumpled. Through a cracked crystal window below its left wing you can see the remains of intricate machinery. It is not clear what result winding it would have, as the mainspring seems sprung."
+weight = 3
+
+[item.GHOSTS]
+name = "evil spirits"
+words = ["invisible evil ghosts spirits fiends wraiths force"]
+in = "ENTRANCE-TO-HADES"
+fixed = true
+scenery = true
+
+[item.BAT]
+name = "vampire bat"
+words = ["deranged bat vampire"]
+in = "BAT-ROOM"
+fixed = true
+scenery = true
+
+# ---------------------------------------------------------------- people and creatures
+
+[person.TROLL]
+name = "troll"
+words = ["nasty troll"]
+in = "TROLL-ROOM"
+desc = "A nasty-looking troll, brandishing a bloody axe."
+shown = "A nasty-looking troll, brandishing a bloody axe, blocks all passages out of the room."
+species = "troll"
+size = "large"
+pronouns = "he/him"
+nature = "Guttural, brutish and proud. He speaks little, and what he says is menace."
+manner = "grunts and short threats"
+goal = "Block every passage out of the Troll Room and let no one by while he stands."
+stance = "hostile"
+strength = 13
+agility = 9
+vitality = 11
+level = 2
+deadly = true
+
+[person.THIEF]
+name = "thief"
+words = ["shady suspicious seedy thief robber man person gentleman individual"]
+desc = "A suspicious-looking individual holding a large bag, armed with a deadly stiletto; lean, quick, dressed for dark places."
+shown = "There is a suspicious-looking individual, holding a large bag, leaning against one wall. He is armed with a deadly stiletto."
+pronouns = "he/him"
+nature = "A seedy-looking gentleman of few words and very quick hands. Mockingly polite, vain of his craft, a superb fighter with the stiletto."
+manner = "dry, courteous and mocking"
+goal = "Roam the underground lifting valuables, treasures above all, and stash them in his hideaway above the Cyclops Room."
+secret = "He can open the jewel-encrusted egg without harming what is inside, and will if it falls into his hands."
+stance = "wary"
+strength = 13
+agility = 15
+vitality = 14
+level = 4
+deadly = true
+
+[person.CYCLOPS]
+name = "cyclops"
+words = ["hungry giant cyclops monster"]
+in = "CYCLOPS-ROOM"
+desc = "A hungry cyclops is standing at the foot of the stairs."
+shown = ""
+species = "cyclops"
+size = "huge"
+pronouns = "he/him"
+nature = "Ravenous, sullen and not very friendly, though he likes people. Slow-witted but enormously strong."
+manner = "grumbles about food"
+goal = "Guard the staircase and eat anyone who dawdles."
+secret = "He is terrified of Odysseus, his father's old enemy."
+stance = "wary"
+strength = 18
+agility = 6
+vitality = 18
+level = 8

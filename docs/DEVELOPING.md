@@ -1,10 +1,14 @@
 # Working on Zinfinite
 
-`docs/FRONTEND.md` covers the terminal and web side, `docs/ADVENTURES.md` how adventures are written.
+`docs/FRONTEND.md` covers the terminal and web side, `docs/ADVENTURES.md` how adventures are written, `docs/WORLDS.md` how worlds
+are that were written in advance.
 
 ## What it is meant to be
 - Code keeps the world and rolls the dice. A model proposes; `ops.rs` checks every change before it happens.
 - Any service that speaks OpenAI's protocol can tell the story. DeepSeek Flash, thinking off, is the default for every role.
+- The program acts only when it can do the thing. Anything it could only refuse goes to the AI, with the reason (`Work::hitch`):
+  the AI may see a way, or say no more gracefully. Refusals written by an author are kept. Without an AI, the plain refusal stands.
+- A sensible idea nobody foresaw should work, even if it makes a puzzle easier. The means have to be real.
 - Pictures are small and cheap, drawn only while somebody can see them, and never at a cost without being asked for.
 - Fit for the whole family (`prompts/world.md`). Adventures that ship with the program have to be as well.
 - The look and manners of a 1980s text adventure: a prompt, a status line, short exact sentences.
@@ -26,6 +30,13 @@ Slash command, or `parse` handles it in code with no AI (moving, taking, examini
 referee (JSON: check, outcomes for every result, ops) -> code rolls and applies -> everyone else's turn -> narrator
 (streamed) -> saved in one transaction -> background: neighbouring rooms, NPC plans, milestone judge, summary, pictures.
 The referee commits to all outcomes before the dice are thrown. An error before the save means nothing happened.
+
+### Worlds written in advance
+`zi-core/src/realm.rs` runs the rules of a world file; `zi-engine/src/realm.rs` reads it, `game/written.rs` plays it and
+`game/hitch.rs` hands over what the program can't do. `prompts/realm.md` tells the referee its limits. `bring_about`, `slip_past` and
+`overcome` in `ops.rs` are how it lets an unforeseen solution through; they can't win the game or score twice.
+`zi-core/src/puzzle.rs` is the Royal Puzzle. `tests/written.rs` plays all three Zorks from beginning to end without an AI
+(`ZINFINITE_TRANSCRIPT=1 cargo test --test written zork_one -- --nocapture` shows the game).
 
 ### Things that are easy to break
 - Keys (`setup.rs`): a key goes only to the service its shape or the player names, never to several in turn. While one may

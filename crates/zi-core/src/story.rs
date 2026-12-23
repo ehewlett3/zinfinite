@@ -114,10 +114,16 @@ impl World {
         self.rooms.len() + self.unplaced().len() >= self.outline.max_rooms.max(12)
     }
     pub fn needs_nudge(&self) -> bool {
-        !self.epilogue && self.ended.is_none() && self.turn.saturating_sub(self.last_progress) >= NUDGE_AFTER
+        !self.epilogue
+            && self.realm().is_none()
+            && self.ended.is_none()
+            && self.turn.saturating_sub(self.last_progress) >= NUDGE_AFTER
     }
     /// The milestones, and a little kept back for cleverness.
     pub fn max_score(&self) -> i32 {
+        if let Some(r) = self.realm() {
+            return r.max.max(1);
+        }
         self.outline.milestones.iter().map(|m| m.points).sum::<i32>().max(1) + BONUS
     }
     /// What is still to be had for cleverness in this book.
@@ -125,7 +131,10 @@ impl World {
         let earned: i32 = self.outline.milestones.iter().filter(|m| m.done).map(|m| m.points).sum();
         (BONUS - (self.score - earned)).clamp(0, BONUS)
     }
-    pub fn rank(&self) -> &'static str {
+    pub fn rank(&self) -> &str {
+        if let Some(r) = self.realm() {
+            return r.ranks.iter().rev().find(|r| self.score >= r.0).map(|r| r.1.as_str()).unwrap_or("");
+        }
         match self.score * 100 / self.max_score() {
             i32::MIN..=9 => "Passer-by",
             10..=29 => "Curious Stranger",

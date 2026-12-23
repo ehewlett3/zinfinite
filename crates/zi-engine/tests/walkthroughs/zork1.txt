@@ -1,0 +1,229 @@
+# The house
+open mailbox
+! leaflet
+read leaflet
+! WELCOME TO ZORK!
+n. n. climb tree
+! Up a Tree
+take egg
+d. s. e
+! Behind House
+open window. go in
+! gone up by 10
+open sack. take garlic
+w
+take lamp and sword
+move rug
+! trap door
+open trap door
+turn on lamp
+d
+! crashes shut
+# The troll
+n
+repeat attack troll with sword | hit troll | fight troll until black fog
+# The egg goes to the one person who can open it
+drop sword
+e
+e
+repeat wait | z until Doing unto others
+# The painting, and out by the chimney
+w. w. s. s. e
+! Gallery
+take painting
+drop garlic
+n. u
+! Kitchen
+w
+open case
+put painting in case
+open trap door
+! rickety staircase
+e. u. take rope
+d. w. d
+s. e. take garlic. w. n. n. take sword. e. e
+! Round Room
+se. e
+tie rope to railing
+! within ten feet
+drop sword
+d
+take torch
+turn off lamp
+s
+take bell
+s
+extinguish candles
+take candles and book
+d. n. n. n. n. ne
+! Deep Canyon
+e. n
+take matches
+n
+press yellow button
+! Click
+take wrench and screwdriver
+s. s
+turn bolt with wrench
+! sluice gates open
+drop wrench
+s
+! Deep Canyon
+sw. s. s. s. e. d
+! Entrance to Hades
+ring bell
+! red hot
+take candles
+light match
+light candles
+! flicker wildly
+read book
+! Begone, fiends
+drop book and candles
+s
+take skull
+n. u. n
+touch mirror
+! rumble
+n. w. n. w. n
+! Bat Room
+take jade
+e
+put torch in basket
+put screwdriver in basket
+turn on lamp
+n. d
+! Gas Room
+take bracelet
+e. ne. se. sw. d. d. s
+! Dead End
+take coal
+n. u. u. n. e. s. n. u. s
+! Shaft Room
+put coal in basket
+lower basket
+! lowered
+n. d. e. ne. se. sw. d. d. w
+! Timber Room
+drop all
+w
+! gone up by 13
+take coal, screwdriver and torch
+s
+open lid
+put coal in machine
+close lid
+turn switch with screwdriver
+! dazzling display
+open lid
+take diamond
+n
+put diamond in basket
+put torch in basket
+put screwdriver in basket
+raise basket
+e
+take all but timber
+e. u. u. n. e. s. n. u. s
+take diamond and torch
+turn off lamp
+w. s. e. s. d
+! Cellar
+u
+put all in case
+take torch and lamp
+# The drained lake, the trident and the bar
+d. n. e. n. ne. n
+! Reservoir
+take trunk
+n. take pump. n
+take trident
+s. s. s. sw. sw. w. s. u
+put all in case
+take torch
+d. n. e. e. e
+echo
+! acoustics
+take bar
+w. se. e. d. s. e
+! Egyptian Room
+take coffin
+w. s
+pray
+! Forest
+open coffin
+take sceptre
+s. n
+! Clearing
+w. w. w
+put all in case
+take sceptre
+# Over the rainbow and down the river
+e. e. e. e. d. d. n
+wave sceptre
+! shimmering pot of gold
+take gold
+sw. u. u. nw. w. w. w
+put all in case
+take pump and lamp
+turn on lamp
+d. n. e. n. ne. e. d
+! Dam Base
+inflate plastic with pump
+! seaworthy
+drop pump
+get in boat
+launch
+! Frigid River
+repeat wait until red buoy
+take buoy
+e
+! Sandy Beach
+get out of boat
+take shovel
+ne
+dig sand with shovel
+dig in sand
+dig
+dig
+! scarab
+take scarab
+drop shovel
+sw. s. s. cross rainbow. w. sw. u. u. nw. w. w. w
+open buoy
+put all in case
+take lamp
+# Through the maze to the thief
+d. n. w. s. e. u
+! skeleton
+take coins and key
+sw. e. s. se
+! cyclops
+ulysses
+! flees the room
+e. e
+put all in case
+take lamp
+# A better blade than the sword was left at the dome
+d. n. e. e. se. e
+take sword
+w. nw. w. w. s. u
+w. w. u
+! hideaway
+repeat attack thief with sword | hit thief | fight thief | kill thief until black fog
+take all
+d. e. e
+put all in case
+take canary
+e. e. n. n
+wind canary
+! brass bauble
+take bauble
+s. e. w. w
+put canary in case
+put bauble in case
+! final secret
+read map
+e. e. n. w. sw
+! Stone Barrow
+w

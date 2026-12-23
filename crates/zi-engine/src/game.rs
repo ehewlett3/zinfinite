@@ -24,8 +24,14 @@ use std::sync::Arc;
 use tokio::sync::mpsc::{self, UnboundedReceiver, UnboundedSender};
 use zi_core::dice::{self, Band, Rng, Roll};
 use zi_core::parse::{Fast, near, parse};
+use zi_core::realm::Heard;
 use zi_core::tick::{self, cap_first, the};
 use zi_core::*;
+
+mod hitch;
+mod written;
+use hitch::hitch;
+use written::{free, mentioned};
 
 const WORLD: &str = include_str!("../../../prompts/world.md");
 const SHAPES: &str = include_str!("../../../prompts/shapes.md");
@@ -199,6 +205,17 @@ struct Reaction {
     #[serde(deserialize_with = "lax::text")]
     says: String,
 }
+impl Verdict {
+    /// Nothing in it that could be told or done.
+    fn empty(&self) -> bool {
+        self.outcomes.always.blank()
+            && self.outcomes.success.blank()
+            && self.attack.is_none()
+            && self.cast.is_none()
+            && self.people.is_empty()
+            && self.why_not.is_empty()
+    }
+}
 #[derive(Debug, Default, Clone, Deserialize)]
 #[serde(default)]
 struct Verdict {
@@ -261,7 +278,10 @@ struct Work {
     busy: Vec<Id>,
     rng: Rng,
     won: bool,
+    died: bool,
     moved: bool,
+    /// Why the program couldn't simply do what was typed, for the referee.
+    hitch: Option<String>,
     /// The referee says the story's change of body is set off. It is told by itself once the turn is.
     change_now: bool,
 }
@@ -329,6 +349,9 @@ pub struct Game {
     asked: Option<Asked>,
     pub show_rolls: bool,
     pub verbose: bool,
+    /// What "it" means, and a question of ours waiting for its answer: the verb, and what it could be done to.
+    it: Option<Id>,
+    which: Option<(String, Vec<String>)>,
 }
 
 /// The outline is the slow part of starting, so one made from the same text is used again.
@@ -383,6 +406,8 @@ impl Game {
             picture_trouble: false,
             asked: None,
             verbose: true,
+            it: None,
+            which: None,
         }
     }
 
@@ -406,6 +431,9 @@ impl Game {
         }
         for s in &shown {
             out.block(s.style, s.text.clone()).await;
+        }
+        if adv.setting("world").is_some() {
+            return Game::begin_written(cfg, llm, out, painter, adv, wish, shown).await;
         }
         out.busy(Some("Building the world (this first part takes the longest)")).await;
         // An author who wrote the opening has settled who the hero is. Otherwise the story does, and the hero comes after.
@@ -468,7 +496,7 @@ impl Game {
         let adv = Adventure::parse(&slug, &source)?;
         let mut g = Game::new(cfg, llm, out, painter, store, adv);
         g.reload()?;
-        let ev = tidy::mend(&g.w, &g.adv);
+        let ev = if g.w.realm().is_some() { vec![] } else { tidy::mend(&g.w, &g.adv) };
         if !ev.is_empty() && g.w.ended.is_none() {
             g.settle(ev)?;
         }
@@ -482,6 +510,7 @@ impl Game {
         self.rebuilt.clear();
         self.idle.clear();
         self.deferred.clear();
+        (self.it, self.which) = (None, None);
         (self.thinking, self.judging, self.summarising, self.repairing) = (false, false, false, false);
         self.w = self.store.world()?;
         self.line = self.store.lineage()?;
@@ -504,6 +533,14 @@ impl Game {
         let won = self.w.epilogue || matches!(self.w.ended, Some((Ending::Won, _)));
         if !won {
             return Err(anyhow!("this story isn't finished yet; win it first"));
+        }
+        let next = self.w.realm().map(|r| r.next.clone()).unwrap_or_default();
+        let written = file.as_ref().and_then(|f| f.setting("world")).map(str::to_string);
+        if let Some(next) = written.or((file.is_none() && wish.is_empty() && !next.is_empty()).then_some(next)) {
+            self.next_written(&next).await?;
+            self.status().await;
+            self.between_turns().await;
+            return Ok(());
         }
         self.out.busy(Some("Imagining the next book (this takes half a minute)")).await;
         let ending = self.line.iter().rev().flat_map(|t| t.shown.iter().rev()).skip_while(|s| s.style != Style::Title);
@@ -556,7 +593,7 @@ impl Game {
         {
             let stub = ExitTo::Stub { hint: clip(&p.desc, 160), place: p.name.clone() };
             let label = format!("the road to {}", p.name);
-            let exit = Exit { label, to: stub, barrier: None, needs: None, max_size: None, hint: String::new() };
+            let exit = Exit { label, to: stub, barrier: None, ..Exit::default() };
             k.add(Event::ExitSet { room: to.clone(), exit });
         }
         let friends: Vec<Id> =
@@ -651,13 +688,63 @@ impl Game {
             self.out.notice("You are dead. /undo takes back the last turn, /restore goes to a saved point, /restart begins again.").await;
             return Ok(());
         }
-        let r = self.play_inner(input).await;
+        let r = self.play_line(input).await;
         self.out.busy(None).await;
         if r.is_ok() {
             self.status().await;
             self.between_turns().await;
         }
         r
+    }
+    /// A line may hold several commands, each a turn of its own, as long as the program understands them. Anything else
+    /// is prose, and goes to the referee whole.
+    async fn play_line(&mut self, input: &str) -> Result<()> {
+        let mut line = input.trim().to_string();
+        if let Some((verb, names)) = self.which.take()
+            && let Some(whole) = zi_core::parse::answer(&verb, &names, &line)
+        {
+            line = whole;
+        }
+        for n in 0..12 {
+            let (first, rest) = zi_core::parse::split(&line);
+            let own = rest.is_some() && first.split_whitespace().count() <= 8 && self.simple(first);
+            let (now, later) = if own { (first, rest.map(str::to_string)) } else { (line.as_str(), None) };
+            let mut now = zi_core::parse::pronouns(&self.w, now, self.it.as_deref());
+            if ["again", "g"].contains(&now.to_lowercase().as_str())
+                && let Some(t) = self.line.iter().rev().find(|t| !t.input.is_empty())
+            {
+                now = t.input.clone();
+            }
+            if n > 0 {
+                self.out.block(Style::Echo, now.clone()).await;
+            }
+            let (hp, foes) = (self.w.pc().hp, self.w.foes_here().len());
+            self.play_inner(&now).await?;
+            let Some(later) = later else { break };
+            let trouble = self.which.is_some() || self.w.pc().hp < hp || self.w.foes_here().len() > foes;
+            if trouble || self.w.ended.is_some() {
+                self.out.notice("[The rest of what you typed can wait.]").await;
+                break;
+            }
+            line = later;
+        }
+        Ok(())
+    }
+    /// Is this something the program can do without asking anybody?
+    fn simple(&self, line: &str) -> bool {
+        let line = zi_core::parse::pronouns(&self.w, line, self.it.as_deref());
+        ["again", "g"].contains(&line.to_lowercase().as_str())
+            || self.w.heard(&line) != Heard::Nothing
+            || parse(&self.w, &line).is_some()
+            || self.w.realm().is_some() && !self.storyteller() && written::out_of_sight(&self.w, &line).is_some()
+    }
+    /// Asks which of several things was meant. That takes no time.
+    async fn ask_which(&mut self, mut k: Work, input: &str, verb: String, names: Vec<String>) -> Result<()> {
+        let named: Vec<String> = names.iter().map(|n| the(n)).collect();
+        let (last, rest) = named.split_last().map(|(l, r)| (l.clone(), r.join(", "))).unwrap_or_default();
+        self.show(&mut k, Style::Text, format!("Which do you mean, {rest} or {last}?")).await;
+        self.which = Some((verb, names));
+        self.commit(k, input)
     }
     async fn show(&self, k: &mut Work, style: Style, text: impl Into<String>) {
         let text = text.into();
@@ -675,7 +762,9 @@ impl Game {
             busy: vec![],
             rng: Rng::keyed(self.store.seed(), self.w.turn, input),
             won: false,
+            died: false,
             moved: false,
+            hitch: None,
             change_now: false,
         }
     }
@@ -684,33 +773,28 @@ impl Game {
         if self.w.ended.is_some() {
             k.add(Event::Continued);
         }
+        if k.w.realm().is_some() {
+            return self.play_written(k, input).await;
+        }
         let mut fast = parse(&k.w, input);
+        if let Some(Fast::Which { verb, names }) = fast {
+            return self.ask_which(k, input, verb, names).await;
+        }
+        self.it = fast.as_ref().and_then(mentioned);
         // Waiting twice means waiting for something, and that is for the referee to bring about.
         if matches!(fast, Some(Fast::Wait))
             && self.line.last().is_some_and(|t| matches!(parse(&k.w, &t.input), Some(Fast::Wait)))
         {
             fast = None;
         }
-        // "A slope climbs away north", but the way is called up: the referee knows what is meant.
-        if let Some(Fast::NoWay { dir }) = &fast
-            && k.w.lit()
-            && k.w.here().is_some_and(|r| r.desc.to_lowercase().contains(dir.as_str()))
+        // The program does things. When all it could do is say no, that is for the referee, who may know better.
+        if self.storyteller()
+            && let Some(why) = fast.as_ref().and_then(|f| hitch(&k.w, f))
         {
-            fast = None;
+            (k.hitch, fast) = (Some(why), None);
         }
         // Looking at things is free.
-        let free = match &fast {
-            Some(Fast::Look) => Some(scene::room_text(&k.w, true)),
-            Some(Fast::Inventory) => Some(vec![Shown { style: Style::Sheet, text: scene::inventory(&k.w) }]),
-            Some(Fast::ExamineItem(i)) => {
-                Some(vec![Shown { style: Style::Text, text: scene::examine_item(&k.w, &k.w.items[i]) }])
-            }
-            Some(Fast::ExamineActor(a)) => {
-                Some(vec![Shown { style: Style::Text, text: scene::examine_actor(&k.w, &k.w.actors[a]) }])
-            }
-            _ => None,
-        };
-        if let Some(v) = free {
+        if let Some(v) = free(&k.w, fast.as_ref()) {
             for s in v {
                 self.show(&mut k, s.style, s.text).await;
             }
@@ -740,7 +824,7 @@ impl Game {
             _ => false,
         });
         self.save_turn(Turn { input: input.into(), shown: k.shown, rolls: k.rolls, ..Turn::default() }, &k.ev)?;
-        if touched && self.w.ended.is_none() && !self.w.epilogue {
+        if touched && self.w.ended.is_none() && !self.w.epilogue && self.w.realm().is_none() {
             self.start_judge();
         }
         Ok(())
@@ -968,6 +1052,77 @@ impl Game {
                     return Ok(true);
                 }
             }
+            Fast::TakeMany(ids) => {
+                if ids.is_empty() {
+                    said.push(text("There is nothing here to take.".into()));
+                }
+                let mut lines = vec![];
+                for i in ids {
+                    let item = k.w.items[&i].clone();
+                    let why = k.w.cant_take(&pc, &item);
+                    if why.is_none() {
+                        k.add(Event::ItemMoved { item: i, to: Holder::Actor(PC.into()) });
+                    }
+                    lines.push(format!("{}: {}", item.name, why.unwrap_or("Taken.".into())));
+                }
+                said.extend((!lines.is_empty()).then(|| text(lines.join("\n"))));
+            }
+            Fast::DropMany(ids) => {
+                let here = k.w.here_id();
+                let lines: Vec<String> = ids.iter().map(|i| format!("{}: Dropped.", k.w.items[i].name)).collect();
+                for item in ids {
+                    k.add(Event::ItemMoved { item, to: Holder::Room(here.clone()) });
+                }
+                said.push(text(if lines.is_empty() { "You have nothing to drop.".into() } else { lines.join("\n") }));
+            }
+            Fast::PutMany(ids, c) => {
+                let lines: Vec<String> = ids.iter().map(|i| format!("{}: Done.", k.w.items[i].name)).collect();
+                for item in ids {
+                    k.add(Event::ItemMoved { item, to: Holder::Item(c.clone()) });
+                }
+                said.push(text(if lines.is_empty() {
+                    "You have nothing to put there.".into()
+                } else {
+                    lines.join("\n")
+                }));
+            }
+            Fast::Put(i, c) => {
+                if k.w.inside(&c, &i) {
+                    said.push(text("You can't put a thing inside itself.".into()));
+                } else {
+                    k.add(Event::ItemMoved { item: i, to: Holder::Item(c) });
+                    said.push(text("Done.".into()));
+                }
+            }
+            Fast::Light(i) => {
+                let item = k.w.items[&i].clone();
+                if let Some(why) = k.w.cant_light(&item) {
+                    said.push(text(why));
+                } else {
+                    let dark = !k.w.lit();
+                    k.add(Event::ItemLit { item: i, on: true });
+                    let how = if item.lamp.is_some_and(|l| l.flame) { "lit" } else { "on" };
+                    said.push(text(format!("The {} is now {how}.", item.name)));
+                    if dark && k.w.lit() {
+                        said.extend(scene::room_text(&k.w, true));
+                        let room = k.w.here_id();
+                        k.add(Event::Visited { room });
+                    }
+                }
+            }
+            Fast::Douse(i) => {
+                let item = k.w.items[&i].clone();
+                if item.light {
+                    k.add(Event::ItemLit { item: i, on: false });
+                    let how = if item.lamp.is_some_and(|l| l.flame) { "out" } else { "off" };
+                    said.push(text(format!("The {} is now {how}.", item.name)));
+                    if !k.w.lit() {
+                        said.push(text("It is now pitch black.".into()));
+                    }
+                } else {
+                    said.push(text("It isn't lit.".into()));
+                }
+            }
             _ => return Ok(false),
         }
         for s in said {
@@ -1193,6 +1348,11 @@ impl Game {
                       instead, and let people answer that, not what was meant. If they look at themselves, \"tell\" what \
                       the record says of the new body, part by part.";
         }
+        if let Some(why) = &k.hitch {
+            user += &format!("\nWHY THE PROGRAM DIDN'T SIMPLY DO IT: {why}\n");
+        }
+        let (told, rules) = if k.w.realm().is_some() { self.workings(&k.w) } else { Default::default() };
+        user += &told;
         // Said last, because rules further up get lost in a long prompt.
         user += &format!(
             "\nTHE PLAYER TYPES: {}\n{waits}\nBefore you answer: fill \"goes\" if any part of their words has them set off for somewhere, or \
@@ -1205,26 +1365,39 @@ impl Game {
              People remember what they have seen, read and said here: they don't ask again.\n\nAnswer in JSON.",
             clip(input, 1000)
         );
-        let v: Verdict = self
-            .llm
-            .json(Call {
-                role: "referee",
-                system: format!("{WORLD}\n{SHAPES}\n{REFEREE}\n{}", scene::outline(&k.w)),
-                user,
-                max_tokens: 5000,
-                temperature: 0.7,
-            })
-            .await?;
-        if v.outcomes.always.blank()
-            && v.outcomes.success.blank()
-            && v.attack.is_none()
-            && v.cast.is_none()
-            && v.people.is_empty()
-            && v.why_not.is_empty()
-        {
+        let ask = |user| Call {
+            role: "referee",
+            system: if k.w.realm().is_some() {
+                self.written_system()
+            } else {
+                format!("{WORLD}\n{SHAPES}\n{REFEREE}\n{}", scene::outline(&k.w))
+            },
+            user,
+            max_tokens: 5000,
+            temperature: 0.7,
+        };
+        let mut v: Verdict = self.llm.json(ask(user.clone())).await?;
+        let works = |v: &Verdict| {
+            let named = v.rule.trim().trim_matches(['[', ']']);
+            rules.iter().any(|(r, can)| *can && r.id == named)
+        };
+        if v.empty() && !works(&v) {
+            // Most often it named a rule that can't be used yet, and left it at that.
+            user += "\n\nYou were asked this once already and gave nothing that could be used. If you want to name a rule that is \
+                     marked (not now), leave \"rule\" empty instead, and say in \"tell\" (under \"always\") what comes of trying.";
+            v = self.llm.json(ask(user)).await?;
+        }
+        // One of the world's own rules, however it was put: it works as the world's author meant it to.
+        let named = v.rule.trim().trim_matches(['[', ']']);
+        if let Some((r, _)) = rules.iter().find(|(r, can)| *can && r.id == named) {
+            self.fire(k, r).await;
+            k.add(Event::TimePassed { minutes: 1 });
+            self.others(k, true).await;
+            return Ok(());
+        }
+        if v.empty() {
             return Err(anyhow!("the referee had no answer to that; try putting it another way"));
         }
-        let mut v = v;
         if v.cast.is_some() || v.attack.is_some() {
             // The rules settle blows and spells. Left in, these would make the same thing happen twice.
             v.check = None;
@@ -1275,7 +1448,7 @@ impl Game {
             }
         }
         // "A staircase climbs up the east side", but nobody listed it as a way out.
-        if let Some(r) = k.w.here() {
+        if let Some(r) = k.w.here().filter(|_| k.w.realm().is_none()) {
             let desc = r.desc.to_lowercase();
             let climbs = ["stair", "ladder", "steps", "hatch", "trapdoor"].iter().any(|s| desc.contains(s));
             let o = &mut v.outcomes;
@@ -1318,6 +1491,7 @@ impl Game {
                 k.facts.push(format!("BUT THIS DID NOT HAPPEN, so don't tell it: {r}"));
             }
             k.won |= a.won;
+            k.died |= a.died;
             *walk = walk.or(a.walk);
         };
         if v.possible == Some(false) {
@@ -1413,6 +1587,15 @@ impl Game {
                 Some(_) => true,
                 None => false,
             };
+            if let Some(dir) = label.as_ref().map(|x| x.label.clone()).filter(|_| k.w.realm().is_some()) {
+                // The going is told by the place gone to.
+                if k.facts.len() > 1 {
+                    self.narrate(k, Some(&before)).await;
+                }
+                self.step(k, &dir).await;
+                self.others(k, true).await;
+                return Ok(());
+            }
             k.facts.push("The player then leaves this place.".into());
             self.narrate(k, Some(&before)).await;
             if ready {
@@ -1426,7 +1609,10 @@ impl Game {
             let carried_off = k.w.here_id() != here;
             let before = carried_off.then(|| self.w.clone());
             self.narrate(k, before.as_ref()).await;
-            if carried_off {
+            if k.died {
+            } else if carried_off && k.w.realm().is_some() {
+                self.come_in(k).await;
+            } else if carried_off {
                 self.arrive(k).await;
             }
         }
@@ -1530,11 +1716,13 @@ impl Game {
             self.show(k, Style::Notice, line).await;
         }
         let gained = k.w.score - self.w.score;
-        if gained > 0 {
-            let s = if gained == 1 { "" } else { "s" };
-            self.show(k, Style::Notice, format!("[Your score has just gone up by {gained} point{s}.]")).await;
+        if gained != 0 {
+            let s = if gained.abs() == 1 { "" } else { "s" };
+            let way = if gained > 0 { "up" } else { "down" };
+            self.show(k, Style::Notice, format!("[Your score has just gone {way} by {} point{s}.]", gained.abs()))
+                .await;
         }
-        if k.won && k.w.ended.is_none() {
+        if k.won && k.w.ended.is_none() && k.w.realm().is_none() {
             self.finish(k).await;
         }
         Ok(())
@@ -1653,10 +1841,13 @@ impl Game {
         while let Some(b) = self.deferred.pop_front() {
             self.receive(b).await;
         }
-        self.build_ahead().await;
-        self.start_minds();
-        self.start_summary();
-        self.start_repair();
+        // A world written in advance needs no more making.
+        if self.w.realm().is_none() {
+            self.build_ahead().await;
+            self.start_minds();
+            self.start_summary();
+            self.start_repair();
+        }
         self.paint().await;
     }
 
@@ -2295,13 +2486,8 @@ fn number(n: u32) -> String {
     words.get(n as usize - 1).map(|w| w.to_string()).unwrap_or(n.to_string())
 }
 pub fn score_line(w: &World) -> String {
-    format!(
-        "Your score is {} of a possible {}, in {} moves. This gives you the rank of {}.",
-        w.score,
-        w.max_score(),
-        w.turn,
-        w.rank()
-    )
+    let rank = if w.rank().is_empty() { String::new() } else { format!(" This gives you the rank of {}.", w.rank()) };
+    format!("Your score is {} of a possible {}, in {} moves.{rank}", w.score, w.max_score(), w.turn)
 }
 pub fn who(w: &World) -> String {
     let v: Vec<String> = w

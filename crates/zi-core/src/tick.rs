@@ -279,6 +279,19 @@ pub fn describe(w: &World, b: &crate::combat::Blow) -> String {
         if id == PC { "you".to_string() } else { w.actors.get(id).map(|a| the(&a.name)).unwrap_or_default() }
     };
     let (a, d) = (name(&b.attacker), name(&b.target));
+    if let Some(s) = w.realm().and_then(|r| r.blows.get(&b.attacker)) {
+        let from = if b.felled && !s.fells.is_empty() {
+            &s.fells
+        } else if b.damage > 0 {
+            &s.hits
+        } else {
+            &s.misses
+        };
+        if !from.is_empty() {
+            let told = &from[(w.turn as usize * 7 + b.roll.rolled as usize) % from.len()];
+            return cap_first(&told.replace("{foe}", &d).replace("{weapon}", &b.weapon));
+        }
+    }
     let pc = b.attacker == PC;
     let v = |s: &str, p: &str| if pc { p.to_string() } else { s.to_string() };
     let mut s = match b.roll.band {

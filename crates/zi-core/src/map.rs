@@ -65,8 +65,9 @@ pub fn survey(w: &World) -> Map {
     let mut links: Vec<Link> = vec![];
     let mut ways = vec![];
     for (a, r) in seen.iter().enumerate() {
-        for x in &r.exits {
-            let shut = x.barrier.as_ref().is_some_and(|b| !b.open);
+        for x in w.ways(r) {
+            let shut = x.barrier.as_ref().is_some_and(|b| !b.open)
+                || !x.when.is_empty() && x.or.is_empty() && !w.holds(&x.when);
             let to = match &x.to {
                 ExitTo::Room { id } => index.get(id.as_str()).copied(),
                 ExitTo::Stub { .. } => None,

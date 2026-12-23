@@ -1,0 +1,168 @@
+# Zork III from beginning to end.
+# Across the lake first: the aqueduct won't last for ever
+take lamp
+light lamp
+s. s. s. s
+! Lake Shore
+turn off lamp
+drop lamp
+enter lake
+! On the Lake
+d
+repeat take shiny object | take shiny object | d until golden amulet
+wander Underwater = up | On the Lake = west until Western Shore
+wear amulet
+s
+! Scenic Vista
+take torch
+repeat wait until to "II".
+touch table
+! Room 8
+take repellent
+repeat wait until to "III".
+touch table
+! Damp Passage
+drop torch
+repeat wait until back in the viewing room
+n
+enter lake
+d
+take repellent
+wander Underwater = up | On the Lake = south until Southern Shore
+spray repellent on me
+s. s. e
+! Key Room
+take key
+move cover
+d. n. n. n
+! Damp Passage
+take torch
+w. s. s. s
+! Lake Shore
+take lamp
+n. n. n. w. w
+! Cliff
+take waybread
+climb down rope
+repeat wait until tied that chest
+tie chest to rope
+! good friend
+repeat wait until grab onto the rope
+grab the rope
+! wooden staff
+# The ship
+sw. w
+! Ocean
+repeat wait until Viking ship
+hello, sailor
+! three ages
+take vial
+# The hooded figure
+e
+repeat attack figure with sword | wait until badly hurt and defenseless
+take hood
+! your own face
+take cloak
+wear hood
+wear cloak
+# To the museum
+wander Land = east until Creepy
+e. e. s. s
+! Great Door
+repeat wait until cleft
+e
+! Museum Entrance
+# The ring, out of another year
+open stone door
+n
+! golden machine
+push gold machine south
+push gold machine east
+! Jewel Room
+sit in machine
+set dial to 776
+push button
+! voices
+repeat wait until there is silence
+take ring
+open door
+w
+open wooden door
+n
+! golden machine
+put ring under seat
+! concealed
+sit in machine
+set dial to 948
+push button
+get out
+look under seat
+! find the ring
+wear ring
+open door
+s
+open stone door
+e
+take all
+wear hood
+wear cloak
+wear amulet
+w. s
+# The Royal Puzzle
+d
+solve the puzzle
+u
+! exit the puzzle
+i
+! ancient book
+# The old man
+n. w. n. n. w. w. n. e
+! Damp Passage
+repeat ne | sw until huddled, asleep
+wake old man
+give waybread to old man
+! secret door
+open secret door
+n. n
+! Beam Room
+drop sword
+s
+push red button
+! Snap
+n. n. n
+! Inside Mirror
+raise short pole
+push red panel
+push red panel
+! north
+lower short pole
+push mahogany panel
+push mahogany panel
+push mahogany panel
+raise short pole
+push red panel
+push red panel
+push red panel
+push red panel
+! south
+push pine panel
+n
+! Dungeon Entrance
+knock on door
+! Master of the Dungeon
+# The last test
+n. e. n. n
+! Parapet
+turn dial to 4
+push button
+s
+open cell door
+s
+! bronze door
+master, go to the parapet
+! at the parapet
+master, turn the dial to 1
+master, push the button
+unlock bronze door with key
+open bronze door
+s

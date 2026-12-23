@@ -10,6 +10,7 @@ pub mod llm;
 pub mod machine;
 pub mod ops;
 pub mod pictures;
+pub mod realm;
 pub mod scene;
 pub mod session;
 pub mod setup;

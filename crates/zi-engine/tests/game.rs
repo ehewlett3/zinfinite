@@ -231,7 +231,7 @@ async fn a_game_from_title_to_ending() {
 #[tokio::test]
 async fn magic_changes_the_player_and_spells_do_not_land_twice() {
     let dir = tmp();
-    let (mut p, _, _) = start(dir.path(), |t| {
+    let (mut p, _, said) = start(dir.path(), |t| {
         Ok(match t {
             // The model also tries to apply the spell itself.
             "become a fox" => r#"{"reading":"cast","cast":{"spell":"fox shape","target":"pc"},"outcomes":{"always":{"ops":[
@@ -254,7 +254,9 @@ async fn magic_changes_the_player_and_spells_do_not_land_twice() {
     let t = p.line("look").await;
     assert!(t.contains("long sword here") && !t.contains("goose"), "{t}");
     let t = p.line("take long sword").await;
-    assert!(t.contains("Without hands"), "{t}");
+    assert!(t.contains("It is told.") && !p.line("inventory").await.contains("long sword"), "{t}");
+    let told = said.lock().unwrap().iter().rev().find(|s| s.0 == "referee").unwrap().1.clone();
+    assert!(told.contains("DIDN'T SIMPLY DO IT: Without hands"), "the storyteller is told why: {told}");
     p.line("change back").await;
     assert!(p.line("/stats").await.contains("Strength    10\n"), "{}", p.text);
 }

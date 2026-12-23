@@ -253,6 +253,39 @@ pub struct Item {
     pub plot: String,
     /// Mentioned in the room's own description, so it needs no line of its own.
     pub scenery: bool,
+    /// What is written on or in it.
+    pub read: String,
+    /// How it is told where it was first put, and afterwards. Empty: "There is a lamp here."
+    pub first: String,
+    pub lying: String,
+    /// Here, but not to be seen until something brings it to light.
+    pub hidden: bool,
+    /// A light that can be put on and out.
+    pub lamp: Option<Lamp>,
+    /// Points for having it, and for bringing it home, in a world where treasure counts.
+    pub points: i32,
+    pub home: i32,
+}
+/// A light that can be put on and out, and may run low.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Lamp {
+    /// Turns of light left; -1 for as many as you like.
+    pub left: i32,
+    /// For matches: how long each lasts, and how many are left.
+    pub each: i32,
+    pub uses: i32,
+    /// It is a flame, or takes a flame to light.
+    pub flame: bool,
+    /// Lights by itself, as a match does, without another flame.
+    pub strikes: bool,
+    /// What is said when so many turns are left.
+    pub says: Vec<(i32, String)>,
+}
+impl Default for Lamp {
+    fn default() -> Self {
+        Lamp { left: -1, each: 0, uses: 0, flame: false, strikes: false, says: vec![] }
+    }
 }
 impl Default for Item {
     fn default() -> Self {
@@ -277,6 +310,13 @@ impl Default for Item {
             holder: Holder::Gone,
             plot: String::new(),
             scenery: false,
+            read: String::new(),
+            first: String::new(),
+            lying: String::new(),
+            hidden: false,
+            lamp: None,
+            points: 0,
+            home: 0,
         }
     }
 }
@@ -294,6 +334,11 @@ pub enum ExitTo {
         #[serde(default)]
         place: String,
     },
+}
+impl Default for ExitTo {
+    fn default() -> Self {
+        ExitTo::Stub { hint: String::new(), place: String::new() }
+    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -315,7 +360,7 @@ impl Barrier {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Exit {
     /// What can be told of it from this side.
     #[serde(default)]
@@ -331,6 +376,16 @@ pub struct Exit {
     /// Largest body that fits.
     #[serde(default)]
     pub max_size: Option<Size>,
+    /// In a written world: open only while this holds (see [`crate::realm`]), what is said when it doesn't, where the
+    /// way leads instead, and what has to hold before anybody notices it at all.
+    #[serde(default)]
+    pub when: String,
+    #[serde(default)]
+    pub refusal: String,
+    #[serde(default)]
+    pub or: Id,
+    #[serde(default)]
+    pub secret: String,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -353,6 +408,14 @@ pub struct Room {
     pub plot: String,
     /// discovery, puzzle, person, atmosphere or danger.
     pub kind: String,
+    /// In a written world: what is said to those who try a way that isn't one.
+    pub walls: BTreeMap<String, String>,
+    /// Parts of the description that change: for each `{name}` in it, the first text whose condition holds.
+    pub slots: BTreeMap<String, Vec<(String, String)>>,
+    /// Points for getting here.
+    pub points: i32,
+    /// Thieves and monsters keep out.
+    pub sacred: bool,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -455,6 +518,8 @@ pub struct Actor {
     pub plot: String,
     /// Absent for the player.
     pub mind: Option<Mind>,
+    /// How their being here is told. Empty: "Bess is here, mending a net."
+    pub shown: String,
 }
 
 // ---------------------------------------------------------------- story
@@ -480,6 +545,8 @@ pub struct Milestone {
     pub hints: Vec<String>,
     pub points: i32,
     pub done: bool,
+    /// In a written world: the condition that shows it is done.
+    pub proof: String,
 }
 
 /// A place, thing or person the story needs, waiting to be put into the world.
@@ -516,6 +583,8 @@ pub struct Outline {
     pub danger: String,
     /// A change of body that the story hangs on, if it has one. It is what the first milestone waits for.
     pub change: Option<Change>,
+    /// The whole world, when it was written down in advance rather than made up during play.
+    pub realm: Option<std::sync::Arc<crate::realm::Realm>>,
 }
 
 /// Settled before play, so that the program can bring it about when the player gets near, whatever anybody forgets.

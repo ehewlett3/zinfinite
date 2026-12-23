@@ -21,6 +21,9 @@ pub struct Config {
     /// Made by `stand_in`: a trial, not somebody's game.
     #[serde(skip)]
     pub trying_out: bool,
+    /// For tests: the same dice every time.
+    #[serde(skip)]
+    pub seed: Option<u64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -108,6 +111,7 @@ impl Default for Config {
             data_dir: default_data_dir(),
             config_file: default_config_file(),
             trying_out: false,
+            seed: None,
         }
     }
 }

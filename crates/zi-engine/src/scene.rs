@@ -53,6 +53,15 @@ pub fn room_text(w: &World, full: bool) -> Vec<Shown> {
     let Some(r) = w.here() else { return vec![] };
     let mut out = vec![];
     let mut say = |style, text: String| out.push(Shown { style, text });
+    if let Some(realm) = w.realm() {
+        return if w.lit() {
+            written_room(w, r, full)
+        } else {
+            say(Style::Room, "Darkness".into());
+            say(Style::Text, realm.dark.warning.clone());
+            out
+        };
+    }
     if !w.lit() {
         say(Style::Room, "Darkness".into());
         say(Style::Text, "It is pitch dark. You can make out nothing but the ways your feet might find.".into());
@@ -91,8 +100,7 @@ pub fn room_text(w: &World, full: bool) -> Vec<Shown> {
     }
     let mut lines = vec![];
     for i in w.held_by(&Holder::Room(r.id.clone())).filter(|i| !i.scenery) {
-        let is = if plural(&i.name) { "are" } else { "is" };
-        lines.push(format!("There {is} {} here.{}", a(&i.name), contents(w, i)));
+        lines.push(lies(w, i));
     }
     for i in w.held_by(&Holder::Room(r.id.clone())).filter(|i| i.scenery && i.open) {
         let c = contents(w, i);
@@ -112,6 +120,51 @@ pub fn room_text(w: &World, full: bool) -> Vec<Shown> {
     }
     out
 }
+/// A place written in advance is told exactly as it was written, and so is what lies there.
+fn written_room(w: &World, r: &Room, full: bool) -> Vec<Shown> {
+    let mut out = vec![Shown { style: Style::Room, text: r.name.clone() }];
+    if full {
+        // A drawing may begin with spaces.
+        let mut d = w.told(r).trim_end().trim_start_matches('\n').to_string();
+        for c in &r.changes {
+            d = format!("{d} {}", cap_first(c.trim()));
+        }
+        out.push(Shown { style: Style::Text, text: d });
+    }
+    let here = Holder::Room(r.id.clone());
+    let mut lines: Vec<String> = w.held_by(&here).filter(|i| !i.scenery && !i.hidden).map(|i| lies(w, i)).collect();
+    for c in w.held_by(&here).filter(|i| i.scenery && i.open && !i.hidden) {
+        // What is still where it was first put says so itself.
+        let inside = Holder::Item(c.id.clone());
+        let (told, rest): (Vec<&Item>, Vec<&Item>) =
+            w.held_by(&inside).filter(|i| !i.hidden && !i.scenery).partition(|i| !i.first.is_empty());
+        lines.extend(told.iter().map(|i| lies(w, i)));
+        if !rest.is_empty() {
+            let v: Vec<String> = rest.iter().map(|i| a(&i.name)).collect();
+            lines.push(format!("{} the {} you can see {}.", in_or_on(&c.name), c.name, list(&v)));
+        }
+    }
+    lines.extend(w.people_here().iter().filter_map(|p| match &p.mind {
+        _ if !p.shown.is_empty() && p.hp > 0 => Some(p.shown.clone()),
+        // One with nothing to be shown by is in the description already.
+        Some(m) if p.hp > 0 && !m.companion && p.form.is_none() => None,
+        _ => Some(presence(w, p)),
+    }));
+    if !lines.is_empty() {
+        out.push(Shown { style: Style::Text, text: lines.join("\n") });
+    }
+    out
+}
+/// How a thing lying in the room is told.
+fn lies(w: &World, i: &Item) -> String {
+    let own = if i.first.is_empty() { &i.lying } else { &i.first };
+    if !own.is_empty() {
+        return format!("{own}{}", contents(w, i));
+    }
+    let is = if plural(&i.name) { "are" } else { "is" };
+    let lit = if i.light && i.lamp.is_some() && w.realm().is_some() { " (providing light)" } else { "" };
+    format!("There {is} {}{lit} here.{}", a(&i.name), contents(w, i))
+}
 /// What has changed about a place for good.
 fn lasting<'a>(w: &'a World, r: &'a Room) -> impl DoubleEndedIterator<Item = &'a String> {
     r.changes.iter().filter(|c| !tidy::passing(w, c))
@@ -120,8 +173,13 @@ fn contents(w: &World, i: &Item) -> String {
     if !i.container || !i.open {
         return String::new();
     }
-    let v: Vec<String> = w.held_by(&Holder::Item(i.id.clone())).map(|x| a(&x.name)).collect();
-    if v.is_empty() { String::new() } else { format!(" In the {} you can see {}.", i.name, list(&v)) }
+    let v: Vec<String> =
+        w.held_by(&Holder::Item(i.id.clone())).filter(|x| !x.hidden && !x.scenery).map(|x| a(&x.name)).collect();
+    if v.is_empty() {
+        String::new()
+    } else {
+        format!(" {} the {} you can see {}.", in_or_on(&i.name), i.name, list(&v))
+    }
 }
 fn lower_first(s: &str) -> String {
     let mut c = s.chars();
@@ -166,6 +224,17 @@ fn presence(w: &World, p: &Actor) -> String {
 pub fn examine_item(w: &World, i: &Item) -> String {
     let mut s =
         if i.desc.is_empty() { format!("You see nothing special about the {}.", i.name) } else { i.desc.clone() };
+    if !i.read.is_empty() {
+        s = if i.desc.is_empty() { "There is writing on it.".into() } else { format!("{s} There is writing on it.") };
+    }
+    if let Some(l) = i.lamp.as_ref().filter(|_| i.portable) {
+        s += match (i.light, l.flame) {
+            (true, true) => " It is burning.",
+            (true, false) => " It is on.",
+            (false, true) => " It isn't lit.",
+            (false, false) => " It is off.",
+        };
+    }
     if i.container {
         if i.open {
             let c = contents(w, i);
@@ -304,9 +373,11 @@ pub fn spells(w: &World) -> String {
 pub fn exits(w: &World) -> String {
     let Some(r) = w.here() else { return String::new() };
     let mut s = "Ways out:".to_string();
-    for x in &r.exits {
+    for x in w.ways(r) {
         let known = match &x.to {
-            ExitTo::Room { id } => w.rooms.get(id).filter(|r| r.visited).map(|r| r.name.clone()),
+            ExitTo::Room { .. } => {
+                w.leads(x).and_then(|id| w.rooms.get(id)).filter(|r| r.visited).map(|r| r.name.clone())
+            }
             ExitTo::Stub { .. } => None,
         };
         let to = known.unwrap_or_else(|| if x.hint.is_empty() { "somewhere new".into() } else { x.hint.clone() });
@@ -383,7 +454,11 @@ fn item_line(i: &Item) -> String {
         Holder::Item(c) => format!(" (inside {c})"),
         _ => String::new(),
     };
-    format!("[{}] {} ({}){inside}: {}", i.id, i.name, t.join(", "), i.desc)
+    let mut desc = i.desc.clone();
+    if !i.read.is_empty() {
+        desc += &format!(" Written on it: {}", clip(&i.read, 200));
+    }
+    format!("[{}] {} ({}){inside}: {}", i.id, i.name, t.join(", "), desc.trim())
 }
 
 /// Things that stay put for a whole game, so the service can cache them.
@@ -425,8 +500,46 @@ pub fn laws(w: &World, input: &str) -> Vec<String> {
     found.sort_by_key(|f| std::cmp::Reverse(f.0));
     found.into_iter().take(3).map(|f| f.1).collect()
 }
+/// The rules of a written world that bear on this place, for the referee.
+pub fn workings(w: &World) -> String {
+    let Some(r) = w.realm() else { return String::new() };
+    let mut s = String::from("\nTHE WORKINGS (secret from the player)\n");
+    for n in [r.notes.get(""), r.notes.get(&w.here_id())].into_iter().flatten().filter(|n| !n.trim().is_empty()) {
+        s += &format!("{}\n", n.trim());
+    }
+    for (x, can) in w.workings() {
+        let ways: Vec<String> = x.says.iter().take(4).map(|p| words(w, p)).collect();
+        let now = if can { "" } else { " (not now)" };
+        let what = if !x.text.is_empty() { clip(&x.text, 160) } else { x.then.join("; ") };
+        s += &format!("- [{}]{now} {} -> {what}", x.id, ways.join(" / "));
+        if !x.note.is_empty() {
+            s += &format!(" ({})", x.note);
+        }
+        s.push('\n');
+    }
+    for i in w.held_by(&Holder::Room(w.here_id())).filter(|i| i.hidden) {
+        s += &format!("Hidden here, and to be found only by a rule: {}\n", i.name);
+    }
+    s
+}
+/// A rule's pattern as somebody would say it.
+fn words(w: &World, pattern: &str) -> String {
+    let named = |p: &str| {
+        let first = p.trim_start_matches('?').split('|').next().unwrap_or("");
+        if !first.starts_with(|c: char| c.is_ascii_uppercase()) {
+            return if first == "*" { "...".into() } else { first.to_string() };
+        }
+        let id = w.realm().map(|r| r.id(first)).unwrap_or_default();
+        let item = w.items.get(&id).map(|i| the(&i.name));
+        item.or_else(|| w.actors.get(&id).map(|a| the(&a.name))).unwrap_or_default()
+    };
+    pattern.split_whitespace().map(named).collect::<Vec<_>>().join(" ")
+}
 pub fn milestones(w: &World) -> String {
     let mut s = String::new();
+    if w.realm().is_some() {
+        return s;
+    }
     if !w.unplaced().is_empty() {
         s += "KEY PLACES not yet reached (the player can set out for one by name: use move, with to: its name)\n";
         for p in w.unplaced() {
@@ -497,12 +610,19 @@ pub fn scene(w: &World, secrets: bool) -> String {
         s += &format!("  also about, nobody in particular yet: {f}\n");
     }
     for x in &r.exits {
+        if !secrets && !w.holds(&x.secret) {
+            continue;
+        }
         let to = match &x.to {
             ExitTo::Room { id } => w.rooms.get(id).map(|r| format!("[{id}] {}", r.name)).unwrap_or_default(),
             ExitTo::Stub { hint, place } if place.is_empty() => format!("unexplored: {hint}"),
             ExitTo::Stub { hint, place } => format!("{place}, not yet seen: {hint}"),
         };
         s += &format!("  way {:?} to {to}", x.label);
+        if !x.when.is_empty() && x.or.is_empty() {
+            let open = w.holds(&x.when) && w.holds(&x.secret);
+            s += if open { " (open)" } else { " (CLOSED to the player as things stand)" };
+        }
         if let Some(b) = &x.barrier {
             s += &format!(", {} {}", b.desc, if b.open { "(open)" } else { "(SHUT)" });
             if secrets && !b.key.is_empty() {
@@ -620,6 +740,25 @@ pub fn in_style(w: &World, scene: &str) -> String {
     format!("{scene} Painted as: {style} The picture fills the whole frame, without lettering.")
 }
 
+/// Things lie on a table and in a sack.
+fn in_or_on(name: &str) -> &'static str {
+    const FLAT: [&str; 13] = [
+        "table",
+        "bench",
+        "workbench",
+        "desk",
+        "stand",
+        "altar",
+        "pedestal",
+        "shelf",
+        "tray",
+        "mat",
+        "counter",
+        "bed",
+        "pentagram",
+    ];
+    if FLAT.iter().any(|f| name.split(' ').any(|w| w == *f)) { "On" } else { "In" }
+}
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -3,14 +3,14 @@ resolver = "3"
 members = ["crates/zi-core", "crates/zi-engine", "crates/zinfinite"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/ehewlett3/zinfinite"
 
 [workspace.dependencies]
 anyhow = "1"
-serde = { version = "1", features = ["derive"] }
+serde = { version = "1", features = ["derive", "rc"] }
 serde_json = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-util", "time", "sync", "fs", "signal", "net"] }
 zi-core = { path = "crates/zi-core" }
@@ -19,3 +19,7 @@ zi-engine = { path = "crates/zi-engine" }
 [profile.release]
 strip = true
 lto = "thin"
+
+# The rules of a written world are looked through many times a turn, and whole games are played in the tests.
+[profile.dev.package.zi-core]
+opt-level = 2

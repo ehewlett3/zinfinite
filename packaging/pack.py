@@ -15,6 +15,8 @@ def notices():
     assets = root / "crates/zinfinite/src/web/assets"
     for f in sorted(assets.glob("LICENSE*")):
         parts.append(f"==== {f.name.removeprefix('LICENSE.')} (in the browser page)\n\n{f.read_text(encoding='utf-8')}")
+    zork = root / "adventures/worlds/LICENSE-ZORK.txt"
+    parts.append(f"==== Zork I, II and III (the adventures, unofficial adaptations of the original source)\n\n{zork.read_text(encoding='utf-8')}")
     # Tools and test helpers aren't in the program: follow the ordinary dependencies only.
     nodes = {n["id"]: n for n in meta["resolve"]["nodes"]}
     todo, seen = [p["id"] for p in meta["packages"] if p["name"] == "zinfinite"], set()
@@ -43,6 +45,7 @@ for f in ("LICENSE", "README.md"):
     shutil.copy2(root / f, stage / f)
 shutil.copytree(root / "adventures", stage / "adventures")
 shutil.copy2(root / "docs/ADVENTURES.md", stage / "adventures/HOW-TO-WRITE-ONE.md")
+shutil.copy2(root / "docs/WORLDS.md", stage / "adventures/worlds/HOW-TO-WRITE-A-WORLD.md")
 (stage / "THIRD-PARTY.txt").write_text(notices(), encoding="utf-8")
 
 if "windows" in target:

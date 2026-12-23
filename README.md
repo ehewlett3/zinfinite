@@ -62,11 +62,20 @@ Type what you want to do: `open the chest`, `ask the miller about the bell`, `n`
   `zinfinite` again from anywhere, SSH included. On Windows, choose it again on the title screen.
 - When you have won, `/sequel` begins the next book in the same world with the same hero.
 
-Three adventures come with it, all suitable for the family:
+Three new adventures come with it, all suitable for the family:
 
 - **The House Below the Hill**: you have inherited a sinking house and the government office underneath it.
 - **The Changing Wood**: your friend has walked into a wood that lends shapes.
 - **The Castle Under the Castle**: a treasure hunt, a little different every time.
+
+And three old ones, complete, room for room and puzzle for puzzle:
+
+- **Zork I**, **Zork II** and **Zork III**, by Marc Blank, Dave Lebling, Bruce Daniels and Tim Anderson (Infocom, 1980 to 1982),
+  adapted, unofficially, from the source that Microsoft released under the MIT licence.
+
+In these the program itself knows how everything works, so most turns are instant and cost nothing. Only what the old parser would
+have refused goes to the AI. You can pick a leaf in the forest now, or talk the troll into something, and a good idea may solve a puzzle in
+a way its authors never thought of.
 
 The game asks the AI to keep every story fit for the whole family. An AI can still surprise you, so with
 young children, play along.
@@ -93,7 +102,7 @@ In a terminal, `/illustrate` paints the scene in characters.
 An adventure is one plain text file. [docs/ADVENTURES.md](docs/ADVENTURES.md) says how. Put yours in the `adventures` folder inside
 the data folder that `zinfinite config` names (`~/.local/share/zinfinite/adventures/` on Linux and macOS,
 `%LOCALAPPDATA%\zinfinite\adventures\` on Windows), and it appears on the title screen. `zinfinite check my-adventure.txt` looks
-it over for mistakes.
+it over for mistakes. A whole world can be laid down in advance too, as Zork is: [docs/WORLDS.md](docs/WORLDS.md).
 
 ## Help out
 
@@ -102,5 +111,11 @@ and how to try things without spending money.
 
 ## Licence
 
-[MIT](LICENSE), adventures included. The browser page contains xterm.js, under its own MIT licence. Zinfinite is a homage to
+[MIT](LICENSE), adventures included. The Zork adventures are adapted from the
+original source, copyright (c) 2025 Microsoft, under [the same licence](adventures/worlds/LICENSE-ZORK.txt)
+([Microsoft's announcement](https://opensource.microsoft.com/blog/2025/11/20/preserving-code-that-shaped-generations-zork-i-ii-and-iii-go-open-source/),
+and the source of [I](https://github.com/historicalsource/zork1), [II](https://github.com/historicalsource/zork2) and
+[III](https://github.com/historicalsource/zork3)). That licence grants no rights to trademarks. The name Zork is used here only to say
+which games these are; the adaptations are unofficial, neither made nor endorsed by Microsoft, Activision or the original authors.
+`zinfinite licences` prints both licences. The browser page contains xterm.js, under its own MIT licence. Zinfinite is a homage to
 the text adventures of the 1980s. It is not connected with Infocom, its successors or the makers of any other game or AI service.

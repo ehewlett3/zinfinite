@@ -22,10 +22,13 @@ const KNOWN: [&str; 13] = [
 ];
 
 /// The adventures that come with the program.
-const BUILT_IN: [(&str, &str); 3] = [
+const BUILT_IN: [(&str, &str); 6] = [
     ("castle-under-the-castle", include_str!("../../../adventures/castle-under-the-castle.txt")),
     ("house-below-the-hill", include_str!("../../../adventures/house-below-the-hill.txt")),
     ("the-changing-wood", include_str!("../../../adventures/the-changing-wood.txt")),
+    ("zork1", include_str!("../../../adventures/zork1.txt")),
+    ("zork2", include_str!("../../../adventures/zork2.txt")),
+    ("zork3", include_str!("../../../adventures/zork3.txt")),
 ];
 
 #[derive(Debug, Clone, Default)]
@@ -188,7 +191,8 @@ impl Adventure {
             ("PLAYER", "the hero will be worked out from the guidelines"),
             ("PLACES", "the key places will be invented"),
         ] {
-            if self.get(s).is_empty() {
+            // A world written in advance has all of these already.
+            if self.get(s).is_empty() && self.setting("world").is_none() {
                 w.push(format!("no == {s} ==: {what}"));
             }
         }

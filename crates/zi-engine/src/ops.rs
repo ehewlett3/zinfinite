@@ -5,6 +5,7 @@ use crate::lax;
 use crate::spec::*;
 use serde::{Deserialize, Serialize};
 use zi_core::combat::fit_to_player;
+use zi_core::dice::Rng;
 use zi_core::magic::reshape;
 use zi_core::*;
 
@@ -50,6 +51,7 @@ pub struct Applied {
     /// The player is to walk through this exit once everything else is settled.
     pub walk: Option<usize>,
     pub won: bool,
+    pub died: bool,
 }
 
 /// Finds what a model meant: an id, a name, or an outline name.
@@ -106,6 +108,32 @@ pub fn apply_all(start: &World, ops: &[Op]) -> Applied {
     out
 }
 
+/// What a model may not do to a world that was written in advance.
+fn written(w: &World, o: &Op) -> Result<(), String> {
+    let op = o.op.trim().to_lowercase();
+    if ["reveal_exit", "create_person", "milestone", "award", "carry_off", "learn_spell", "change_stat"]
+        .contains(&op.as_str())
+    {
+        return Err("this world is as it was written".into());
+    }
+    let subject = if o.target.is_empty() { &o.who } else { &o.target };
+    let Some(id) = find(w, subject) else { return Ok(()) };
+    if let Some(i) = w.items.get(&id) {
+        if i.hidden {
+            return Err("it hasn't been found".into());
+        }
+        if (i.points > 0 || i.home > 0) && ["destroy", "change_item"].contains(&op.as_str()) {
+            return Err("it is needed as it is".into());
+        }
+    }
+    if op == "move" && w.actors.contains_key(&id) && id != PC
+        || op == "move" && !matches!(o.who.as_str(), "" | PC | "you")
+    {
+        return Err("they keep to their place".into());
+    }
+    Ok(())
+}
+
 fn one(w: &World, o: &Op, out: &mut Applied) -> Result<Vec<Event>, String> {
     let who_id = if o.who.is_empty() { PC.to_string() } else { find(w, &o.who).ok_or("who is that?")? };
     let who = w.actors.get(&who_id).ok_or("that isn't a person");
@@ -122,6 +150,9 @@ fn one(w: &World, o: &Op, out: &mut Applied) -> Result<Vec<Event>, String> {
     // Most operations name their subject in `target`; some models put it in `who`.
     let subject = if o.target.is_empty() { o.who.as_str() } else { o.target.as_str() };
     let text = clip(&o.text, 500);
+    if w.realm().is_some() {
+        written(w, o)?;
+    }
 
     Ok(match o.op.trim().to_lowercase().as_str() {
         "move" => {
@@ -146,7 +177,7 @@ fn one(w: &World, o: &Op, out: &mut Applied) -> Result<Vec<Event>, String> {
                     let hint = format!("{} {text}", goal.trim());
                     let label = clip(goal, 40).to_lowercase();
                     let to = ExitTo::Stub { hint: hint.trim().into(), place };
-                    let exit = Exit { label, to, barrier: None, needs: None, max_size: None, hint: String::new() };
+                    let exit = Exit { label, to, barrier: None, ..Exit::default() };
                     out.walk = Some(r.exits.len());
                     return Ok(vec![Event::ExitSet { room: r.id.clone(), exit }]);
                 };
@@ -200,6 +231,21 @@ fn one(w: &World, o: &Op, out: &mut Applied) -> Result<Vec<Event>, String> {
             vec![Event::ItemMoved { item: i.id.clone(), to: Holder::Actor(b.id.clone()) }]
         }
         "put" => {
+            // Thrown, pushed or rolled out by one of the ways: it lands where that leads.
+            let way = |x: &&Exit| {
+                x.label.eq_ignore_ascii_case(&o.to) || world::direction(&o.to).is_some_and(|d| x.label == d)
+            };
+            if let Some(x) = w.here().and_then(|r| r.exits.iter().filter(|x| w.holds(&x.secret)).find(way)) {
+                let i = item(&o.target)?;
+                let to = w.leads(x).ok_or("that way hasn't been explored")?;
+                if let Some(why) = w.blocked(w.pc(), x) {
+                    return Err(why);
+                }
+                if w.room_of(&i.id) != Some(w.here_id()) || i.scenery {
+                    return Err(format!("the {} can't be sent that way", i.name));
+                }
+                return Ok(vec![Event::ItemMoved { item: i.id.clone(), to: Holder::Room(to.clone()) }]);
+            }
             // Put down in a place is dropped there.
             if let Some(r) = find(w, &o.to).filter(|r| w.rooms.contains_key(r)) {
                 let i = item(&o.target)?;
@@ -382,12 +428,36 @@ fn one(w: &World, o: &Op, out: &mut Applied) -> Result<Vec<Event>, String> {
             // "Runs east to west" is not a way east, but it would keep the program from mentioning one.
             let hidden = r.desc.to_lowercase().contains(&label.to_lowercase());
             let note = format!("There is also a way {label} from here.");
-            let exit = Exit { label, to, barrier: shut, needs: None, max_size: None, hint: String::new() };
+            let exit = Exit { label, to, barrier: shut, ..Exit::default() };
             let mut ev = vec![Event::ExitSet { room: r.id.clone(), exit }];
             if hidden {
                 ev.push(Event::RoomChanged { room: r.id.clone(), note });
             }
             ev
+        }
+        // In a world written in advance: what one of its rules does, reached some other way.
+        "bring_about" => {
+            let id = subject.trim().trim_matches(['[', ']']);
+            let d = w.bring_about(id, &mut Rng::new(w.turn as u64 + 1))?;
+            out.died |= d.died;
+            d.events
+        }
+        // Through a way that is guarded or shut, this once.
+        "slip_past" => {
+            let goal = if o.to.is_empty() { &o.target } else { &o.to };
+            let r = w.here().ok_or("nowhere")?;
+            let is =
+                |x: &&Exit| x.label.eq_ignore_ascii_case(goal) || world::direction(goal).is_some_and(|d| x.label == d);
+            let x = r.exits.iter().find(is).filter(|x| w.realm().is_some() && w.holds(&x.secret));
+            let to = x.and_then(|x| w.leads(x)).ok_or("there is no such way")?;
+            vec![Event::ActorMoved { actor: PC.into(), room: to.clone() }]
+        }
+        "overcome" => {
+            let a = person(subject)?;
+            if w.realm().is_none() || a.id == PC {
+                return Err("that is for a fight to decide".into());
+            }
+            vec![Event::Beaten { actor: a.id.clone() }]
         }
         "create_item" => {
             let s = o.item.as_ref().ok_or("no item described")?;
@@ -402,7 +472,15 @@ fn one(w: &World, o: &Op, out: &mut Applied) -> Result<Vec<Event>, String> {
                 Some(id) if w.items.contains_key(&id) => Holder::Item(id),
                 _ => Holder::Room(w.here_id()),
             };
-            vec![Event::ItemAdded { item: Box::new(s.make(w.next_id("i"), holder)) }]
+            let mut i = s.make(w.next_id("i"), holder);
+            if w.realm().is_some() {
+                if w.items.values().any(|x| x.name.eq_ignore_ascii_case(&i.name) && (x.portable || x.points > 0)) {
+                    return Err("there is one in this world already, and it is somewhere else".into());
+                }
+                // A leaf or a stick, whatever it is called.
+                (i.light, i.lamp, i.damage, i.armour) = (false, None, i.damage.min(3), 0);
+            }
+            vec![Event::ItemAdded { item: Box::new(i) }]
         }
         "create_person" => {
             let p = o.person.as_ref().ok_or("nobody described")?;
@@ -478,14 +556,8 @@ mod tests {
     fn landing(barrier: &str, key: &str) -> World {
         let mut w = World::default();
         let shut = Barrier { desc: barrier.into(), open: false, key: key.into() };
-        let over = Exit {
-            label: "east".into(),
-            to: ExitTo::Room { id: "r2".into() },
-            barrier: Some(shut),
-            needs: None,
-            max_size: None,
-            hint: String::new(),
-        };
+        let over =
+            Exit { label: "east".into(), to: ExitTo::Room { id: "r2".into() }, barrier: Some(shut), ..Exit::default() };
         for (id, desc, exits) in [("r1", "The path runs west to the water.", vec![over]), ("r2", "", vec![])] {
             let r = Room { id: id.into(), name: id.into(), desc: desc.into(), exits, ..Room::default() };
             w.apply(&Event::RoomAdded { room: Box::new(r) });

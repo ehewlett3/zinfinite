@@ -20,9 +20,7 @@ fn room(id: &str, exits: &[(&str, &str)]) -> Event {
                     label: l.to_string(),
                     to: ExitTo::Room { id: to.to_string() },
                     barrier: None,
-                    needs: None,
-                    max_size: None,
-                    hint: String::new(),
+                    ..Exit::default()
                 })
                 .collect(),
             visited: true,
@@ -386,9 +384,7 @@ fn far_places_are_not_next_door() {
         label: label.into(),
         to: ExitTo::Stub { hint: String::new(), place: place.into() },
         barrier: None,
-        needs: None,
-        max_size: None,
-        hint: String::new(),
+        ..Exit::default()
     };
     for (id, exits) in [
         ("r1", vec![("north", "r2"), ("west", "r3")]),

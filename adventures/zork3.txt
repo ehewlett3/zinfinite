@@ -1,0 +1,21 @@
+The whole of Zork III, room for room and puzzle for puzzle, in adventures/worlds/zork3.toml.
+The program runs it by its own rules. The storyteller is only asked when you do something the old game never thought of.
+From the source released by Microsoft in 2025 under the MIT licence; see adventures/worlds/LICENSE-ZORK.txt.
+
+== TITLE ==
+ZORK III: The Dungeon Master
+
+== TAGLINE ==
+By Marc Blank, Dave Lebling, Bruce Daniels and Tim Anderson; Infocom, 1982. An unofficial adaptation.
+
+== GUIDELINES ==
+This is Zork III as it was written: the last and strangest part, quieter than the others, where kindness and patience count for more than treasure. The world, its puzzles and its people are in the world file.
+
+== OPENING ==
+At the bottom of an endless stair, somebody is waiting for you. He has been waiting for a long time, and he will not be hurried.
+
+== PLAYER ==
+name: ask
+
+== SETTINGS ==
+world = zork3

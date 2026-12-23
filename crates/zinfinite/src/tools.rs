@@ -7,6 +7,7 @@ use std::time::Instant;
 use zi_engine::adventure::Adventure;
 use zi_engine::config::Config;
 use zi_engine::pictures::{Artist, Job};
+use zi_engine::realm;
 use zi_engine::store::Store;
 use zi_engine::ui::*;
 
@@ -178,7 +179,8 @@ pub async fn playtest(cfg: Config, adventure: &str, turns: u32, carry_on: bool, 
     if !left.is_empty() && w.open_roads() == 0 {
         println!("PROBLEM: no way leads on to them.");
     }
-    for r in w.rooms.values() {
+    // A world written in advance has its reasons.
+    for r in w.rooms.values().filter(|_| w.realm().is_none()) {
         for (i, x) in r.exits.iter().enumerate() {
             if let zi_core::ExitTo::Room { id } = &x.to
                 && r.exits[..i].iter().any(|o| o.to == x.to)
@@ -205,7 +207,24 @@ pub fn check(files: &[PathBuf]) -> Result<()> {
     for f in files {
         match Adventure::load(f) {
             Ok(a) => {
-                println!("{}: {} is ready to play.", f.display(), a.title());
+                // The world it is set in, from beside it or from the program.
+                let faults = match a.setting("world") {
+                    Some(name) => {
+                        let beside = f.parent().map(PathBuf::from).unwrap_or_default();
+                        match realm::load(name, &[beside]) {
+                            Ok(w) => realm::faults(&w, name),
+                            Err(e) => vec![format!("{e:#}")],
+                        }
+                    }
+                    None => vec![],
+                };
+                if faults.is_empty() {
+                    println!("{}: {} is ready to play.", f.display(), a.title());
+                } else {
+                    bad = true;
+                    println!("{}: {} has a world that needs mending.", f.display(), a.title());
+                    faults.iter().for_each(|x| println!("  {x}"));
+                }
                 for w in a.warnings() {
                     println!("  note: {w}");
                 }
@@ -219,6 +238,20 @@ pub fn check(files: &[PathBuf]) -> Result<()> {
     if bad {
         bail!("some adventures need mending")
     }
+    Ok(())
+}
+
+/// The installers copy the program alone, so it carries the notices itself.
+pub fn licences() -> Result<()> {
+    println!("ZINFINITE\n\n{}", include_str!("../../../LICENSE"));
+    println!(
+        "ZORK I, II AND III, adapted from the original source. The licence covers the source and its text and grants no \
+         rights to trademarks. These are unofficial adaptations.\n\n{}",
+        include_str!("../../../adventures/worlds/LICENSE-ZORK.txt")
+    );
+    println!(
+        "The archives on the releases page also hold THIRD-PARTY.txt, with the licences of everything else compiled in."
+    );
     Ok(())
 }
 

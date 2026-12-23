@@ -371,8 +371,7 @@ fn check_outline(s: OutlineSpec, a: &Adventure) -> Result<Outline> {
                 .filter(|r| !r.how.is_empty())
                 .map(|r| Route { how: r.how, needs: r.needs.iter().filter_map(known).collect(), violent: r.violent })
                 .collect(),
-            points: 0,
-            done: false,
+            ..Milestone::default()
         })
         .collect();
     ensure!(milestones.len() >= 2, "the story outline came back without a way to win");
@@ -405,6 +404,7 @@ fn check_outline(s: OutlineSpec, a: &Adventure) -> Result<Outline> {
         places,
         items,
         people,
+        realm: None,
     })
 }
 
@@ -583,7 +583,7 @@ pub fn road(w: &World, room: &str) -> Option<(String, String, Event)> {
         compass().find(|d| free(d)).or_else(|| compass().find(|d| !r.exits.iter().any(|x| x.label == *d)))?.to_string();
     let hint = format!("the way to {next}");
     let to = ExitTo::Stub { hint: hint.clone(), place: next.clone() };
-    let exit = Exit { label: label.clone(), to, barrier: None, needs: None, max_size: None, hint };
+    let exit = Exit { label: label.clone(), to, hint, ..Exit::default() };
     Some((label, next, Event::ExitSet { room: room.into(), exit }))
 }
 
@@ -918,14 +918,8 @@ pub fn install_room(start: &World, a: &Adventure, b: &Brief, s: &RoomSpec) -> (I
     let mut links: Vec<(Id, Exit)> = vec![];
     if let Some((from, label)) = &b.from {
         let old = w.rooms.get(from).and_then(|r| r.exits.iter().find(|x| x.label == *label)).cloned();
-        let plain = Exit {
-            label: label.clone(),
-            to: ExitTo::Room { id: id.clone() },
-            barrier: None,
-            needs: None,
-            max_size: None,
-            hint: String::new(),
-        };
+        let plain =
+            Exit { label: label.clone(), to: ExitTo::Room { id: id.clone() }, barrier: None, ..Exit::default() };
         let there = Exit { to: ExitTo::Room { id: id.clone() }, ..old.unwrap_or(plain) };
         let way_out = names_a_place(label) && s.exits.iter().any(|x| direction(&x.label) == Some("out"));
         let back = opposite(label).unwrap_or(if way_out { "out" } else { "back" }).to_string();
@@ -963,6 +957,7 @@ pub fn install_room(start: &World, a: &Adventure, b: &Brief, s: &RoomSpec) -> (I
             needs: Cap::from_word(&x.needs).filter(|c| matches!(c, Cap::Climb | Cap::Swim | Cap::Fly | Cap::Squeeze)),
             hint: clip(&x.hint, 120),
             max_size: Size::from_word(&x.max_size).filter(|m| *m < Size::Large),
+            ..Exit::default()
         };
         // Joining up with a room that has a loose end pointing this way.
         if let Some(r) = w.rooms.get(x.to.trim_matches(['[', ']']))
@@ -989,7 +984,7 @@ pub fn install_room(start: &World, a: &Adventure, b: &Brief, s: &RoomSpec) -> (I
             if there && !led && !exits.iter().any(|e| e.label == way) {
                 let hint = format!("the way to {place}");
                 let to = ExitTo::Stub { hint: hint.clone(), place };
-                exits.push(Exit { label: way, to, barrier: None, needs: None, max_size: None, hint });
+                exits.push(Exit { label: way, to, hint, ..Exit::default() });
             }
         }
     }
@@ -1113,14 +1108,7 @@ mod tests {
         let mut w = World::default();
         let seed = |n: &str| Seed { name: n.into(), ..Seed::default() };
         w.outline.places = ["Quay", "Office", "Sela's Barge"].map(seed).into();
-        let exit = |label: &str, to| Exit {
-            label: label.into(),
-            to,
-            barrier: None,
-            needs: None,
-            max_size: None,
-            hint: String::new(),
-        };
+        let exit = |label: &str, to| Exit { label: label.into(), to, barrier: None, ..Exit::default() };
         let hatch = Exit { needs, ..exit("west", ExitTo::Stub { hint: "a hatch".into(), place: String::new() }) };
         for (id, name, exits) in [
             ("r1", "Quay", vec![exit("east", ExitTo::Room { id: "r2".into() })]),

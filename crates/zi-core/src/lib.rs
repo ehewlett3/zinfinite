@@ -11,6 +11,8 @@ pub mod magic;
 pub mod map;
 pub mod model;
 pub mod parse;
+pub mod puzzle;
+pub mod realm;
 pub mod story;
 pub mod tick;
 pub mod world;

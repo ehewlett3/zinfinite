@@ -1,0 +1,21 @@
+The whole of Zork II, room for room and puzzle for puzzle, in adventures/worlds/zork2.toml.
+The program runs it by its own rules. The storyteller is only asked when you do something the old game never thought of.
+From the source released by Microsoft in 2025 under the MIT licence; see adventures/worlds/LICENSE-ZORK.txt.
+
+== TITLE ==
+ZORK II: The Wizard of Frobozz
+
+== TAGLINE ==
+By Marc Blank, Dave Lebling, Bruce Daniels and Tim Anderson; Infocom, 1981. An unofficial adaptation.
+
+== GUIDELINES ==
+This is Zork II as it was written: a romp through the domain of a dotty and spiteful old wizard, dry, playful and a little mocking. The world, its puzzles and its people are in the world file.
+
+== OPENING ==
+The barrow door has shut behind you. Somewhere ahead an old man in a pointed hat is thinking of a word that begins with F.
+
+== PLAYER ==
+name: ask
+
+== SETTINGS ==
+world = zork2
